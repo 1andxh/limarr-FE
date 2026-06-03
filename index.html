@@ -21,14 +21,14 @@
     </a>
     <div class="lp-nav-links">
       <!-- "Read" is the primary discovery CTA in the nav — accented, first -->
-      <a class="nav-read" onclick="openReader()">Read ↗</a>
+      <a class="nav-read" onclick="action.openReader()">Read ↗</a>
       <a href="#">Features</a>
       <a href="#">How it works</a>
       <a href="#">Docs</a>
     </div>
     <div class="lp-nav-cta">
-      <button class="btn btn-ghost-ink" onclick="enterApp()">Log in</button>
-      <button class="btn btn-accent" onclick="enterApp()">Sign up free</button>
+      <button class="btn btn-ghost-ink" onclick="action.enterApp()">Log in</button>
+      <button class="btn btn-accent" onclick="action.enterApp()">Sign up free</button>
     </div>
   </nav>
 
@@ -38,8 +38,8 @@
     <p class="lp-hero-sub">WriteWinged brings software-style version control and pull requests to collaborative prose. Write, version, propose, review — with the precision your words deserve.</p>
     <div class="lp-hero-actions">
       <!-- Start reading is the first action — readers come first -->
-      <button class="lp-hero-cta jade" onclick="openReader()">Start reading</button>
-      <button class="lp-hero-cta" onclick="enterApp()">Start writing free</button>
+      <button class="lp-hero-cta jade" onclick="action.openReader()">Start reading</button>
+      <button class="lp-hero-cta" onclick="action.enterApp()">Start writing free</button>
       <button class="lp-hero-cta outline" onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</button>
     </div>
   </section>
@@ -158,8 +158,8 @@
     <h2>Start writing with intention.</h2>
     <p>No noise. No infinite scroll. Just your words, versioned and yours.</p>
     <div class="lp-cta-btns">
-      <button class="lp-hero-cta jade" onclick="openReader()">Browse published writing</button>
-      <button class="lp-hero-cta" onclick="enterApp()">Open the editor →</button>
+      <button class="lp-hero-cta jade" onclick="action.openReader()">Browse published writing</button>
+      <button class="lp-hero-cta" onclick="action.enterApp()">Open the editor →</button>
     </div>
   </section>
 
@@ -178,11 +178,11 @@
 <div class="screen" id="screen-reader">
 
   <nav class="rd-nav">
-    <div class="rd-nav-logo" onclick="backFromReader()">
+    <div class="rd-nav-logo" onclick="action.backFromReader()">
       <span class="rd-nav-logo-wing">🪶</span>WriteWinged
     </div>
-    <a class="rd-back" onclick="backFromReader()">← Back to home</a>
-    <button class="btn btn-accent rd-signin" style="margin-left:12px;" onclick="enterApp()">Sign up free</button>
+    <a class="rd-back" onclick="action.backFromReader()">← Back to home</a>
+    <button class="btn btn-accent rd-signin" style="margin-left:12px;" onclick="action.enterApp()">Sign up free</button>
   </nav>
 
   <!-- Hero bar — immediately visible on load, no scrolling required -->
@@ -197,11 +197,11 @@
   <!-- Filter bar — also visible without scrolling -->
   <div class="rd-filter-bar">
     <span class="rd-filter-label">Filter:</span>
-    <button class="rd-filter-chip active" data-tag="All"        onclick="filterFeed('All')">All</button>
-    <button class="rd-filter-chip"        data-tag="Essay"      onclick="filterFeed('Essay')">Essay</button>
-    <button class="rd-filter-chip"        data-tag="Linguistics" onclick="filterFeed('Linguistics')">Linguistics</button>
-    <button class="rd-filter-chip"        data-tag="Creative"   onclick="filterFeed('Creative')">Creative</button>
-    <button class="rd-filter-chip"        data-tag="History"    onclick="filterFeed('History')">History</button>
+    <button class="rd-filter-chip active" data-tag="All"        onclick="action.filterFeed('All')">All</button>
+    <button class="rd-filter-chip"        data-tag="Essay"      onclick="action.filterFeed('Essay')">Essay</button>
+    <button class="rd-filter-chip"        data-tag="Linguistics" onclick="action.filterFeed('Linguistics')">Linguistics</button>
+    <button class="rd-filter-chip"        data-tag="Creative"   onclick="action.filterFeed('Creative')">Creative</button>
+    <button class="rd-filter-chip"        data-tag="History"    onclick="action.filterFeed('History')">History</button>
     <span class="rd-result-count" id="rd-result-count">4 pieces</span>
   </div>
 
@@ -235,7 +235,7 @@
         <div class="rd-cta-box">
           <div class="rd-cta-box-title">Publish your writing here.</div>
           <p>Create an account to start writing and publishing version-controlled documents.</p>
-          <button class="btn btn-accent" style="width:100%;justify-content:center;" onclick="enterApp()">Get started free</button>
+          <button class="btn btn-accent" style="width:100%;justify-content:center;" onclick="action.enterApp()">Get started free</button>
         </div>
       </aside>
     </div>
@@ -244,7 +244,7 @@
   <!-- Single article view (hidden until a card is clicked) -->
   <div id="rd-article-view" style="display:none;">
     <div class="rd-article-wrap">
-      <button class="rd-article-back" onclick="backToFeed()">← Back to all pieces</button>
+      <button class="rd-article-back" onclick="action.backToFeed()">← Back to all pieces</button>
       <div class="rd-article-meta" id="rd-article-meta">
         <span class="pill pill-published" id="rd-article-tag"></span>
         <span class="rd-article-version-badge" id="rd-article-version"></span>
@@ -261,7 +261,7 @@
       <div class="rd-article-footer">
         <span class="rd-article-footer-note" id="rd-article-words"></span>
         <span class="rd-article-footer-note">Published via WriteWinged</span>
-        <button class="btn btn-accent" onclick="enterApp()">Write on WriteWinged →</button>
+        <button class="btn btn-accent" onclick="action.enterApp()">Write on WriteWinged →</button>
       </div>
     </div>
   </div>
@@ -275,15 +275,15 @@
 <div class="screen" id="screen-app">
 
   <header>
-    <div class="logo" onclick="backToLanding()">
+    <div class="logo" onclick="action.backToLanding()">
       <span class="logo-wing">🪶</span>WriteWinged
     </div>
     <div class="header-doc-title">
       ✦ <span>The Architecture of Forgotten Languages</span> &nbsp;/&nbsp; draft v4
     </div>
     <div class="header-actions">
-      <button class="btn btn-ghost" onclick="showPublishModal()">Publish</button>
-      <button class="btn btn-accent" onclick="saveDraft()">Save Draft</button>
+      <button class="btn btn-ghost" onclick="action.showPublishModal()">Publish</button>
+      <button class="btn btn-accent" onclick="action.saveDraft()">Save Draft</button>
       <div class="avatar" title="Your profile">AK</div>
     </div>
   </header>
@@ -306,18 +306,18 @@
       </div>
       <div class="sidebar-section">
         <div class="sidebar-label">Navigation</div>
-        <div class="sidebar-item" onclick="toast('✦ New document created','var(--jade)')">✦ New Document</div>
-        <div class="sidebar-item" onclick="openReader()">📖 Browse published</div>
-        <div class="sidebar-item" onclick="backToLanding()">← Back to Home</div>
+        <div class="sidebar-item" onclick="action.saveDraft()">✦ New Document</div>
+        <div class="sidebar-item" onclick="action.openReader()">📖 Browse published</div>
+        <div class="sidebar-item" onclick="action.backToLanding()">← Back to Home</div>
       </div>
     </nav>
 
     <div class="main">
       <div class="tabs">
-        <div class="tab active" id="tab-editor"       onclick="switchTab('editor')">Editor</div>
-        <div class="tab"        id="tab-proposals"    onclick="switchTab('proposals')">Proposals <span class="tab-count" id="tc-proposals">3</span></div>
-        <div class="tab"        id="tab-versions"     onclick="switchTab('versions')">Versions <span class="tab-count">4</span></div>
-        <div class="tab"        id="tab-contributors" onclick="switchTab('contributors')">Contributors <span class="tab-count">2</span></div>
+        <div class="tab active" id="tab-editor"       onclick="action.switchTab('editor')">Editor</div>
+        <div class="tab"        id="tab-proposals"    onclick="action.switchTab('proposals')">Proposals <span class="tab-count" id="tc-proposals">3</span></div>
+        <div class="tab"        id="tab-versions"     onclick="action.switchTab('versions')">Versions <span class="tab-count">4</span></div>
+        <div class="tab"        id="tab-contributors" onclick="action.switchTab('contributors')">Contributors <span class="tab-count">2</span></div>
       </div>
 
       <!-- ─── EDITOR ─── -->
@@ -389,7 +389,7 @@
               <div class="panel-card-head">Open Proposals</div>
               <div class="panel-card-body" style="padding:10px 14px;">
                 <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--jade);margin-bottom:4px;">⟳ 3 open proposals</div>
-                <button class="btn-sm btn-sm-ghost" style="width:100%;text-align:center;" onclick="switchTab('proposals')">Review all →</button>
+                <button class="btn-sm btn-sm-ghost" style="width:100%;text-align:center;" onclick="action.switchTab('proposals')">Review all →</button>
               </div>
             </div>
           </div>
@@ -400,127 +400,45 @@
       <div class="content panel" id="panel-proposals">
         <div class="section-hd">
           <div class="section-title">Proposals</div>
-          <button class="btn btn-accent" style="font-size:12px;" onclick="openProposalModal()">+ Open Proposal</button>
+          <button class="btn btn-accent" style="font-size:12px;" onclick="action.openProposalModal()">+ Open Proposal</button>
         </div>
-        <div class="proposals-list" id="proposals-list">
-
-          <div class="proposal-card" id="prop-1">
-            <div class="proposal-icon open">⟳</div>
-            <div class="proposal-body">
-              <div class="proposal-title">Revised opening — paralinguistic framing</div>
-              <div class="proposal-desc">Expands the Mandarin tonal example and reframes the opening argument. Adds the <em>mā</em>/<em>mǎ</em> example inline.</div>
-              <div class="proposal-footer">
-                <span class="proposal-by">by Tunde Mensah · 4h ago</span>
-                <span class="pill pill-draft">open</span>
-                <span class="proposal-diff diff-add">+5</span>
-                <span class="proposal-diff diff-del">−5</span>
-              </div>
-              <div id="diff-inline-1" style="display:none;">
-                <div class="diff-block">
-                  <div class="diff-line diff-line-ctx"><span class="diff-line-num">1</span> There is a language spoken only in the spaces between words —</div>
-                  <div class="diff-line diff-line-del"><span class="diff-line-num">2</span>− the soft architecture of breath before utterance, the grammar of hesitation. Linguists call these phenomena <em>paralinguistic features</em>, but the term feels clinical</div>
-                  <div class="diff-line diff-line-add"><span class="diff-line-num">2</span>+ the soft architecture of breath before utterance. In Mandarin, a rising tone on the syllable <em>mā</em> yields mother; a falling tone, to scold. This is what linguists call <em>paralinguistic features</em> — a term that feels clinical</div>
-                  <div class="diff-line diff-line-ctx"><span class="diff-line-num">3</span>  for something that carries the full weight of what we cannot say.</div>
-                </div>
-              </div>
-            </div>
-            <div class="proposal-actions">
-              <button class="btn-sm btn-sm-jade"  onclick="mergeProposal('prop-1','tc-proposals')">Accept</button>
-              <button class="btn-sm btn-sm-ghost" onclick="toggleInlineDiff('diff-inline-1',this)">View diff</button>
-              <button class="btn-sm btn-sm-danger" onclick="rejectProposal('prop-1','tc-proposals')">Reject</button>
-            </div>
-          </div>
-
-          <div class="proposal-card" id="prop-2">
-            <div class="proposal-icon open">⟳</div>
-            <div class="proposal-body">
-              <div class="proposal-title">Correct Ubykh consonant count</div>
-              <div class="proposal-desc">Phonological sources put the count at 80–84 depending on dialect grouping. Proposes a range with context.</div>
-              <div class="proposal-footer">
-                <span class="proposal-by">by Remi Osei · 1d ago</span>
-                <span class="pill pill-draft">open</span>
-                <span class="proposal-diff diff-add">+2</span>
-                <span class="proposal-diff diff-del">−1</span>
-              </div>
-              <div id="diff-inline-2" style="display:none;">
-                <div class="diff-block">
-                  <div class="diff-line diff-line-ctx"><span class="diff-line-num">1</span> Ubykh, a language of the Caucasus, died with its last native speaker in 1992.</div>
-                  <div class="diff-line diff-line-del"><span class="diff-line-num">2</span>− It had eighty-four consonants.</div>
-                  <div class="diff-line diff-line-add"><span class="diff-line-num">2</span>+ It had between eighty and eighty-four consonants, depending on how dialect variants are grouped.</div>
-                  <div class="diff-line diff-line-ctx"><span class="diff-line-num">3</span>  No recording fully captures what it sounded like in full rhetorical flight.</div>
-                </div>
-              </div>
-            </div>
-            <div class="proposal-actions">
-              <button class="btn-sm btn-sm-jade"  onclick="mergeProposal('prop-2','tc-proposals')">Accept</button>
-              <button class="btn-sm btn-sm-ghost" onclick="toggleInlineDiff('diff-inline-2',this)">View diff</button>
-              <button class="btn-sm btn-sm-danger" onclick="rejectProposal('prop-2','tc-proposals')">Reject</button>
-            </div>
-          </div>
-
-          <div class="proposal-card" id="prop-3">
-            <div class="proposal-icon open">⟳</div>
-            <div class="proposal-body">
-              <div class="proposal-title">Soften the Everett claim</div>
-              <div class="proposal-desc">Adds hedging language around the Pirahã recursion argument and notes the 2009 follow-up debate.</div>
-              <div class="proposal-footer">
-                <span class="proposal-by">by Kwame A. · 2d ago</span>
-                <span class="pill pill-draft">open</span>
-                <span class="proposal-diff diff-add">+3</span>
-                <span class="proposal-diff diff-del">−2</span>
-              </div>
-              <div id="diff-inline-3" style="display:none;">
-                <div class="diff-block">
-                  <div class="diff-line diff-line-ctx"><span class="diff-line-num">1</span>  The Pirahã of the Amazon, studied controversially by Daniel Everett,</div>
-                  <div class="diff-line diff-line-del"><span class="diff-line-num">2</span>− reportedly lack recursion in their grammar — the ability to embed clauses that Chomsky argued was universal.</div>
-                  <div class="diff-line diff-line-add"><span class="diff-line-num">2</span>+ reportedly lack recursion — the embedding of clauses within clauses. Everett's claim, contested sharply since 2009, remains one of the most heated debates in modern linguistics.</div>
-                  <div class="diff-line diff-line-ctx"><span class="diff-line-num">3</span>  Whether this is true remains debated, but the possibility alone unsettles something foundational.</div>
-                </div>
-              </div>
-            </div>
-            <div class="proposal-actions">
-              <button class="btn-sm btn-sm-jade"  onclick="mergeProposal('prop-3','tc-proposals')">Accept</button>
-              <button class="btn-sm btn-sm-ghost" onclick="toggleInlineDiff('diff-inline-3',this)">View diff</button>
-              <button class="btn-sm btn-sm-danger" onclick="rejectProposal('prop-3','tc-proposals')">Reject</button>
-            </div>
-          </div>
-
-        </div>
+        <!-- Rendered by renderProposals() from state.app.proposals -->
+        <div class="proposals-list" id="proposals-list"></div>
       </div>
 
       <!-- ─── VERSIONS ─── -->
       <div class="content panel" id="panel-versions">
         <div class="section-hd">
           <div class="section-title">Version History</div>
-          <button class="btn btn-accent" style="font-size:12px;" onclick="createVersion()">Create Snapshot</button>
+          <button class="btn btn-accent" style="font-size:12px;" onclick="action.createVersion()">Create Snapshot</button>
         </div>
         <div class="version-table" style="margin-bottom:24px;">
           <div class="vt-row head">
             <div>Version</div><div>Message</div><div>Author</div><div>Date</div><div>State</div><div></div>
           </div>
-          <div class="vt-row" onclick="showDiff('v3','v4')">
+          <div class="vt-row" onclick="action.showDiff('v3','v4')">
             <div><span class="vt-tag current-draft">v4 · draft</span></div>
             <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Add Pirahã section + Everett notes</div>
             <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
             <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Today, 14:32</div>
             <div><span class="pill pill-draft">draft</span></div>
-            <div><button class="vt-diff-btn" onclick="event.stopPropagation();showDiff('v3','v4')">diff ↓</button></div>
+            <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v3','v4')">diff ↓</button></div>
           </div>
-          <div class="vt-row" onclick="showDiff('v2','v3')">
+          <div class="vt-row" onclick="action.showDiff('v2','v3')">
             <div><span class="vt-tag">v3</span></div>
             <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Ubykh passage revision — consonant count corrected</div>
             <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
             <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Yesterday</div>
             <div><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint)">unpublished</span></div>
-            <div><button class="vt-diff-btn" onclick="event.stopPropagation();showDiff('v2','v3')">diff ↓</button></div>
+            <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v2','v3')">diff ↓</button></div>
           </div>
-          <div class="vt-row" onclick="showDiff('v1','v2')">
+          <div class="vt-row" onclick="action.showDiff('v1','v2')">
             <div><span class="vt-tag published">v2</span></div>
             <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Opening rewrite — paralinguistic framing</div>
             <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
             <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Jun 29, 09:14</div>
             <div><span class="pill pill-published">published</span></div>
-            <div><button class="vt-diff-btn" onclick="event.stopPropagation();showDiff('v1','v2')">diff ↓</button></div>
+            <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v1','v2')">diff ↓</button></div>
           </div>
           <div class="vt-row">
             <div><span class="vt-tag">v1</span></div>
@@ -541,12 +459,12 @@
             <div class="diff-viewer-meta">
               <span class="diff-stat-add" id="diff-stat-add"></span>
               <span class="diff-stat-del" id="diff-stat-del"></span>
-              <button class="btn-sm btn-sm-ghost" style="color:#888;border-color:#444;" onclick="document.getElementById('diff-viewer').style.display='none'">Close ✕</button>
+              <button class="btn-sm btn-sm-ghost" style="color:#888;border-color:#444;" onclick="action.closeDiff()">Close ✕</button>
             </div>
           </div>
           <div class="diff-viewer-tabs">
-            <div class="diff-tab active" id="diff-tab-unified" onclick="switchDiffView('unified')">Unified</div>
-            <div class="diff-tab"        id="diff-tab-split"   onclick="switchDiffView('split')">Side by side</div>
+            <div class="diff-tab active" id="diff-tab-unified" onclick="action.switchDiffView('unified')">Unified</div>
+            <div class="diff-tab"        id="diff-tab-split"   onclick="action.switchDiffView('split')">Side by side</div>
           </div>
           <div class="diff-pane active" id="diff-pane-unified">
             <div class="diff-block-inner" id="diff-unified-content"></div>
@@ -561,7 +479,7 @@
       <div class="content panel" id="panel-contributors">
         <div class="section-hd">
           <div class="section-title">Contributors</div>
-          <button class="btn btn-accent" style="font-size:12px;" onclick="inviteContrib()">+ Invite Contributor</button>
+          <button class="btn btn-accent" style="font-size:12px;" onclick="action.inviteContrib()">+ Invite Contributor</button>
         </div>
         <div class="contrib-table">
           <div class="ct-row head">
@@ -572,30 +490,8 @@
             <div style="width:80px;font-size:10px;">Status</div>
             <div style="width:80px;"></div>
           </div>
-          <div class="ct-row">
-            <div class="mini-avatar" style="background:var(--jade)">TM</div>
-            <div class="ct-name">Tunde Mensah</div>
-            <div class="ct-email">t.mensah@example.com</div>
-            <div style="width:140px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">1 open · 2 merged</div>
-            <div class="ct-status" style="width:80px;">active</div>
-            <div style="width:80px;"><button class="btn-sm btn-sm-danger" onclick="revokeContrib(this)">Revoke</button></div>
-          </div>
-          <div class="ct-row">
-            <div class="mini-avatar" style="background:var(--plum)">RO</div>
-            <div class="ct-name">Remi Osei</div>
-            <div class="ct-email">r.osei@example.com</div>
-            <div style="width:140px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">2 open · 0 merged</div>
-            <div class="ct-status" style="width:80px;">active</div>
-            <div style="width:80px;"><button class="btn-sm btn-sm-danger" onclick="revokeContrib(this)">Revoke</button></div>
-          </div>
-          <div class="ct-row">
-            <div class="mini-avatar" style="background:#7a5a10">KA</div>
-            <div class="ct-name">Kwame Asante</div>
-            <div class="ct-email">k.asante@example.com</div>
-            <div style="width:140px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">1 open · 1 merged</div>
-            <div class="ct-status" style="width:80px;">active</div>
-            <div style="width:80px;"><button class="btn-sm btn-sm-danger" onclick="revokeContrib(this)">Revoke</button></div>
-          </div>
+          <!-- Rendered by renderContributors() from state.app.contributors -->
+          <div id="contributors-body"></div>
         </div>
         <div style="margin-top:20px;background:var(--parchment-warm);border:1px solid var(--parchment-border);border-radius:8px;padding:16px 20px;">
           <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--ink)">Contributor permissions</div>
@@ -611,9 +507,6 @@
 <div id="toast">Saved.</div>
 
 <script src="app.js"></script>
-<script>
-  // Populate reader feed on page load so it's ready when opened
-  renderFeed();
-</script>
+<!-- app.js boot() function initialises all state and renders on load -->
 </body>
 </html>

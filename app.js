@@ -1,37 +1,54 @@
 /* ══════════════════════════════════════════════════════
-   WriteWinged — app.js
+   WriteWinged — app.js  (state-first rewrite)
+
+   Architecture:
+   ┌─────────────────────────────────────────────────┐
+   │  STATE  — plain JS objects, single source of     │
+   │           truth. Never read the DOM for data.    │
+   ├─────────────────────────────────────────────────┤
+   │  RENDER — pure functions: state → DOM.           │
+   │           Called after every state mutation.     │
+   ├─────────────────────────────────────────────────┤
+   │  ACTIONS — user intent handlers. Mutate state,  │
+   │            then call the relevant render fn.     │
+   └─────────────────────────────────────────────────┘
+
+   When you move to SvelteKit each STATE block becomes
+   a $state() / writable store, each RENDER block
+   disappears (Svelte does it), each ACTION becomes a
+   component method or a store action.
+
    Sections:
-   1.  Screen navigation
-   2.  Reader / discover page
-   3.  App tab switching
-   4.  Toast
-   5.  Editor actions
-   6.  Proposals
-   7.  Contributors
-   8.  Diff data & viewer
+     1.  Seed data  (replace with API calls)
+     2.  Application state
+     3.  Render helpers
+     4.  Render — screen / navigation
+     5.  Render — reader feed
+     6.  Render — reader article
+     7.  Render — app tabs
+     8.  Render — proposals
+     9.  Render — contributors
+    10.  Render — diff viewer
+    11.  Render — toast
+    12.  Actions — navigation
+    13.  Actions — reader
+    14.  Actions — app tabs
+    15.  Actions — editor
+    16.  Actions — proposals
+    17.  Actions — contributors
+    18.  Actions — diff viewer
+    19.  Boot
 ══════════════════════════════════════════════════════ */
 
-/* ─── 1. SCREEN NAVIGATION ─── */
 
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  const target = document.getElementById(id);
-  if (target) {
-    target.classList.add('active');
-    window.scrollTo(0, 0);
-  }
-}
+/* ══════════════════════════════════════════════════
+   1. SEED DATA
+   In SvelteKit these objects come from
+   +page.server.js load() functions calling your API.
+   Shape mirrors your FastAPI response schemas exactly.
+══════════════════════════════════════════════════════ */
 
-function enterApp()      { showScreen('screen-app'); }
-function backToLanding() { showScreen('screen-landing'); }
-function openReader()    { showScreen('screen-reader'); renderFeed(); }
-function backFromReader(){ showScreen('screen-landing'); }
-
-
-/* ─── 2. READER / DISCOVER PAGE ─── */
-
-/* Published articles data — would come from GET /documents?published=true */
-const ARTICLES = [
+const SEED_ARTICLES = [
   {
     id: 'a1',
     title: 'The Architecture of Forgotten Languages',
@@ -49,8 +66,8 @@ const ARTICLES = [
       { type: 'p',  text: 'There is a language spoken only in the spaces between words — the soft architecture of breath before utterance, the grammar of hesitation. Linguists call these phenomena paralinguistic features, but the term feels clinical for something that carries the full weight of what we cannot say.' },
       { type: 'p',  text: 'In Mandarin, a rising tone on the syllable mā yields mother; a falling tone, to scold. This tonal precision is one face of what linguists call the prosodic layer — the musical strata beneath meaning that most of us process without knowing we do so.' },
       { type: 'h2', text: 'II. What the Tongue Remembers' },
-      { type: 'p',  text: 'Ubykh, a language of the Caucasus, died with its last native speaker in 1992. It had between eighty and eighty-four consonants, depending on how dialect variants are grouped. No recording fully captures what it sounded like when spoken in full rhetorical flight — in argument, in grief, in the telling of a particular kind of joke that has no equivalent elsewhere.' },
-      { type: 'p',  text: 'What is lost with a language is not only vocabulary but an entire architecture of possible thought. The Pirahã of the Amazon, studied controversially by Daniel Everett, reportedly lack recursion in their grammar — the ability to embed clauses within clauses that many linguists once held to be universal.' },
+      { type: 'p',  text: 'Ubykh, a language of the Caucasus, died with its last native speaker in 1992. It had between eighty and eighty-four consonants, depending on how dialect variants are grouped. No recording fully captures what it sounded like when spoken in full rhetorical flight.' },
+      { type: 'p',  text: 'The Pirahã of the Amazon, studied controversially by Daniel Everett, reportedly lack recursion — the embedding of clauses within clauses that many linguists once held to be universal. Everett\'s claim, contested sharply since 2009, remains one of the most heated debates in modern linguistics.' },
       { type: 'p',  text: 'Whether this is true remains debated. But the possibility alone unsettles something foundational in how we understand the relationship between language and mind.' },
     ]
   },
@@ -67,10 +84,10 @@ const ARTICLES = [
     tag: 'Essay',
     featured: false,
     body: [
-      { type: 'p', text: 'Silence is not the absence of sound but a presence in its own right — a field with texture, duration, and intent. The silence before a sentence means something different from the silence after one. The pause between a question and its answer is alive with probability.' },
+      { type: 'p',  text: 'Silence is not the absence of sound but a presence in its own right — a field with texture, duration, and intent. The silence before a sentence means something different from the silence after one. The pause between a question and its answer is alive with probability.' },
       { type: 'h2', text: 'The Grammar of Pauses' },
-      { type: 'p', text: 'John Cage, composing his famous 4\'33", was not presenting emptiness. He was framing the ambient world as music: the shuffle of programmes, the cough from the third row, a car passing outside the hall. Silence, once bracketed, becomes content.' },
-      { type: 'p', text: 'In Japanese, the concept of ma — often translated as negative space or interval — functions architecturally. It is the void that gives the room its shape, the rest that gives the phrase its rhythm.' },
+      { type: 'p',  text: 'John Cage, composing his famous 4\'33", was not presenting emptiness. He was framing the ambient world as music: the shuffle of programmes, the cough from the third row, a car passing outside the hall.' },
+      { type: 'p',  text: 'In Japanese, the concept of ma — often translated as negative space or interval — functions architecturally. It is the void that gives the room its shape, the rest that gives the phrase its rhythm.' },
     ]
   },
   {
@@ -86,10 +103,10 @@ const ARTICLES = [
     tag: 'Creative',
     featured: false,
     body: [
-      { type: 'p', text: 'If we could map the topography of a night\'s dreaming — charting its rivers, its sudden chasms, its familiar streets rearranged by logic that feels, in the moment, completely coherent — what kind of atlas would we find ourselves inside?' },
+      { type: 'p',  text: 'If we could map the topography of a night\'s dreaming — charting its rivers, its sudden chasms, its familiar streets rearranged by logic that feels completely coherent — what kind of atlas would we find ourselves inside?' },
       { type: 'h2', text: 'The Territory' },
-      { type: 'p', text: 'The house keeps adding rooms. This is the oldest dream-motif I know: the door you\'ve never noticed, behind it a whole wing unaccounted for. In the dream it feels like discovery. In the morning it feels like something about the self that hasn\'t yet been furnished.' },
-      { type: 'p', text: 'Freud would have answers. His answers were too neat. I prefer the rawer version: that some part of the mind builds what the waking mind cannot afford to.' },
+      { type: 'p',  text: 'The house keeps adding rooms. This is the oldest dream-motif I know: the door you\'ve never noticed, behind it a whole wing unaccounted for. In the dream it feels like discovery. In the morning it feels like something about the self that hasn\'t yet been furnished.' },
+      { type: 'p',  text: 'Freud would have answers. His answers were too neat. I prefer the rawer version: that some part of the mind builds what the waking mind cannot afford to.' },
     ]
   },
   {
@@ -105,291 +122,646 @@ const ARTICLES = [
     tag: 'History',
     featured: false,
     body: [
-      { type: 'p', text: 'The pastoral tradition romanticises the countryside as a refuge from urban disorder. But the English countryside that poets praised was already, by the seventeenth century, a managed and contested space — enclosed, drained, and surveyed.' },
+      { type: 'p',  text: 'The pastoral tradition romanticises the countryside as a refuge from urban disorder. But the English countryside that poets praised was already, by the seventeenth century, a managed and contested space — enclosed, drained, and surveyed.' },
       { type: 'h2', text: 'What the Enclosure Acts Took' },
-      { type: 'p', text: 'Between 1750 and 1850, over 4000 Enclosure Acts passed through Parliament, reorganising something like a sixth of England\'s land. Common land — grazed by the poor, gleaned by the landless — was absorbed into private holdings. The poem about the peaceful field was often written after its commons had already been fenced.' },
-      { type: 'p', text: 'Oliver Goldsmith\'s The Deserted Village (1770) captures the tension: it mourns a lost rural community even as the forces displacing that community were being celebrated elsewhere as progress and improvement.' },
+      { type: 'p',  text: 'Between 1750 and 1850, over 4000 Enclosure Acts passed through Parliament, reorganising something like a sixth of England\'s land. Common land was absorbed into private holdings. The poem about the peaceful field was often written after its commons had already been fenced.' },
+      { type: 'p',  text: 'Oliver Goldsmith\'s The Deserted Village (1770) mourns a lost rural community even as the forces displacing that community were being celebrated elsewhere as progress.' },
     ]
   },
 ];
 
-let currentFilter = 'All';
-let currentArticleId = null;
+const SEED_PROPOSALS = [
+  {
+    id: 'prop-1',
+    title: 'Revised opening — paralinguistic framing',
+    description: 'Expands the Mandarin tonal example and reframes the opening argument. Adds the mā/mǎ example inline.',
+    author: 'Tunde Mensah',
+    age: '4h ago',
+    status: 'open',   // 'open' | 'merged' | 'rejected'
+    additions: 5,
+    deletions: 5,
+    diffExpanded: false,
+    diff: [
+      { t: 'ctx', n: '1', text: 'There is a language spoken only in the spaces between words —' },
+      { t: 'del', n: '2', text: 'the soft architecture of breath before utterance, the grammar of hesitation. Linguists call these phenomena paralinguistic features, but the term feels clinical' },
+      { t: 'add', n: '2', text: 'the soft architecture of breath before utterance. In Mandarin, a rising tone on mā yields mother; a falling tone, to scold. This is what linguists call paralinguistic features — a term that feels clinical' },
+      { t: 'ctx', n: '3', text: 'for something that carries the full weight of what we cannot say.' },
+    ]
+  },
+  {
+    id: 'prop-2',
+    title: 'Correct Ubykh consonant count',
+    description: 'Phonological sources put the count at 80–84 depending on dialect grouping. Proposes a range with context.',
+    author: 'Remi Osei',
+    age: '1d ago',
+    status: 'open',
+    additions: 2,
+    deletions: 1,
+    diffExpanded: false,
+    diff: [
+      { t: 'ctx', n: '1', text: 'Ubykh, a language of the Caucasus, died with its last native speaker in 1992.' },
+      { t: 'del', n: '2', text: 'It had eighty-four consonants.' },
+      { t: 'add', n: '2', text: 'It had between eighty and eighty-four consonants, depending on how dialect variants are grouped.' },
+      { t: 'ctx', n: '3', text: 'No recording fully captures what it sounded like in full rhetorical flight.' },
+    ]
+  },
+  {
+    id: 'prop-3',
+    title: 'Soften the Everett claim',
+    description: 'Adds hedging language around the Pirahã recursion argument and notes the 2009 follow-up debate.',
+    author: 'Kwame A.',
+    age: '2d ago',
+    status: 'open',
+    additions: 3,
+    deletions: 2,
+    diffExpanded: false,
+    diff: [
+      { t: 'ctx', n: '1', text: 'The Pirahã of the Amazon, studied controversially by Daniel Everett,' },
+      { t: 'del', n: '2', text: 'reportedly lack recursion in their grammar — the ability to embed clauses that Chomsky argued was universal.' },
+      { t: 'add', n: '2', text: 'reportedly lack recursion — the embedding of clauses within clauses. Everett\'s claim, contested sharply since 2009, remains one of the most heated debates in modern linguistics.' },
+      { t: 'ctx', n: '3', text: 'Whether this is true remains debated, but the possibility alone unsettles something foundational.' },
+    ]
+  },
+];
 
-function renderFeed() {
-  // always show the feed first (not single article) when opening reader
-  document.getElementById('rd-feed-view').style.display = '';
-  document.getElementById('rd-article-view').style.display = 'none';
-  filterFeed(currentFilter);
-}
+const SEED_CONTRIBUTORS = [
+  { id: 'c1', initials: 'TM', color: '#2a6b5c', name: 'Tunde Mensah', email: 't.mensah@example.com', openProposals: 1, mergedProposals: 2, status: 'active' },
+  { id: 'c2', initials: 'RO', color: '#5c3a7a', name: 'Remi Osei',    email: 'r.osei@example.com',    openProposals: 2, mergedProposals: 0, status: 'active' },
+  { id: 'c3', initials: 'KA', color: '#7a5a10', name: 'Kwame Asante', email: 'k.asante@example.com', openProposals: 1, mergedProposals: 1, status: 'active' },
+];
 
-function filterFeed(tag) {
-  currentFilter = tag;
-
-  // update chip states
-  document.querySelectorAll('.rd-filter-chip').forEach(c => {
-    c.classList.toggle('active', c.dataset.tag === tag);
-  });
-
-  const filtered = tag === 'All' ? ARTICLES : ARTICLES.filter(a => a.tag === tag);
-  document.getElementById('rd-result-count').textContent = filtered.length + ' piece' + (filtered.length !== 1 ? 's' : '');
-
-  const feed = document.getElementById('rd-feed');
-  feed.innerHTML = filtered.map((a, i) => `
-    <div class="rd-card ${a.featured && i === 0 ? 'rd-card-featured' : ''}" onclick="openArticle('${a.id}')">
-      <div class="rd-card-main">
-        <div class="rd-card-meta">
-          <span class="rd-card-author">
-            <span class="rd-card-author-av" style="background:${a.authorColor}">${a.authorInitials}</span>
-            ${a.author}
-          </span>
-          <span class="rd-card-tag">${a.tag}</span>
-          <span class="rd-card-tag">${a.published}</span>
-        </div>
-        <div class="rd-card-title">${a.title}</div>
-        <div class="rd-card-excerpt">${a.excerpt}</div>
-        <div class="rd-card-footer">
-          <span class="rd-card-stat">📝 ${a.words.toLocaleString()} words</span>
-          <span class="rd-card-stat">📌 ${a.version}</span>
-          <button class="rd-card-read-btn">Read →</button>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function openArticle(id) {
-  const article = ARTICLES.find(a => a.id === id);
-  if (!article) return;
-  currentArticleId = id;
-
-  const bodyHtml = article.body.map(b => {
-    if (b.type === 'h2') return `<h2>${b.text}</h2>`;
-    return `<p>${b.text}</p>`;
-  }).join('');
-
-  document.getElementById('rd-article-title').textContent = article.title;
-  document.getElementById('rd-article-tag').textContent = article.tag;
-  document.getElementById('rd-article-av').style.background = article.authorColor;
-  document.getElementById('rd-article-av').textContent = article.authorInitials;
-  document.getElementById('rd-article-author-name').textContent = article.author;
-  document.getElementById('rd-article-date').textContent = 'Published ' + article.published;
-  document.getElementById('rd-article-body').innerHTML = bodyHtml;
-  document.getElementById('rd-article-version').textContent = article.version + ' · published';
-  document.getElementById('rd-article-words').textContent = article.words.toLocaleString() + ' words';
-
-  document.getElementById('rd-feed-view').style.display = 'none';
-  document.getElementById('rd-article-view').style.display = 'block';
-
-  // scroll reader screen to top
-  document.getElementById('screen-reader').scrollTo(0, 0);
-}
-
-function backToFeed() {
-  document.getElementById('rd-feed-view').style.display = '';
-  document.getElementById('rd-article-view').style.display = 'none';
-  document.getElementById('screen-reader').scrollTo(0, 0);
-}
-
-
-/* ─── 3. APP TAB SWITCHING ─── */
-
-function switchTab(name) {
-  ['editor', 'proposals', 'versions', 'contributors'].forEach(t => {
-    document.getElementById('tab-' + t).classList.remove('active');
-    document.getElementById('panel-' + t).classList.remove('active');
-  });
-  document.getElementById('tab-' + name).classList.add('active');
-  document.getElementById('panel-' + name).classList.add('active');
-}
-
-
-/* ─── 4. TOAST ─── */
-
-function toast(msg, color) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.borderLeftColor = color || 'var(--accent)';
-  t.style.display = 'block';
-  setTimeout(() => { t.style.display = 'none'; }, 2400);
-}
-
-
-/* ─── 5. EDITOR ACTIONS ─── */
-
-function saveDraft()        { toast('✓ Draft saved as v4'); }
-function showPublishModal() { toast('✦ Publishing v4 as the live version…', 'var(--jade)'); }
-function createVersion()    { toast('✓ Snapshot created: v5 (draft)', 'var(--jade)'); }
-function inviteContrib() {
-  const email = prompt('Enter contributor email:');
-  if (email) toast('Invitation sent to ' + email, 'var(--jade)');
-}
-function openProposalModal() { toast('✦ Proposal form would open here.'); }
-
-
-/* ─── 6. PROPOSALS ─── */
-
-function toggleInlineDiff(id, btn) {
-  const el = document.getElementById(id);
-  const show = el.style.display === 'none';
-  el.style.display = show ? 'block' : 'none';
-  btn.textContent = show ? 'Hide diff' : 'View diff';
-}
-
-function mergeProposal(cardId, countId) {
-  const card = document.getElementById(cardId);
-  const icon = card.querySelector('.proposal-icon');
-  icon.className = 'proposal-icon merged';
-  icon.textContent = '✓';
-  const pill = card.querySelector('.pill');
-  pill.className = 'pill';
-  pill.textContent = 'merged';
-  pill.style.background = 'var(--plum-light)';
-  pill.style.color = 'var(--plum)';
-  card.querySelector('.proposal-actions').innerHTML =
-    '<span style="font-family:\'DM Mono\',monospace;font-size:11px;color:var(--jade);">Merged into draft ✓</span>';
-  const diff = card.querySelector('[id^=diff-inline]');
-  if (diff) diff.style.display = 'none';
-  _updateCount(countId, -1);
-  toast('✓ Proposal merged into draft', 'var(--jade)');
-}
-
-function rejectProposal(cardId, countId) {
-  const card = document.getElementById(cardId);
-  const icon = card.querySelector('.proposal-icon');
-  icon.className = 'proposal-icon rejected';
-  icon.textContent = '✕';
-  const pill = card.querySelector('.pill');
-  pill.textContent = 'rejected';
-  pill.style.background = '#f5e0e0';
-  pill.style.color = '#a33';
-  card.querySelector('.proposal-actions').innerHTML =
-    '<span style="font-family:\'DM Mono\',monospace;font-size:11px;color:#c0392b;">Rejected</span>';
-  const diff = card.querySelector('[id^=diff-inline]');
-  if (diff) diff.style.display = 'none';
-  _updateCount(countId, -1);
-  toast('Proposal rejected.', 'var(--ink-faint)');
-}
-
-function _updateCount(id, delta) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.textContent = Math.max(0, parseInt(el.textContent) + delta);
-}
-
-
-/* ─── 7. CONTRIBUTORS ─── */
-
-function revokeContrib(btn) {
-  const row = btn.closest('.ct-row');
-  const name = row.querySelector('.ct-name').textContent;
-  if (confirm('Revoke contributor access for ' + name + '?')) {
-    row.style.opacity = '0.35';
-    btn.textContent = 'Revoked';
-    btn.disabled = true;
-    toast('Access revoked for ' + name + '.', 'var(--ink-faint)');
-  }
-}
-
-
-/* ─── 8. DIFF DATA & VIEWER ─── */
-
-const DIFFS = {
+const SEED_DIFFS = {
   'v3-v4': {
     title: 'Comparing v3 → v4',
-    add: '+8 additions', del: '−3 deletions',
+    additions: 8, deletions: 3,
     lines: [
-      { t:'hdr', text:'@@ §II. What the Tongue Remembers @@' },
-      { t:'ctx', n:'12', text:'  The Pirahã of the Amazon, studied controversially by Daniel Everett,' },
-      { t:'del', n:'13', text:'  reportedly lack recursion in their grammar — the ability to embed clauses' },
-      { t:'del', n:'14', text:'  within clauses that Chomsky once argued was the universal bedrock of language.' },
-      { t:'add', n:'13', text:'  reportedly lack recursion — the embedding of clauses within clauses that many' },
-      { t:'add', n:'14', text:'  linguists once held to be universal. Everett\'s claim, contested sharply since' },
-      { t:'add', n:'15', text:'  2009, remains one of the most heated debates in modern linguistics.' },
-      { t:'ctx', n:'16', text:'  Whether this is true remains debated, but the possibility alone unsettles' },
-      { t:'ctx', n:'17', text:'  something foundational in how we understand language and mind.' },
+      { t: 'hdr', text: '@@ §II. What the Tongue Remembers @@' },
+      { t: 'ctx', n: '12', text: '  The Pirahã of the Amazon, studied controversially by Daniel Everett,' },
+      { t: 'del', n: '13', text: '  reportedly lack recursion in their grammar — the ability to embed clauses' },
+      { t: 'del', n: '14', text: '  within clauses that Chomsky once argued was the universal bedrock of language.' },
+      { t: 'add', n: '13', text: '  reportedly lack recursion — the embedding of clauses within clauses that many' },
+      { t: 'add', n: '14', text: '  linguists once held to be universal. Everett\'s claim, contested sharply since' },
+      { t: 'add', n: '15', text: '  2009, remains one of the most heated debates in modern linguistics.' },
+      { t: 'ctx', n: '16', text: '  Whether this is true remains debated, but the possibility alone unsettles' },
+      { t: 'ctx', n: '17', text: '  something foundational in how we understand language and mind.' },
     ]
   },
   'v2-v3': {
     title: 'Comparing v2 → v3',
-    add: '+2 additions', del: '−1 deletion',
+    additions: 2, deletions: 1,
     lines: [
-      { t:'hdr', text:'@@ §II. What the Tongue Remembers @@' },
-      { t:'ctx', n:'8',  text:'  Ubykh, a language of the Caucasus, died with its last native speaker in 1992.' },
-      { t:'del', n:'9',  text:'  It had eighty-four consonants.' },
-      { t:'add', n:'9',  text:'  It had between eighty and eighty-four consonants, depending on how' },
-      { t:'add', n:'10', text:'  dialect variants are grouped — a range that speaks to the difficulty' },
-      { t:'ctx', n:'11', text:'  of fully cataloguing a language from outside its community of speakers.' },
+      { t: 'hdr', text: '@@ §II. What the Tongue Remembers @@' },
+      { t: 'ctx', n: '8',  text: '  Ubykh, a language of the Caucasus, died with its last native speaker in 1992.' },
+      { t: 'del', n: '9',  text: '  It had eighty-four consonants.' },
+      { t: 'add', n: '9',  text: '  It had between eighty and eighty-four consonants, depending on how' },
+      { t: 'add', n: '10', text: '  dialect variants are grouped — a range that speaks to the difficulty' },
+      { t: 'ctx', n: '11', text: '  of fully cataloguing a language from outside its community of speakers.' },
     ]
   },
   'v1-v2': {
     title: 'Comparing v1 → v2',
-    add: '+5 additions', del: '−5 deletions',
+    additions: 5, deletions: 5,
     lines: [
-      { t:'hdr', text:'@@ §I. The Breath Between Words @@' },
-      { t:'del', n:'1', text:'  Words are only part of what we say.' },
-      { t:'del', n:'2', text:'  The rest lives in tone and rhythm.' },
-      { t:'add', n:'1', text:'  There is a language spoken only in the spaces between words —' },
-      { t:'add', n:'2', text:'  the soft architecture of breath before utterance, the grammar of hesitation.' },
-      { t:'ctx', n:'3', text:'  Linguists call these phenomena paralinguistic features, but the term feels' },
-      { t:'ctx', n:'4', text:'  clinical for something that carries the full weight of what we cannot say.' },
+      { t: 'hdr', text: '@@ §I. The Breath Between Words @@' },
+      { t: 'del', n: '1', text: '  Words are only part of what we say.' },
+      { t: 'del', n: '2', text: '  The rest lives in tone and rhythm.' },
+      { t: 'add', n: '1', text: '  There is a language spoken only in the spaces between words —' },
+      { t: 'add', n: '2', text: '  the soft architecture of breath before utterance, the grammar of hesitation.' },
+      { t: 'ctx', n: '3', text: '  Linguists call these phenomena paralinguistic features, but the term feels' },
+      { t: 'ctx', n: '4', text: '  clinical for something that carries the full weight of what we cannot say.' },
     ]
   }
 };
 
-function showDiff(from, to) {
-  const key = from + '-' + to;
-  const d = DIFFS[key];
-  if (!d) return;
 
-  document.getElementById('diff-viewer-title').textContent = d.title;
-  document.getElementById('diff-stat-add').textContent = d.add;
-  document.getElementById('diff-stat-del').textContent = d.del;
-  _renderUnified(d.lines);
-  _renderSplit(d.lines);
+/* ══════════════════════════════════════════════════
+   2. APPLICATION STATE
+   One object. Everything the UI needs lives here.
+   Never write to the DOM to "save" data — write here.
 
-  // reset to unified tab
-  document.getElementById('diff-tab-unified').classList.add('active');
-  document.getElementById('diff-tab-split').classList.remove('active');
-  document.getElementById('diff-pane-unified').classList.add('active');
-  document.getElementById('diff-pane-split').classList.remove('active');
+   SvelteKit equivalent:
+     • ui.*           → local component $state()
+     • reader.*       → $page.data from load() + local $state()
+     • app.*          → $page.data from load() + local $state()
+══════════════════════════════════════════════════════ */
 
-  const viewer = document.getElementById('diff-viewer');
-  viewer.style.display = 'block';
-  setTimeout(() => viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+const state = {
+
+  // Which top-level screen is visible
+  // 'landing' | 'reader' | 'app'
+  screen: 'landing',
+
+  reader: {
+    // Full article list — replace with API response
+    articles: SEED_ARTICLES,
+    // Active tag filter
+    activeFilter: 'All',
+    // null = feed view; string id = article view
+    openArticleId: null,
+  },
+
+  app: {
+    // Which editor tab is active
+    activeTab: 'editor',
+    // Proposals list — replace with API response
+    proposals: SEED_PROPOSALS,
+    // Contributors list — replace with API response
+    contributors: SEED_CONTRIBUTORS,
+    // Diff viewer
+    diff: {
+      visible: false,
+      activeView: 'unified',  // 'unified' | 'split'
+      data: null,             // one entry from SEED_DIFFS
+    },
+  },
+
+  toast: {
+    visible: false,
+    message: '',
+    color: 'var(--accent)',
+    _timer: null,
+  },
+
+};
+
+
+/* ══════════════════════════════════════════════════
+   3. RENDER HELPERS
+   Pure functions — take data, return HTML strings.
+   No side-effects. Easy to unit-test and port to
+   Svelte component templates.
+══════════════════════════════════════════════════════ */
+
+function _escape(str) {
+  // Prevent XSS when interpolating user content into innerHTML.
+  // In SvelteKit use {@html} only for trusted/sanitised content;
+  // bind text nodes with {variable} for everything else.
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-function _renderUnified(lines) {
-  document.getElementById('diff-unified-content').innerHTML = lines.map(l => {
-    if (l.t === 'hdr') return `<div class="diff-line-hdr">${l.text}</div>`;
+function _articleCardHTML(article, index) {
+  const featured = article.featured && index === 0 ? 'rd-card-featured' : '';
+  return `
+    <div class="rd-card ${featured}" onclick="action.openArticle('${_escape(article.id)}')">
+      <div class="rd-card-main">
+        <div class="rd-card-meta">
+          <span class="rd-card-author">
+            <span class="rd-card-author-av" style="background:${_escape(article.authorColor)}">${_escape(article.authorInitials)}</span>
+            ${_escape(article.author)}
+          </span>
+          <span class="rd-card-tag">${_escape(article.tag)}</span>
+          <span class="rd-card-tag">${_escape(article.published)}</span>
+        </div>
+        <div class="rd-card-title">${_escape(article.title)}</div>
+        <div class="rd-card-excerpt">${_escape(article.excerpt)}</div>
+        <div class="rd-card-footer">
+          <span class="rd-card-stat">📝 ${article.words.toLocaleString()} words</span>
+          <span class="rd-card-stat">📌 ${_escape(article.version)}</span>
+          <button class="rd-card-read-btn">Read →</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function _articleBodyHTML(body) {
+  return body.map(b =>
+    b.type === 'h2'
+      ? `<h2>${_escape(b.text)}</h2>`
+      : `<p>${_escape(b.text)}</p>`
+  ).join('');
+}
+
+function _proposalCardHTML(p) {
+  if (p.status === 'merged') {
+    return `
+      <div class="proposal-card" id="${p.id}">
+        <div class="proposal-icon merged">✓</div>
+        <div class="proposal-body">
+          <div class="proposal-title">${_escape(p.title)}</div>
+          <div class="proposal-footer">
+            <span class="proposal-by">${_escape(p.author)}</span>
+            <span class="pill" style="background:var(--plum-light);color:var(--plum)">merged</span>
+          </div>
+        </div>
+        <div class="proposal-actions">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--jade);">Merged into draft ✓</span>
+        </div>
+      </div>`;
+  }
+
+  if (p.status === 'rejected') {
+    return `
+      <div class="proposal-card" id="${p.id}">
+        <div class="proposal-icon rejected">✕</div>
+        <div class="proposal-body">
+          <div class="proposal-title">${_escape(p.title)}</div>
+          <div class="proposal-footer">
+            <span class="proposal-by">${_escape(p.author)}</span>
+            <span class="pill" style="background:#f5e0e0;color:#a33">rejected</span>
+          </div>
+        </div>
+        <div class="proposal-actions">
+          <span style="font-family:'DM Mono',monospace;font-size:11px;color:#c0392b;">Rejected</span>
+        </div>
+      </div>`;
+  }
+
+  // open
+  const diffHTML = p.diffExpanded ? _inlineDiffHTML(p.diff) : '';
+  return `
+    <div class="proposal-card" id="${p.id}">
+      <div class="proposal-icon open">⟳</div>
+      <div class="proposal-body">
+        <div class="proposal-title">${_escape(p.title)}</div>
+        <div class="proposal-desc">${_escape(p.description)}</div>
+        <div class="proposal-footer">
+          <span class="proposal-by">by ${_escape(p.author)} · ${_escape(p.age)}</span>
+          <span class="pill pill-draft">open</span>
+          <span class="proposal-diff diff-add">+${p.additions}</span>
+          <span class="proposal-diff diff-del">−${p.deletions}</span>
+        </div>
+        ${diffHTML}
+      </div>
+      <div class="proposal-actions">
+        <button class="btn-sm btn-sm-jade"   onclick="action.mergeProposal('${p.id}')">Accept</button>
+        <button class="btn-sm btn-sm-ghost"  onclick="action.toggleDiff('${p.id}')">
+          ${p.diffExpanded ? 'Hide diff' : 'View diff'}
+        </button>
+        <button class="btn-sm btn-sm-danger" onclick="action.rejectProposal('${p.id}')">Reject</button>
+      </div>
+    </div>`;
+}
+
+function _inlineDiffHTML(lines) {
+  const rows = lines.map(l => {
+    const cls   = l.t === 'add' ? 'diff-line-add' : l.t === 'del' ? 'diff-line-del' : 'diff-line-ctx';
+    const sym   = l.t === 'add' ? '+'             : l.t === 'del' ? '−'             : ' ';
+    return `<div class="diff-line ${cls}"><span class="diff-line-num">${_escape(l.n || '')}</span>${sym} ${_escape(l.text)}</div>`;
+  }).join('');
+  return `<div class="diff-block">${rows}</div>`;
+}
+
+function _contribRowHTML(c) {
+  const opacity = c.status === 'revoked' ? 'opacity:0.35;' : '';
+  return `
+    <div class="ct-row" style="${opacity}">
+      <div class="mini-avatar" style="background:${_escape(c.color)}">${_escape(c.initials)}</div>
+      <div class="ct-name">${_escape(c.name)}</div>
+      <div class="ct-email">${_escape(c.email)}</div>
+      <div style="width:140px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">
+        ${c.openProposals} open · ${c.mergedProposals} merged
+      </div>
+      <div class="ct-status" style="width:80px;">${_escape(c.status)}</div>
+      <div style="width:80px;">
+        ${c.status !== 'revoked'
+          ? `<button class="btn-sm btn-sm-danger" onclick="action.revokeContrib('${c.id}')">Revoke</button>`
+          : `<button class="btn-sm btn-sm-ghost" disabled>Revoked</button>`
+        }
+      </div>
+    </div>`;
+}
+
+function _unifiedDiffHTML(lines) {
+  return lines.map(l => {
+    if (l.t === 'hdr') return `<div class="diff-line-hdr">${_escape(l.text)}</div>`;
     const cls = l.t === 'add' ? 'diff-line-add' : l.t === 'del' ? 'diff-line-del' : 'diff-line-ctx';
-    const sym = l.t === 'add' ? '+' : l.t === 'del' ? '−' : ' ';
-    return `<div class="diff-line-row ${cls}"><div class="diff-lnum">${l.n || ''}</div><div class="diff-ltext">${sym} ${l.text.trim()}</div></div>`;
+    const sym = l.t === 'add' ? '+'             : l.t === 'del' ? '−'             : ' ';
+    return `<div class="diff-line-row ${cls}"><div class="diff-lnum">${_escape(l.n || '')}</div><div class="diff-ltext">${sym} ${_escape(l.text.trim())}</div></div>`;
   }).join('');
 }
 
-function _renderSplit(lines) {
+function _splitDiffHTML(lines) {
   const lefts = [], rights = [];
   lines.forEach(l => {
-    if (l.t === 'del')  { lefts.push(l); }
+    if      (l.t === 'del') { lefts.push(l); }
     else if (l.t === 'add') { rights.push(l); }
     else if (l.t === 'ctx') { lefts.push(l); rights.push(l); }
-    // hdr rows omitted from split view
   });
-  const makeCol = (rows, label) => `
+  const col = (rows, label) => `
     <div class="diff-split-col">
       <div class="diff-split-header">${label}</div>
       ${rows.map(l => {
         const cls = l.t === 'del' ? 'del' : l.t === 'add' ? 'add' : '';
-        return `<div class="diff-split-line ${cls}"><div class="diff-split-num">${l.n || ''}</div><div class="diff-split-text">${l.text.trim()}</div></div>`;
+        return `<div class="diff-split-line ${cls}"><div class="diff-split-num">${_escape(l.n || '')}</div><div class="diff-split-text">${_escape(l.text.trim())}</div></div>`;
       }).join('')}
     </div>`;
-  document.getElementById('diff-split-content').innerHTML = makeCol(lefts, 'Before') + makeCol(rights, 'After');
+  return col(lefts, 'Before') + col(rights, 'After');
 }
 
-function switchDiffView(view) {
-  ['unified', 'split'].forEach(v => {
-    document.getElementById('diff-tab-' + v).classList.toggle('active', v === view);
-    document.getElementById('diff-pane-' + v).classList.toggle('active', v === view);
+
+/* ══════════════════════════════════════════════════
+   4. RENDER — SCREEN / NAVIGATION
+══════════════════════════════════════════════════════ */
+
+function renderScreen() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('screen-' + state.screen);
+  if (el) { el.classList.add('active'); window.scrollTo(0, 0); }
+}
+
+
+/* ══════════════════════════════════════════════════
+   5. RENDER — READER FEED
+══════════════════════════════════════════════════════ */
+
+function renderReaderFeed() {
+  const { articles, activeFilter, openArticleId } = state.reader;
+
+  // toggle feed / article views
+  document.getElementById('rd-feed-view').style.display    = openArticleId ? 'none' : '';
+  document.getElementById('rd-article-view').style.display = openArticleId ? 'block' : 'none';
+
+  if (openArticleId) { renderArticle(); return; }
+
+  // filter chips
+  document.querySelectorAll('.rd-filter-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.tag === activeFilter);
+  });
+
+  const filtered = activeFilter === 'All'
+    ? articles
+    : articles.filter(a => a.tag === activeFilter);
+
+  document.getElementById('rd-result-count').textContent =
+    filtered.length + ' piece' + (filtered.length !== 1 ? 's' : '');
+
+  document.getElementById('rd-feed').innerHTML =
+    filtered.map((a, i) => _articleCardHTML(a, i)).join('');
+}
+
+
+/* ══════════════════════════════════════════════════
+   6. RENDER — READER ARTICLE
+══════════════════════════════════════════════════════ */
+
+function renderArticle() {
+  const article = state.reader.articles.find(a => a.id === state.reader.openArticleId);
+  if (!article) return;
+
+  document.getElementById('rd-article-title').textContent       = article.title;
+  document.getElementById('rd-article-tag').textContent         = article.tag;
+  document.getElementById('rd-article-av').style.background     = article.authorColor;
+  document.getElementById('rd-article-av').textContent          = article.authorInitials;
+  document.getElementById('rd-article-author-name').textContent = article.author;
+  document.getElementById('rd-article-date').textContent        = 'Published ' + article.published;
+  document.getElementById('rd-article-body').innerHTML          = _articleBodyHTML(article.body);
+  document.getElementById('rd-article-version').textContent     = article.version + ' · published';
+  document.getElementById('rd-article-words').textContent       = article.words.toLocaleString() + ' words';
+
+  document.getElementById('screen-reader').scrollTo(0, 0);
+}
+
+
+/* ══════════════════════════════════════════════════
+   7. RENDER — APP TABS
+══════════════════════════════════════════════════════ */
+
+function renderTabs() {
+  ['editor', 'proposals', 'versions', 'contributors'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('active', t === state.app.activeTab);
+    document.getElementById('panel-' + t).classList.toggle('active', t === state.app.activeTab);
   });
 }
+
+
+/* ══════════════════════════════════════════════════
+   8. RENDER — PROPOSALS
+══════════════════════════════════════════════════════ */
+
+function renderProposals() {
+  const openCount = state.app.proposals.filter(p => p.status === 'open').length;
+
+  // Tab badge
+  const badge = document.getElementById('tc-proposals');
+  if (badge) badge.textContent = openCount;
+
+  // Full proposals list
+  const list = document.getElementById('proposals-list');
+  if (list) {
+    list.innerHTML = state.app.proposals.map(_proposalCardHTML).join('');
+  }
+
+  // Sidebar "open proposals" count in editor panel
+  const sideCount = document.getElementById('side-proposal-count');
+  if (sideCount) sideCount.textContent = '⟳ ' + openCount + ' open proposal' + (openCount !== 1 ? 's' : '');
+}
+
+
+/* ══════════════════════════════════════════════════
+   9. RENDER — CONTRIBUTORS
+══════════════════════════════════════════════════════ */
+
+function renderContributors() {
+  const table = document.getElementById('contributors-body');
+  if (table) {
+    table.innerHTML = state.app.contributors.map(_contribRowHTML).join('');
+  }
+}
+
+
+/* ══════════════════════════════════════════════════
+   10. RENDER — DIFF VIEWER
+══════════════════════════════════════════════════════ */
+
+function renderDiff() {
+  const { visible, activeView, data } = state.app.diff;
+  const viewer = document.getElementById('diff-viewer');
+  if (!viewer) return;
+
+  viewer.style.display = visible && data ? 'block' : 'none';
+  if (!visible || !data) return;
+
+  document.getElementById('diff-viewer-title').textContent = data.title;
+  document.getElementById('diff-stat-add').textContent     = '+' + data.additions + ' addition' + (data.additions !== 1 ? 's' : '');
+  document.getElementById('diff-stat-del').textContent     = '−' + data.deletions + ' deletion' + (data.deletions !== 1 ? 's' : '');
+
+  // tabs
+  document.getElementById('diff-tab-unified').classList.toggle('active', activeView === 'unified');
+  document.getElementById('diff-tab-split').classList.toggle('active',   activeView === 'split');
+  document.getElementById('diff-pane-unified').classList.toggle('active', activeView === 'unified');
+  document.getElementById('diff-pane-split').classList.toggle('active',   activeView === 'split');
+
+  document.getElementById('diff-unified-content').innerHTML = _unifiedDiffHTML(data.lines);
+  document.getElementById('diff-split-content').innerHTML   = _splitDiffHTML(data.lines);
+
+  if (visible) {
+    setTimeout(() => viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+}
+
+
+/* ══════════════════════════════════════════════════
+   11. RENDER — TOAST
+══════════════════════════════════════════════════════ */
+
+function renderToast() {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent              = state.toast.message;
+  el.style.borderLeftColor    = state.toast.color;
+  el.style.display            = state.toast.visible ? 'block' : 'none';
+}
+
+
+/* ══════════════════════════════════════════════════
+   ACTION HELPERS
+   setScreen / showToast used internally by actions.
+══════════════════════════════════════════════════════ */
+
+function _setScreen(name) {
+  state.screen = name;
+  renderScreen();
+}
+
+function _showToast(message, color) {
+  if (state.toast._timer) clearTimeout(state.toast._timer);
+  state.toast.message = message;
+  state.toast.color   = color || 'var(--accent)';
+  state.toast.visible = true;
+  renderToast();
+  state.toast._timer = setTimeout(() => {
+    state.toast.visible = false;
+    renderToast();
+  }, 2400);
+}
+
+
+/* ══════════════════════════════════════════════════
+   12–18. ACTIONS
+   All exposed on a single `action` object so the
+   HTML can call action.foo() and there are no loose
+   globals. In SvelteKit these become component event
+   handlers or store methods.
+══════════════════════════════════════════════════════ */
+
+const action = {
+
+  /* ── 12. Navigation ── */
+
+  enterApp()      { _setScreen('app'); },
+  backToLanding() { _setScreen('landing'); },
+  openReader()    {
+    // Reset reader to feed view when navigating in
+    state.reader.openArticleId = null;
+    _setScreen('reader');
+    renderReaderFeed();
+  },
+  backFromReader() { _setScreen('landing'); },
+
+  /* ── 13. Reader ── */
+
+  filterFeed(tag) {
+    state.reader.activeFilter = tag;
+    renderReaderFeed();
+  },
+
+  openArticle(id) {
+    state.reader.openArticleId = id;
+    renderReaderFeed(); // renderReaderFeed calls renderArticle when openArticleId is set
+  },
+
+  backToFeed() {
+    state.reader.openArticleId = null;
+    renderReaderFeed();
+  },
+
+  /* ── 14. App tabs ── */
+
+  switchTab(name) {
+    state.app.activeTab = name;
+    renderTabs();
+  },
+
+  /* ── 15. Editor ── */
+
+  saveDraft()        { _showToast('✓ Draft saved as v4'); },
+  showPublishModal() { _showToast('✦ Publishing v4 as the live version…', 'var(--jade)'); },
+  createVersion()    { _showToast('✓ Snapshot created: v5 (draft)', 'var(--jade)'); },
+  inviteContrib() {
+    const email = prompt('Enter contributor email:');
+    if (email) _showToast('Invitation sent to ' + email, 'var(--jade)');
+  },
+  openProposalModal() { _showToast('✦ Proposal form would open here.'); },
+
+  /* ── 16. Proposals ── */
+
+  mergeProposal(id) {
+    const p = state.app.proposals.find(p => p.id === id);
+    if (!p || p.status !== 'open') return;
+    p.status       = 'merged';
+    p.diffExpanded = false;
+    renderProposals();
+    _showToast('✓ Proposal merged into draft', 'var(--jade)');
+  },
+
+  rejectProposal(id) {
+    const p = state.app.proposals.find(p => p.id === id);
+    if (!p || p.status !== 'open') return;
+    p.status       = 'rejected';
+    p.diffExpanded = false;
+    renderProposals();
+    _showToast('Proposal rejected.', 'var(--ink-faint)');
+  },
+
+  toggleDiff(id) {
+    const p = state.app.proposals.find(p => p.id === id);
+    if (!p) return;
+    p.diffExpanded = !p.diffExpanded;
+    renderProposals();
+  },
+
+  /* ── 17. Contributors ── */
+
+  revokeContrib(id) {
+    const c = state.app.contributors.find(c => c.id === id);
+    if (!c || c.status === 'revoked') return;
+    if (!confirm('Revoke contributor access for ' + c.name + '?')) return;
+    c.status = 'revoked';
+    renderContributors();
+    _showToast('Access revoked for ' + c.name + '.', 'var(--ink-faint)');
+  },
+
+  /* ── 18. Diff viewer ── */
+
+  showDiff(from, to) {
+    const key  = from + '-' + to;
+    const data = SEED_DIFFS[key];
+    if (!data) return;
+    state.app.diff.data       = data;
+    state.app.diff.visible    = true;
+    state.app.diff.activeView = 'unified';
+    renderDiff();
+  },
+
+  closeDiff() {
+    state.app.diff.visible = false;
+    renderDiff();
+  },
+
+  switchDiffView(view) {
+    state.app.diff.activeView = view;
+    renderDiff();
+  },
+
+};
+
+
+/* ══════════════════════════════════════════════════
+   19. BOOT
+   Run once on page load. Renders initial state and
+   pre-populates any dynamic regions so they are
+   never empty if the user navigates there directly.
+══════════════════════════════════════════════════════ */
+
+(function boot() {
+  renderScreen();
+  renderReaderFeed();  // pre-render so reader is instant on first open
+  renderProposals();
+  renderContributors();
+  renderDiff();
+  renderToast();
+})();
