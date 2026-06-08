@@ -20,11 +20,8 @@
       <span class="lp-logo-wing">🪶</span>WriteWinged
     </a>
     <div class="lp-nav-links">
-      <!-- "Read" is the primary discovery CTA in the nav — accented, first -->
       <a class="nav-read" onclick="action.openReader()">Read ↗</a>
-      <a href="#">Features</a>
-      <a href="#">How it works</a>
-      <a href="#">Docs</a>
+      <a onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</a>
     </div>
     <div class="lp-nav-cta">
       <button class="btn btn-ghost-ink" onclick="action.enterApp()">Log in</button>
@@ -33,14 +30,31 @@
   </nav>
 
   <section class="lp-hero">
-    <div class="lp-hero-kicker">✦ Writing, versioned</div>
-    <h1>Your writing,<br><em>finally</em> under control.</h1>
-    <p class="lp-hero-sub">WriteWinged brings software-style version control and pull requests to collaborative prose. Write, version, propose, review — with the precision your words deserve.</p>
+    <div class="lp-hero-kicker">✦ Version-controlled writing</div>
+    <h1>Version-controlled writing.<br><em>Finally</em> built for prose.</h1>
+    <p class="lp-hero-sub">WriteWinged brings software-style version snapshots and pull requests to collaborative writing. Write, version, propose, review — with the precision your words deserve.</p>
     <div class="lp-hero-actions">
-      <!-- Start reading is the first action — readers come first -->
       <button class="lp-hero-cta jade" onclick="action.openReader()">Start reading</button>
       <button class="lp-hero-cta" onclick="action.enterApp()">Start writing free</button>
       <button class="lp-hero-cta outline" onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</button>
+    </div>
+
+    <!-- Social proof strip -->
+    <div class="lp-social-proof">
+      <div class="lp-sp-quote">
+        <p>"Finally a writing tool that thinks like a developer."</p>
+        <span>— Tunde M., technical writer</span>
+      </div>
+      <div class="lp-sp-divider"></div>
+      <div class="lp-sp-quote">
+        <p>"The diff view alone is worth it. I can see exactly what changed between every draft."</p>
+        <span>— Amara K., essayist</span>
+      </div>
+      <div class="lp-sp-divider"></div>
+      <div class="lp-sp-quote">
+        <p>"Git for writing. Took me ten minutes to understand and I'll never go back."</p>
+        <span>— Remi O., researcher</span>
+      </div>
     </div>
   </section>
 
@@ -212,11 +226,15 @@
   </section>
 
   <section class="lp-cta-section">
-    <h2>Start writing with intention.</h2>
-    <p>No noise. No infinite scroll. Just your words, versioned and yours.</p>
-    <div class="lp-cta-btns">
-      <button class="lp-hero-cta jade" onclick="action.openReader()">Browse published writing</button>
-      <button class="lp-hero-cta" onclick="action.enterApp()">Open the editor →</button>
+    <div class="lp-cta-inner">
+      <div class="lp-cta-eyebrow">✦ Ready when you are</div>
+      <h2>Your words deserve<br><em>better infrastructure.</em></h2>
+      <p>No noise. No infinite scroll. No lost drafts.<br>Just your writing, versioned and entirely yours.</p>
+      <div class="lp-cta-btns">
+        <button class="lp-hero-cta" onclick="action.enterApp()">Start writing free →</button>
+        <button class="lp-hero-cta outline lp-cta-outline-light" onclick="action.openReader()">Browse published writing</button>
+      </div>
+      <div class="lp-cta-footnote">No credit card required &nbsp;·&nbsp; Free forever for solo writers</div>
     </div>
   </section>
 
