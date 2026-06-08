@@ -88,28 +88,85 @@
 
   <section class="lp-features">
     <div class="lp-features-inner">
-      <div class="lp-features-heading">Built for writers who care about process</div>
-      <p class="lp-features-sub">Everything you need to write collaboratively without losing control of your work.</p>
-      <div class="lp-features-grid">
-        <div class="lp-feat lp-feat-accent">
-          <div class="lp-feat-icon">📝</div>
-          <div class="lp-feat-title">Version snapshots</div>
-          <div class="lp-feat-desc">Save named versions at any point. Publish or unpublish independently. Your draft pointer and published pointer are always distinct.</div>
+
+      <div class="lp-features-header">
+        <div class="lp-features-heading">Built for writers who<br>care about process.</div>
+        <p class="lp-features-sub">Everything you need to write collaboratively<br>without losing control of your work.</p>
+      </div>
+
+      <!-- Bento grid: 1 hero tile + 3 supporting tiles -->
+      <div class="lp-bento">
+
+        <!-- Hero tile — version snapshots, spans 2 rows on the left -->
+        <div class="lp-bento-hero">
+          <div class="lp-bento-kicker">Core feature</div>
+          <div class="lp-bento-hero-title">Every word,<br><em>every version.</em></div>
+          <p class="lp-bento-hero-desc">Save named snapshots at any point in your writing. Publish and unpublish independently of your working draft — your readers always see the version you chose, not the one you're still editing.</p>
+          <!-- Visual: mock version timeline -->
+          <div class="lp-bento-timeline">
+            <div class="lp-bt-item current">
+              <span class="lp-bt-dot"></span>
+              <span class="lp-bt-label">v4 · draft</span>
+              <span class="lp-bt-meta">editing now</span>
+            </div>
+            <div class="lp-bt-item published">
+              <span class="lp-bt-dot"></span>
+              <span class="lp-bt-label">v3 · published</span>
+              <span class="lp-bt-meta">what readers see</span>
+            </div>
+            <div class="lp-bt-item">
+              <span class="lp-bt-dot"></span>
+              <span class="lp-bt-label">v2</span>
+              <span class="lp-bt-meta">Jun 29</span>
+            </div>
+            <div class="lp-bt-item">
+              <span class="lp-bt-dot"></span>
+              <span class="lp-bt-label">v1 · initial draft</span>
+              <span class="lp-bt-meta">Jun 27</span>
+            </div>
+          </div>
         </div>
-        <div class="lp-feat lp-feat-jade">
-          <div class="lp-feat-icon">⟳</div>
-          <div class="lp-feat-title">Proposal reviews</div>
-          <div class="lp-feat-desc">Contributors propose changes like pull requests. You review the diff, then accept or reject — nothing merges without your sign-off.</div>
-        </div>
-        <div class="lp-feat lp-feat-gold">
-          <div class="lp-feat-icon">🔒</div>
-          <div class="lp-feat-title">Owner controls</div>
-          <div class="lp-feat-desc">Lock documents to pause edits, archive to declutter, soft-delete with recovery. Public or private visibility. You own your work.</div>
-        </div>
-        <div class="lp-feat lp-feat-plum">
-          <div class="lp-feat-icon">✦</div>
-          <div class="lp-feat-title">Public reading</div>
-          <div class="lp-feat-desc">Published documents are readable by anyone — no account needed. Share your writing with the world without giving up editorial control.</div>
+
+        <!-- Right column: 3 stacked tiles -->
+        <div class="lp-bento-stack">
+
+          <!-- Tile: Proposal reviews -->
+          <div class="lp-bento-tile lp-bt-jade">
+            <div class="lp-bento-tile-top">
+              <div class="lp-bento-tile-icon">⟳</div>
+              <div class="lp-bento-tile-title">Proposal reviews</div>
+            </div>
+            <p class="lp-bento-tile-desc">Contributors propose changes like pull requests. Review the diff, then accept or reject — nothing merges without your sign-off.</p>
+            <!-- Mini diff preview -->
+            <div class="lp-bt-diff">
+              <div class="lp-bt-diff-del">− reportedly lack recursion in their grammar</div>
+              <div class="lp-bt-diff-add">+ reportedly lack recursion — contested since 2009</div>
+            </div>
+          </div>
+
+          <!-- Tile: Owner controls + Public reading — side by side -->
+          <div class="lp-bento-pair">
+            <div class="lp-bento-tile lp-bt-warm">
+              <div class="lp-bento-tile-icon" style="font-size:20px;">🔒</div>
+              <div class="lp-bento-tile-title">Owner controls</div>
+              <p class="lp-bento-tile-desc">Lock, archive, soft-delete with recovery. Public or private. You own your work entirely.</p>
+              <!-- Mini status chips -->
+              <div class="lp-bt-chips">
+                <span class="lp-bt-chip lp-bt-chip-published">published</span>
+                <span class="lp-bt-chip lp-bt-chip-draft">draft</span>
+                <span class="lp-bt-chip lp-bt-chip-locked">locked</span>
+              </div>
+            </div>
+            <div class="lp-bento-tile lp-bt-dark">
+              <div class="lp-bento-tile-icon" style="font-size:20px;color:var(--accent);">✦</div>
+              <div class="lp-bento-tile-title" style="color:var(--parchment);">Public reading</div>
+              <p class="lp-bento-tile-desc" style="color:#888;">Published docs are readable by anyone. No account needed — share freely.</p>
+              <div style="margin-top:auto;padding-top:14px;">
+                <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.08em;">GET /public/documents</span>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
