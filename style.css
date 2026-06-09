@@ -161,32 +161,80 @@ body {
 .lp-hero-cta.jade { background: var(--jade); border-color: var(--jade); }
 .lp-hero-cta.jade:hover { background: #1e5444; border-color: #1e5444; }
 
-/* social proof strip */
+/* social proof */
 .lp-social-proof {
-  display: flex; align-items: stretch; gap: 0;
-  margin-top: 48px;
-  border: 1px solid var(--parchment-border);
-  border-radius: 10px; overflow: hidden;
-  background: #fff;
+  margin-top: 56px;
   max-width: 760px; margin-left: auto; margin-right: auto;
-  margin-top: 48px;
 }
-.lp-sp-quote {
-  flex: 1; padding: 20px 24px;
-  display: flex; flex-direction: column; gap: 8px;
-  text-align: left;
+.lp-sp-label {
+  font-family: 'DM Mono', monospace; font-size: 10px;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: var(--ink-faint); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
 }
-.lp-sp-quote p {
+.lp-sp-label::before, .lp-sp-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--parchment-border);
+}
+
+/* hero quote */
+.lp-sp-hero {
+  background: var(--ink); border-radius: 12px;
+  padding: 36px 40px; margin-bottom: 12px;
+  position: relative; overflow: hidden;
+}
+.lp-sp-hero-mark {
+  font-family: 'Lora', serif; font-size: 80px; line-height: .8;
+  color: var(--accent); opacity: .35;
+  position: absolute; top: 20px; left: 32px;
+  pointer-events: none; user-select: none;
+}
+.lp-sp-hero-quote {
   font-family: 'Lora', serif; font-style: italic;
-  font-size: 13.5px; color: var(--ink); line-height: 1.6;
+  font-size: clamp(17px, 2.5vw, 21px); line-height: 1.65;
+  color: var(--parchment); margin-bottom: 28px;
+  position: relative; padding-top: 24px;
+  border: none; /* reset blockquote */
 }
-.lp-sp-quote span {
-  font-family: 'DM Mono', monospace; font-size: 10.5px;
-  color: var(--ink-faint); letter-spacing: .02em;
+.lp-sp-hero-attr {
+  display: flex; align-items: center; gap: 12px;
 }
-.lp-sp-divider {
-  width: 1px; background: var(--parchment-border); flex-shrink: 0;
+.lp-sp-av {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700;
+  color: #fff; flex-shrink: 0;
 }
+.lp-sp-name {
+  font-family: 'Syne', sans-serif; font-size: 13px;
+  font-weight: 700; color: var(--parchment);
+}
+.lp-sp-role {
+  font-family: 'DM Mono', monospace; font-size: 11px; color: #555;
+}
+
+/* two supporting cards */
+.lp-sp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lp-sp-card {
+  background: #fff; border: 1px solid var(--parchment-border);
+  border-radius: 12px; padding: 22px 24px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.lp-sp-card-av {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  color: #fff; flex-shrink: 0;
+}
+.lp-sp-card-quote {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: 13.5px; color: var(--ink); line-height: 1.7; flex: 1;
+}
+.lp-sp-card-attr {
+  display: flex; flex-direction: column; gap: 2px;
+  border-top: 1px solid var(--parchment-warm); padding-top: 12px;
+}
+.lp-sp-card-attr .lp-sp-name  { color: var(--ink); font-size: 12.5px; }
+.lp-sp-card-attr .lp-sp-role  { color: var(--ink-faint); }
 
 /* app preview mock */
 .lp-preview { max-width: 920px; margin: 0 auto 80px; padding: 0 32px; }

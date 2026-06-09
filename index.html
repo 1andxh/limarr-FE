@@ -39,21 +39,43 @@
       <button class="lp-hero-cta outline" onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</button>
     </div>
 
-    <!-- Social proof strip -->
+    <!-- Social proof — hero pull quote + two supporting -->
     <div class="lp-social-proof">
-      <div class="lp-sp-quote">
-        <p>"Finally a writing tool that thinks like a developer."</p>
-        <span>— Tunde M., technical writer</span>
+      <div class="lp-sp-label">What writers are saying</div>
+
+      <!-- Hero quote -->
+      <div class="lp-sp-hero">
+        <div class="lp-sp-hero-mark">"</div>
+        <blockquote class="lp-sp-hero-quote">
+          I rewrote my introduction four times over two weeks. With WriteWinged I could actually see what I'd lost — and get it back. That alone changed how I write.
+        </blockquote>
+        <div class="lp-sp-hero-attr">
+          <div class="lp-sp-av" style="background:var(--accent)">AK</div>
+          <div>
+            <div class="lp-sp-name">Amara Kingsford</div>
+            <div class="lp-sp-role">Essayist &amp; independent researcher</div>
+          </div>
+        </div>
       </div>
-      <div class="lp-sp-divider"></div>
-      <div class="lp-sp-quote">
-        <p>"The diff view alone is worth it. I can see exactly what changed between every draft."</p>
-        <span>— Amara K., essayist</span>
-      </div>
-      <div class="lp-sp-divider"></div>
-      <div class="lp-sp-quote">
-        <p>"Git for writing. Took me ten minutes to understand and I'll never go back."</p>
-        <span>— Remi O., researcher</span>
+
+      <!-- Two supporting quotes -->
+      <div class="lp-sp-pair">
+        <div class="lp-sp-card">
+          <div class="lp-sp-card-av" style="background:var(--jade)">TM</div>
+          <p class="lp-sp-card-quote">"My editor used to send me a Google Doc full of comments. Now she opens a proposal and I can see exactly what she changed, line by line, before I decide."</p>
+          <div class="lp-sp-card-attr">
+            <span class="lp-sp-name">Tunde Mensah</span>
+            <span class="lp-sp-role">Novelist, Lagos</span>
+          </div>
+        </div>
+        <div class="lp-sp-card">
+          <div class="lp-sp-card-av" style="background:var(--plum)">RO</div>
+          <p class="lp-sp-card-quote">"I published version two of a piece I thought was finished. The ability to keep writing without touching what readers already saw is something I didn't know I needed."</p>
+          <div class="lp-sp-card-attr">
+            <span class="lp-sp-name">Remi Osei</span>
+            <span class="lp-sp-role">Academic writer &amp; lecturer</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -175,9 +197,6 @@
               <div class="lp-bento-tile-icon" style="font-size:20px;color:var(--accent);">✦</div>
               <div class="lp-bento-tile-title" style="color:var(--parchment);">Public reading</div>
               <p class="lp-bento-tile-desc" style="color:#888;">Published docs are readable by anyone. No account needed — share freely.</p>
-              <div style="margin-top:auto;padding-top:14px;">
-                <span style="font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.08em;">GET /public/documents</span>
-              </div>
             </div>
           </div>
 
@@ -188,38 +207,34 @@
 
   <section class="lp-how" id="lp-how">
     <div class="lp-how-heading">How WriteWinged works</div>
-    <p class="lp-how-sub">A simple workflow built on software engineering principles.</p>
+    <p class="lp-how-sub">A simple workflow, designed around how writers actually think.</p>
     <div class="lp-steps">
       <div class="lp-step">
         <div class="lp-step-num">1</div>
         <div>
           <div class="lp-step-title">Create a document &amp; write</div>
-          <div class="lp-step-desc">Start a new document, set visibility, and write freely in the draft. Drafts are private until you choose to publish.</div>
-          <span class="lp-step-tag">POST /documents</span>
+          <div class="lp-step-desc">Start a new document, set its visibility, and write freely in the draft. Nothing is published until you decide it's ready.</div>
         </div>
       </div>
       <div class="lp-step">
         <div class="lp-step-num">2</div>
         <div>
           <div class="lp-step-title">Save versions &amp; publish</div>
-          <div class="lp-step-desc">Create a named version snapshot whenever you hit a milestone. Publishing is explicit — your draft and live version are always independently managed.</div>
-          <span class="lp-step-tag">POST /documents/{id}/versions &nbsp;·&nbsp; PATCH /versions/{id}/publish</span>
+          <div class="lp-step-desc">Save a named snapshot whenever you reach a milestone. Your working draft and your published version are always managed separately — readers only ever see what you choose.</div>
         </div>
       </div>
       <div class="lp-step">
         <div class="lp-step-num">3</div>
         <div>
           <div class="lp-step-title">Invite contributors</div>
-          <div class="lp-step-desc">Add collaborators by email. Contributors can propose changes to documents you grant access to — but cannot publish directly.</div>
-          <span class="lp-step-tag">POST /documents/{id}/contributors</span>
+          <div class="lp-step-desc">Add collaborators by email. Contributors can read your work and propose changes — but cannot publish directly. You stay in control.</div>
         </div>
       </div>
       <div class="lp-step">
         <div class="lp-step-num">4</div>
         <div>
           <div class="lp-step-title">Review &amp; merge proposals</div>
-          <div class="lp-step-desc">When a contributor opens a proposal, you see the full diff. Accept to merge into your draft, reject to close. Readers only ever see published versions.</div>
-          <span class="lp-step-tag">PATCH /proposals/{id}/accept</span>
+          <div class="lp-step-desc">When a contributor suggests a change, you see exactly what they altered — line by line. Accept it to fold it into your draft, or close it. Nothing changes without your say.</div>
         </div>
       </div>
     </div>
