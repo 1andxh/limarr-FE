@@ -319,8 +319,8 @@ function _articleCardHTML(article, index) {
         <div class="rd-card-title">${_escape(article.title)}</div>
         <div class="rd-card-excerpt">${_escape(article.excerpt)}</div>
         <div class="rd-card-footer">
-          <span class="rd-card-stat">📝 ${article.words.toLocaleString()} words</span>
-          <span class="rd-card-stat">📌 ${_escape(article.version)}</span>
+          <span class="rd-card-stat">${article.words.toLocaleString()} words</span>
+          <span class="rd-card-stat">${_escape(article.version)}</span>
           <button class="rd-card-read-btn">Read →</button>
         </div>
       </div>
@@ -374,7 +374,7 @@ function _proposalCardHTML(p) {
   const diffHTML = p.diffExpanded ? _inlineDiffHTML(p.diff) : '';
   return `
     <div class="proposal-card" id="${p.id}">
-      <div class="proposal-icon open">⟳</div>
+      <div class="proposal-icon open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg></div>
       <div class="proposal-body">
         <div class="proposal-title">${_escape(p.title)}</div>
         <div class="proposal-desc">${_escape(p.description)}</div>
@@ -547,7 +547,7 @@ function renderProposals() {
 
   // Sidebar "open proposals" count in editor panel
   const sideCount = document.getElementById('side-proposal-count');
-  if (sideCount) sideCount.textContent = '⟳ ' + openCount + ' open proposal' + (openCount !== 1 ? 's' : '');
+  if (sideCount) sideCount.textContent = openCount + ' open proposal' + (openCount !== 1 ? 's' : '');
 }
 
 
