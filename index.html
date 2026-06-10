@@ -1,602 +1,719 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WriteWinged — Version-controlled collaborative writing</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WriteWinged — Version-controlled collaborative writing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- ══════════════════════════════════════
+  <!-- ══════════════════════════════════════
      SCREEN 1 — LANDING PAGE
 ══════════════════════════════════════ -->
-<div class="screen active" id="screen-landing">
+  <div class="screen active" id="screen-landing">
 
-  <nav class="lp-nav">
-    <a class="lp-logo" href="#">
-      <span class="lp-logo-wing">🪶</span>WriteWinged
-    </a>
-    <div class="lp-nav-links">
-      <a class="nav-read" onclick="action.openReader()">Read ↗</a>
-      <a onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</a>
-    </div>
-    <div class="lp-nav-cta">
-      <button class="btn btn-ghost-ink" onclick="action.enterApp()">Log in</button>
-      <button class="btn btn-accent" onclick="action.enterApp()">Sign up free</button>
-    </div>
-  </nav>
-
-  <section class="lp-hero">
-    <div class="lp-hero-kicker">✦ Version-controlled writing</div>
-    <h1>Version-controlled writing.<br><em>Finally</em> built for prose.</h1>
-    <p class="lp-hero-sub">WriteWinged brings software-style version snapshots and pull requests to collaborative writing. Write, version, propose, review — with the precision your words deserve.</p>
-    <div class="lp-hero-actions">
-      <button class="lp-hero-cta jade" onclick="action.openReader()">Start reading</button>
-      <button class="lp-hero-cta" onclick="action.enterApp()">Start writing free</button>
-      <button class="lp-hero-cta outline" onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</button>
-    </div>
-
-    <!-- Social proof — hero pull quote + two supporting -->
-    <div class="lp-social-proof">
-      <div class="lp-sp-label">What writers are saying</div>
-
-      <!-- Hero quote -->
-      <div class="lp-sp-hero">
-        <div class="lp-sp-hero-mark">"</div>
-        <blockquote class="lp-sp-hero-quote">
-          I rewrote my introduction four times over two weeks. With WriteWinged I could actually see what I'd lost — and get it back. That alone changed how I write.
-        </blockquote>
-        <div class="lp-sp-hero-attr">
-          <div class="lp-sp-av" style="background:var(--accent)">AK</div>
-          <div>
-            <div class="lp-sp-name">Amara Kingsford</div>
-            <div class="lp-sp-role">Essayist &amp; independent researcher</div>
-          </div>
-        </div>
+    <nav class="lp-nav">
+      <a class="lp-logo" href="#">
+        <svg class="lp-logo-wing" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+          <line x1="16" y1="8" x2="2" y2="22" />
+          <line x1="17.5" y1="15" x2="9" y2="15" />
+        </svg>WriteWinged
+      </a>
+      <div class="lp-nav-links">
+        <a class="nav-read" onclick="action.openReader()">Read ↗</a>
+        <a onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</a>
       </div>
-
-      <!-- Two supporting quotes -->
-      <div class="lp-sp-pair">
-        <div class="lp-sp-card">
-          <div class="lp-sp-card-av" style="background:var(--jade)">TM</div>
-          <p class="lp-sp-card-quote">"My editor used to send me a Google Doc full of comments. Now she opens a proposal and I can see exactly what she changed, line by line, before I decide."</p>
-          <div class="lp-sp-card-attr">
-            <span class="lp-sp-name">Tunde Mensah</span>
-            <span class="lp-sp-role">Novelist, Lagos</span>
-          </div>
-        </div>
-        <div class="lp-sp-card">
-          <div class="lp-sp-card-av" style="background:var(--plum)">RO</div>
-          <p class="lp-sp-card-quote">"I published version two of a piece I thought was finished. The ability to keep writing without touching what readers already saw is something I didn't know I needed."</p>
-          <div class="lp-sp-card-attr">
-            <span class="lp-sp-name">Remi Osei</span>
-            <span class="lp-sp-role">Academic writer &amp; lecturer</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="lp-preview">
-    <div class="lp-preview-frame">
-      <div class="lp-preview-bar">
-        <div class="lp-preview-dot" style="background:#eb5757"></div>
-        <div class="lp-preview-dot" style="background:var(--gold)"></div>
-        <div class="lp-preview-dot" style="background:var(--jade)"></div>
-        <div class="lp-preview-title">✦ <span>The Architecture of Forgotten Languages</span> &nbsp;/&nbsp; draft v4</div>
-      </div>
-      <div class="lp-preview-body">
-        <div class="lp-preview-sidebar">
-          <div class="lp-ps-label">My Documents</div>
-          <div class="lp-ps-item act"><span class="lp-ps-dot" style="background:var(--gold)"></span>The Architecture of…</div>
-          <div class="lp-ps-item"><span class="lp-ps-dot" style="background:var(--jade)"></span>On the Weight of Silence</div>
-          <div class="lp-ps-item"><span class="lp-ps-dot" style="background:var(--jade)"></span>Cartography of Dreams</div>
-          <div class="lp-ps-item"><span class="lp-ps-dot" style="background:#555"></span>Meridiem (locked)</div>
-          <div class="lp-ps-label" style="margin-top:10px;">Shared</div>
-          <div class="lp-ps-item"><span class="lp-ps-dot" style="background:var(--jade)"></span>The Iron Pastoral</div>
-        </div>
-        <div class="lp-preview-editor">
-          <div class="lp-pe-title">The Architecture of Forgotten Languages</div>
-          <div class="lp-pe-meta">
-            <span class="lp-pe-pill" style="background:var(--gold-light);color:#7a5a10">Draft v4</span>
-            <span class="lp-pe-pill" style="background:var(--plum-light);color:var(--plum)">Private</span>
-          </div>
-          <div class="lp-pe-text">
-            <p>There is a language spoken only in the spaces between words — the soft architecture of breath before utterance, the grammar of hesitation.</p>
-            <p>Linguists call these phenomena <em>paralinguistic features</em>, but the term feels clinical for something that carries the full weight of what we cannot say.</p>
-          </div>
-        </div>
-        <div class="lp-preview-panel">
-          <div class="lp-pp-label">Versions</div>
-          <div class="lp-pp-row" style="color:var(--accent-dark);background:var(--accent-light);padding:4px 6px;border-radius:3px;margin-bottom:4px;">v4 · current draft</div>
-          <div class="lp-pp-row">v3 · published</div>
-          <div class="lp-pp-row">v2 · unpublished</div>
-          <div class="lp-pp-row" style="border-bottom:none">v1 · initial</div>
-          <div class="lp-pp-label" style="margin-top:14px;">Proposals</div>
-          <div class="lp-pp-row" style="color:var(--jade)">⟳ 3 open</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section class="lp-features">
-    <div class="lp-features-inner">
-
-      <div class="lp-features-header">
-        <div class="lp-features-heading">Built for writers who<br>care about process.</div>
-        <p class="lp-features-sub">Everything you need to write collaboratively without losing control of your work.</p>
-      </div>
-
-      <!-- Bento grid: 1 hero tile + 3 supporting tiles -->
-      <div class="lp-bento">
-
-        <!-- Hero tile — version snapshots, spans 2 rows on the left -->
-        <div class="lp-bento-hero">
-          <div class="lp-bento-kicker">Core feature</div>
-          <div class="lp-bento-hero-title">Every word,<br><em>every version.</em></div>
-          <p class="lp-bento-hero-desc">Save named snapshots at any point in your writing. Publish and unpublish independently of your working draft — your readers always see the version you chose, not the one you're still editing.</p>
-          <!-- Visual: mock version timeline -->
-          <div class="lp-bento-timeline">
-            <div class="lp-bt-item current">
-              <span class="lp-bt-dot"></span>
-              <span class="lp-bt-label">v4 · draft</span>
-              <span class="lp-bt-meta">editing now</span>
-            </div>
-            <div class="lp-bt-item published">
-              <span class="lp-bt-dot"></span>
-              <span class="lp-bt-label">v3 · published</span>
-              <span class="lp-bt-meta">what readers see</span>
-            </div>
-            <div class="lp-bt-item">
-              <span class="lp-bt-dot"></span>
-              <span class="lp-bt-label">v2</span>
-              <span class="lp-bt-meta">Jun 29</span>
-            </div>
-            <div class="lp-bt-item">
-              <span class="lp-bt-dot"></span>
-              <span class="lp-bt-label">v1 · initial draft</span>
-              <span class="lp-bt-meta">Jun 27</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right column: 3 stacked tiles -->
-        <div class="lp-bento-stack">
-
-          <!-- Tile: Proposal reviews -->
-          <div class="lp-bento-tile lp-bt-jade">
-            <div class="lp-bento-tile-top">
-              <div class="lp-bento-tile-icon">⟳</div>
-              <div class="lp-bento-tile-title">Proposal reviews</div>
-            </div>
-            <p class="lp-bento-tile-desc">Contributors propose changes like pull requests. Review the diff, then accept or reject — nothing merges without your sign-off.</p>
-            <!-- Mini diff preview -->
-            <div class="lp-bt-diff">
-              <div class="lp-bt-diff-del">− reportedly lack recursion in their grammar</div>
-              <div class="lp-bt-diff-add">+ reportedly lack recursion — contested since 2009</div>
-            </div>
-          </div>
-
-          <!-- Tile: Owner controls + Public reading — side by side -->
-          <div class="lp-bento-pair">
-            <div class="lp-bento-tile lp-bt-warm">
-              <div class="lp-bento-tile-icon" style="font-size:20px;">🔒</div>
-              <div class="lp-bento-tile-title">Owner controls</div>
-              <p class="lp-bento-tile-desc">Lock, archive, soft-delete with recovery. Public or private. You own your work entirely.</p>
-              <!-- Mini status chips -->
-              <div class="lp-bt-chips">
-                <span class="lp-bt-chip lp-bt-chip-published">published</span>
-                <span class="lp-bt-chip lp-bt-chip-draft">draft</span>
-                <span class="lp-bt-chip lp-bt-chip-locked">locked</span>
-              </div>
-            </div>
-            <div class="lp-bento-tile lp-bt-dark">
-              <div class="lp-bento-tile-icon" style="font-size:20px;color:var(--accent);">✦</div>
-              <div class="lp-bento-tile-title" style="color:var(--parchment);">Public reading</div>
-              <p class="lp-bento-tile-desc" style="color:#888;">Published docs are readable by anyone. No account needed — share freely.</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="lp-how" id="lp-how">
-    <div class="lp-how-heading">How WriteWinged works</div>
-    <p class="lp-how-sub">A simple workflow, designed around how writers actually think.</p>
-    <div class="lp-steps">
-      <div class="lp-step">
-        <div class="lp-step-num">1</div>
-        <div>
-          <div class="lp-step-title">Create a document &amp; write</div>
-          <div class="lp-step-desc">Start a new document, set its visibility, and write freely in the draft. Nothing is published until you decide it's ready.</div>
-        </div>
-      </div>
-      <div class="lp-step">
-        <div class="lp-step-num">2</div>
-        <div>
-          <div class="lp-step-title">Save versions &amp; publish</div>
-          <div class="lp-step-desc">Save a named snapshot whenever you reach a milestone. Your working draft and your published version are always managed separately — readers only ever see what you choose.</div>
-        </div>
-      </div>
-      <div class="lp-step">
-        <div class="lp-step-num">3</div>
-        <div>
-          <div class="lp-step-title">Invite contributors</div>
-          <div class="lp-step-desc">Add collaborators by email. Contributors can read your work and propose changes — but cannot publish directly. You stay in control.</div>
-        </div>
-      </div>
-      <div class="lp-step">
-        <div class="lp-step-num">4</div>
-        <div>
-          <div class="lp-step-title">Review &amp; merge proposals</div>
-          <div class="lp-step-desc">When a contributor suggests a change, you see exactly what they altered — line by line. Accept it to fold it into your draft, or close it. Nothing changes without your say.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="lp-cta-section">
-    <div class="lp-cta-inner">
-      <div class="lp-cta-eyebrow">✦ Ready when you are</div>
-      <h2>Your words deserve<br><em>better infrastructure.</em></h2>
-      <p>No noise. No infinite scroll. No lost drafts.<br>Just your writing, versioned and entirely yours.</p>
-      <div class="lp-cta-btns">
-        <button class="lp-hero-cta" onclick="action.enterApp()">Start writing free →</button>
-        <button class="lp-hero-cta outline lp-cta-outline-light" onclick="action.openReader()">Browse published writing</button>
-      </div>
-      <div class="lp-cta-footnote">No credit card required &nbsp;·&nbsp; Free forever for solo writers</div>
-    </div>
-  </section>
-
-  <footer class="lp-footer">
-    <span>🪶 WriteWinged</span>
-    <span>FastAPI · SQLAlchemy · PostgreSQL · Redis</span>
-    <span>Yet to deploy</span>
-  </footer>
-
-</div><!-- /screen-landing -->
-
-
-<!-- ══════════════════════════════════════
-     SCREEN 2 — READER / DISCOVER
-══════════════════════════════════════ -->
-<div class="screen" id="screen-reader">
-
-  <nav class="rd-nav">
-    <div class="rd-nav-logo" onclick="action.backFromReader()">
-      <span class="rd-nav-logo-wing">🪶</span>WriteWinged
-    </div>
-    <a class="rd-back" onclick="action.backFromReader()">← Back to home</a>
-    <button class="btn btn-accent rd-signin" style="margin-left:12px;" onclick="action.enterApp()">Sign up free</button>
-  </nav>
-
-  <!-- Hero bar — immediately visible on load, no scrolling required -->
-  <div class="rd-hero">
-    <div class="rd-hero-inner">
-      <div class="rd-hero-eyebrow">Published writing</div>
-      <h2>Read what writers are publishing.</h2>
-      <p>Essays, fiction, and ideas from writers using WriteWinged. No account needed.</p>
-    </div>
-  </div>
-
-  <!-- Filter bar — also visible without scrolling -->
-  <div class="rd-filter-bar">
-    <span class="rd-filter-label">Filter:</span>
-    <button class="rd-filter-chip active" data-tag="All"        onclick="action.filterFeed('All')">All</button>
-    <button class="rd-filter-chip"        data-tag="Essay"      onclick="action.filterFeed('Essay')">Essay</button>
-    <button class="rd-filter-chip"        data-tag="Linguistics" onclick="action.filterFeed('Linguistics')">Linguistics</button>
-    <button class="rd-filter-chip"        data-tag="Creative"   onclick="action.filterFeed('Creative')">Creative</button>
-    <button class="rd-filter-chip"        data-tag="History"    onclick="action.filterFeed('History')">History</button>
-    <span class="rd-result-count" id="rd-result-count">4 pieces</span>
-  </div>
-
-  <!-- Feed + aside -->
-  <div id="rd-feed-view">
-    <div class="rd-body">
-      <div class="rd-feed" id="rd-feed">
-        <!-- populated by JS -->
-      </div>
-      <aside class="rd-aside">
-        <div class="rd-widget">
-          <div class="rd-widget-head">Writers</div>
-          <div class="rd-widget-body">
-            <div class="rd-writer-row">
-              <div class="rd-writer-av" style="background:var(--accent)">AK</div>
-              <div class="rd-writer-name">Amara K.</div>
-              <div class="rd-writer-count">2 pieces</div>
-            </div>
-            <div class="rd-writer-row">
-              <div class="rd-writer-av" style="background:var(--jade)">TM</div>
-              <div class="rd-writer-name">Tunde M.</div>
-              <div class="rd-writer-count">1 piece</div>
-            </div>
-            <div class="rd-writer-row">
-              <div class="rd-writer-av" style="background:var(--plum)">RO</div>
-              <div class="rd-writer-name">Remi O.</div>
-              <div class="rd-writer-count">1 piece</div>
-            </div>
-          </div>
-        </div>
-        <div class="rd-cta-box">
-          <div class="rd-cta-box-title">Publish your writing here.</div>
-          <p>Create an account to start writing and publishing version-controlled documents.</p>
-          <button class="btn btn-accent" style="width:100%;justify-content:center;" onclick="action.enterApp()">Get started free</button>
-        </div>
-      </aside>
-    </div>
-  </div>
-
-  <!-- Single article view (hidden until a card is clicked) -->
-  <div id="rd-article-view" style="display:none;">
-    <div class="rd-article-wrap">
-      <button class="rd-article-back" onclick="action.backToFeed()">← Back to all pieces</button>
-      <div class="rd-article-meta" id="rd-article-meta">
-        <span class="pill pill-published" id="rd-article-tag"></span>
-        <span class="rd-article-version-badge" id="rd-article-version"></span>
-      </div>
-      <h1 class="rd-article-title" id="rd-article-title"></h1>
-      <div class="rd-article-byline">
-        <div class="rd-article-av" id="rd-article-av"></div>
-        <div>
-          <div class="rd-article-author-name" id="rd-article-author-name"></div>
-          <div class="rd-article-date" id="rd-article-date"></div>
-        </div>
-      </div>
-      <div class="rd-article-body" id="rd-article-body"></div>
-      <div class="rd-article-footer">
-        <span class="rd-article-footer-note" id="rd-article-words"></span>
-        <span class="rd-article-footer-note">Published via WriteWinged</span>
-        <button class="btn btn-accent" onclick="action.enterApp()">Write on WriteWinged →</button>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /screen-reader -->
-
-
-<!-- ══════════════════════════════════════
-     SCREEN 3 — APP
-══════════════════════════════════════ -->
-<div class="screen" id="screen-app">
-
-  <header>
-    <div class="logo" onclick="action.backToLanding()">
-      <span class="logo-wing">🪶</span>WriteWinged
-    </div>
-    <div class="header-doc-title">
-      ✦ <span>The Architecture of Forgotten Languages</span> &nbsp;/&nbsp; draft v4
-    </div>
-    <div class="header-actions">
-      <button class="btn btn-ghost" onclick="action.showPublishModal()">Publish</button>
-      <button class="btn btn-accent" onclick="action.saveDraft()">Save Draft</button>
-      <div class="avatar" title="Your profile">AK</div>
-    </div>
-  </header>
-
-  <div class="app-body">
-
-    <nav class="sidebar">
-      <div class="sidebar-section">
-        <div class="sidebar-label">My Documents</div>
-        <div class="sidebar-item active"><span class="dot dot-draft"></span>The Architecture of…</div>
-        <div class="sidebar-item"><span class="dot dot-published"></span>On the Weight of Silence</div>
-        <div class="sidebar-item"><span class="dot dot-published"></span>Cartography of Dreams</div>
-        <div class="sidebar-item"><span class="dot dot-locked"></span>Meridiem (locked)</div>
-        <div class="sidebar-item"><span class="dot dot-private"></span>Untitled — June</div>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-label">Shared with Me</div>
-        <div class="sidebar-item"><span class="dot dot-published"></span>The Iron Pastoral <span class="sidebar-badge">2</span></div>
-        <div class="sidebar-item"><span class="dot dot-draft"></span>Coastal Fragments</div>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-label">Navigation</div>
-        <div class="sidebar-item" onclick="action.saveDraft()">✦ New Document</div>
-        <div class="sidebar-item" onclick="action.openReader()">📖 Browse published</div>
-        <div class="sidebar-item" onclick="action.backToLanding()">← Back to Home</div>
+      <div class="lp-nav-cta">
+        <button class="btn btn-ghost-ink" onclick="action.enterApp()">Log in</button>
+        <button class="btn btn-accent" onclick="action.enterApp()">Sign up free</button>
       </div>
     </nav>
 
-    <div class="main">
-      <div class="tabs">
-        <div class="tab active" id="tab-editor"       onclick="action.switchTab('editor')">Editor</div>
-        <div class="tab"        id="tab-proposals"    onclick="action.switchTab('proposals')">Proposals <span class="tab-count" id="tc-proposals">3</span></div>
-        <div class="tab"        id="tab-versions"     onclick="action.switchTab('versions')">Versions <span class="tab-count">4</span></div>
-        <div class="tab"        id="tab-contributors" onclick="action.switchTab('contributors')">Contributors <span class="tab-count">2</span></div>
+    <section class="lp-hero">
+      <div class="lp-hero-kicker">✦ Version-controlled writing</div>
+      <h1>Version-controlled writing.<br><em>Finally</em> built for prose.</h1>
+      <p class="lp-hero-sub">WriteWinged brings software-style version snapshots and pull requests to collaborative
+        writing. Write, version, propose, review — with the precision your words deserve.</p>
+      <div class="lp-hero-actions">
+        <button class="lp-hero-cta jade" onclick="action.openReader()">Start reading</button>
+        <button class="lp-hero-cta" onclick="action.enterApp()">Start writing free</button>
+        <button class="lp-hero-cta outline"
+          onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</button>
       </div>
 
-      <!-- ─── EDITOR ─── -->
-      <div class="content panel active" id="panel-editor">
-        <div style="margin-bottom:24px;">
-          <div class="doc-title">The Architecture of Forgotten Languages</div>
-          <div class="doc-meta-row">
-            <span class="pill pill-draft">Draft</span>
-            <span class="pill pill-private">Private</span>
-          </div>
-          <div class="doc-stats">
-            <span>📝 2,847 words</span>
-            <span>📅 Last saved today, 14:32</span>
-            <span>📌 v4 · 3 contributors</span>
+      <!-- Social proof — hero pull quote + two supporting -->
+      <div class="lp-social-proof">
+        <div class="lp-sp-label">What writers are saying</div>
+
+        <!-- Hero quote -->
+        <div class="lp-sp-hero">
+          <div class="lp-sp-hero-mark">"</div>
+          <blockquote class="lp-sp-hero-quote">
+            I rewrote my introduction four times over two weeks. With WriteWinged I could actually see what I'd lost —
+            and get it back. That alone changed how I write.
+          </blockquote>
+          <div class="lp-sp-hero-attr">
+            <div class="lp-sp-av" style="background:var(--accent)">AK</div>
+            <div>
+              <div class="lp-sp-name">Amara Kingsford</div>
+              <div class="lp-sp-role">Essayist &amp; independent researcher</div>
+            </div>
           </div>
         </div>
-        <div class="editor-wrap">
-          <div class="editor-area">
-            <div class="editor-toolbar">
-              <button class="toolbar-btn"><strong>B</strong></button>
-              <button class="toolbar-btn"><em>I</em></button>
-              <button class="toolbar-btn" style="text-decoration:underline">U</button>
-              <div class="toolbar-sep"></div>
-              <button class="toolbar-btn">H1</button>
-              <button class="toolbar-btn">H2</button>
-              <button class="toolbar-btn">¶</button>
-              <div class="toolbar-sep"></div>
-              <button class="toolbar-btn">" "</button>
-              <button class="toolbar-btn">—</button>
-              <div style="flex:1"></div>
-              <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint);padding:4px 8px;">2,847 words</span>
-            </div>
-            <div class="editor-body" contenteditable="true">
-              <h2>I. The Breath Between Words</h2>
-              <p>There is a language spoken only in the spaces between words — the soft architecture of breath before utterance, the grammar of hesitation. Linguists call these phenomena <em>paralinguistic features</em>, but the term feels clinical for something that carries the full weight of what we cannot say.</p>
-              <p>In Mandarin, a rising tone on the syllable <em>mā</em> yields mother; a falling tone, to scold. This tonal precision is one face of what linguists call the <em>prosodic layer</em> — the musical strata beneath meaning that most of us process without knowing we do so.</p>
-              <h2>II. What the Tongue Remembers</h2>
-              <p>Ubykh, a language of the Caucasus, died with its last native speaker in 1992. It had between eighty and eighty-four consonants, depending on how dialect variants are grouped. No recording fully captures what it sounded like when spoken in full rhetorical flight — in argument, in grief, in the telling of a particular kind of joke that has no equivalent elsewhere.</p>
-              <p>The Pirahã of the Amazon, studied controversially by Daniel Everett, reportedly lack recursion in their grammar — the ability to embed clauses within clauses that many linguists once held to be universal. Whether this is true remains debated, but the possibility alone unsettles something foundational in how we understand the relationship between language and mind.</p>
+
+        <!-- Two supporting quotes -->
+        <div class="lp-sp-pair">
+          <div class="lp-sp-card">
+            <div class="lp-sp-card-av" style="background:var(--jade)">TM</div>
+            <p class="lp-sp-card-quote">"My editor used to send me a Google Doc full of comments. Now she opens a
+              proposal and I can see exactly what she changed, line by line, before I decide."</p>
+            <div class="lp-sp-card-attr">
+              <span class="lp-sp-name">Tunde Mensah</span>
+              <span class="lp-sp-role">Novelist, Lagos</span>
             </div>
           </div>
-          <div class="side-panel">
-            <div class="panel-card">
-              <div class="panel-card-head">Recent Versions</div>
-              <div class="panel-card-body">
-                <div class="version-entry">
-                  <span class="version-num current">v4</span>
-                  <div class="version-meta"><div class="version-msg">Add Pirahã section</div><div class="version-date">Today, 14:32</div></div>
+          <div class="lp-sp-card">
+            <div class="lp-sp-card-av" style="background:var(--plum)">RO</div>
+            <p class="lp-sp-card-quote">"I published version two of a piece I thought was finished. The ability to keep
+              writing without touching what readers already saw is something I didn't know I needed."</p>
+            <div class="lp-sp-card-attr">
+              <span class="lp-sp-name">Remi Osei</span>
+              <span class="lp-sp-role">Academic writer &amp; lecturer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lp-preview">
+      <div class="lp-preview-frame">
+        <div class="lp-preview-bar">
+          <div class="lp-preview-dot" style="background:#eb5757"></div>
+          <div class="lp-preview-dot" style="background:var(--gold)"></div>
+          <div class="lp-preview-dot" style="background:var(--jade)"></div>
+          <div class="lp-preview-title">✦ <span>The Architecture of Forgotten Languages</span> &nbsp;/&nbsp; draft v4
+          </div>
+        </div>
+        <div class="lp-preview-body">
+          <div class="lp-preview-sidebar">
+            <div class="lp-ps-label">My Documents</div>
+            <div class="lp-ps-item act"><span class="lp-ps-dot" style="background:var(--gold)"></span>The Architecture
+              of…</div>
+            <div class="lp-ps-item"><span class="lp-ps-dot" style="background:var(--jade)"></span>On the Weight of
+              Silence</div>
+            <div class="lp-ps-item"><span class="lp-ps-dot" style="background:var(--jade)"></span>Cartography of Dreams
+            </div>
+            <div class="lp-ps-item"><span class="lp-ps-dot" style="background:#555"></span>Meridiem (locked)</div>
+            <div class="lp-ps-label" style="margin-top:10px;">Shared</div>
+            <div class="lp-ps-item"><span class="lp-ps-dot" style="background:var(--jade)"></span>The Iron Pastoral
+            </div>
+          </div>
+          <div class="lp-preview-editor">
+            <div class="lp-pe-title">The Architecture of Forgotten Languages</div>
+            <div class="lp-pe-meta">
+              <span class="lp-pe-pill" style="background:var(--gold-light);color:#7a5a10">Draft v4</span>
+              <span class="lp-pe-pill" style="background:var(--plum-light);color:var(--plum)">Private</span>
+            </div>
+            <div class="lp-pe-text">
+              <p>There is a language spoken only in the spaces between words — the soft architecture of breath before
+                utterance, the grammar of hesitation.</p>
+              <p>Linguists call these phenomena <em>paralinguistic features</em>, but the term feels clinical for
+                something that carries the full weight of what we cannot say.</p>
+            </div>
+          </div>
+          <div class="lp-preview-panel">
+            <div class="lp-pp-label">Versions</div>
+            <div class="lp-pp-row"
+              style="color:var(--accent-dark);background:var(--accent-light);padding:4px 6px;border-radius:3px;margin-bottom:4px;">
+              v4 · current draft</div>
+            <div class="lp-pp-row">v3 · published</div>
+            <div class="lp-pp-row">v2 · unpublished</div>
+            <div class="lp-pp-row" style="border-bottom:none">v1 · initial</div>
+            <div class="lp-pp-label" style="margin-top:14px;">Proposals</div>
+            <div class="lp-pp-row" style="color:var(--jade)">3 open</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="lp-features">
+      <div class="lp-features-inner">
+
+        <div class="lp-features-header">
+          <div class="lp-features-heading">Built for writers who<br>care about process.</div>
+          <p class="lp-features-sub">Everything you need to write collaboratively without losing control of your work.
+          </p>
+        </div>
+
+        <!-- Bento grid: 1 hero tile + 3 supporting tiles -->
+        <div class="lp-bento">
+
+          <!-- Hero tile — version snapshots, spans 2 rows on the left -->
+          <div class="lp-bento-hero">
+            <div class="lp-bento-kicker">Core feature</div>
+            <div class="lp-bento-hero-title">Every word,<br><em>every version.</em></div>
+            <p class="lp-bento-hero-desc">Save named snapshots at any point in your writing. Publish and unpublish
+              independently of your working draft — your readers always see the version you chose, not the one you're
+              still editing.</p>
+            <!-- Visual: mock version timeline -->
+            <div class="lp-bento-timeline">
+              <div class="lp-bt-item current">
+                <span class="lp-bt-dot"></span>
+                <span class="lp-bt-label">v4 · draft</span>
+                <span class="lp-bt-meta">editing now</span>
+              </div>
+              <div class="lp-bt-item published">
+                <span class="lp-bt-dot"></span>
+                <span class="lp-bt-label">v3 · published</span>
+                <span class="lp-bt-meta">what readers see</span>
+              </div>
+              <div class="lp-bt-item">
+                <span class="lp-bt-dot"></span>
+                <span class="lp-bt-label">v2</span>
+                <span class="lp-bt-meta">Jun 29</span>
+              </div>
+              <div class="lp-bt-item">
+                <span class="lp-bt-dot"></span>
+                <span class="lp-bt-label">v1 · initial draft</span>
+                <span class="lp-bt-meta">Jun 27</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: 3 stacked tiles -->
+          <div class="lp-bento-stack">
+
+            <!-- Tile: Proposal reviews -->
+            <div class="lp-bento-tile lp-bt-jade">
+              <div class="lp-bento-tile-top">
+                <div class="lp-bento-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="1 4 1 10 7 10" />
+                    <path d="M3.51 15a9 9 0 1 0 .49-3.5" />
+                  </svg></div>
+                <div class="lp-bento-tile-title">Proposal reviews</div>
+              </div>
+              <p class="lp-bento-tile-desc">Contributors propose changes like pull requests. Review the diff, then
+                accept or reject — nothing merges without your sign-off.</p>
+              <!-- Mini diff preview -->
+              <div class="lp-bt-diff">
+                <div class="lp-bt-diff-del">− reportedly lack recursion in their grammar</div>
+                <div class="lp-bt-diff-add">+ reportedly lack recursion — contested since 2009</div>
+              </div>
+            </div>
+
+            <!-- Tile: Owner controls + Public reading — side by side -->
+            <div class="lp-bento-pair">
+              <div class="lp-bento-tile lp-bt-warm">
+                <div class="lp-bento-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg></div>
+                <div class="lp-bento-tile-title">Owner controls</div>
+                <p class="lp-bento-tile-desc">Lock, archive, soft-delete with recovery. Public or private. You own your
+                  work entirely.</p>
+                <!-- Mini status chips -->
+                <div class="lp-bt-chips">
+                  <span class="lp-bt-chip lp-bt-chip-published">published</span>
+                  <span class="lp-bt-chip lp-bt-chip-draft">draft</span>
+                  <span class="lp-bt-chip lp-bt-chip-locked">locked</span>
                 </div>
-                <div class="version-entry">
-                  <span class="version-num">v3</span>
-                  <div class="version-meta"><div class="version-msg">Ubykh passage revised</div><div class="version-date">Yesterday</div></div>
+              </div>
+              <div class="lp-bento-tile lp-bt-dark">
+                <div class="lp-bento-tile-icon" style="font-size:20px;color:var(--accent);">✦</div>
+                <div class="lp-bento-tile-title" style="color:var(--parchment);">Public reading</div>
+                <p class="lp-bento-tile-desc" style="color:#888;">Published docs are readable by anyone. No account
+                  needed — share freely.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-how" id="lp-how">
+      <div class="lp-how-heading">How WriteWinged works</div>
+      <p class="lp-how-sub">A simple workflow, designed around how writers actually think.</p>
+      <div class="lp-steps">
+        <div class="lp-step">
+          <div class="lp-step-num">1</div>
+          <div>
+            <div class="lp-step-title">Create a document &amp; write</div>
+            <div class="lp-step-desc">Start a new document, set its visibility, and write freely in the draft. Nothing
+              is published until you decide it's ready.</div>
+          </div>
+        </div>
+        <div class="lp-step">
+          <div class="lp-step-num">2</div>
+          <div>
+            <div class="lp-step-title">Save versions &amp; publish</div>
+            <div class="lp-step-desc">Save a named snapshot whenever you reach a milestone. Your working draft and your
+              published version are always managed separately — readers only ever see what you choose.</div>
+          </div>
+        </div>
+        <div class="lp-step">
+          <div class="lp-step-num">3</div>
+          <div>
+            <div class="lp-step-title">Invite contributors</div>
+            <div class="lp-step-desc">Add collaborators by email. Contributors can read your work and propose changes —
+              but cannot publish directly. You stay in control.</div>
+          </div>
+        </div>
+        <div class="lp-step">
+          <div class="lp-step-num">4</div>
+          <div>
+            <div class="lp-step-title">Review &amp; merge proposals</div>
+            <div class="lp-step-desc">When a contributor suggests a change, you see exactly what they altered — line by
+              line. Accept it to fold it into your draft, or close it. Nothing changes without your say.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-cta-section">
+      <div class="lp-cta-inner">
+        <div class="lp-cta-eyebrow">✦ Ready when you are</div>
+        <h2>Your words deserve<br><em>better infrastructure.</em></h2>
+        <p>No noise. No infinite scroll. No lost drafts.<br>Just your writing, versioned and entirely yours.</p>
+        <div class="lp-cta-btns">
+          <button class="lp-hero-cta" onclick="action.enterApp()">Start writing free →</button>
+          <button class="lp-hero-cta outline lp-cta-outline-light" onclick="action.openReader()">Browse published
+            writing</button>
+        </div>
+        <div class="lp-cta-footnote">No credit card required &nbsp;·&nbsp; Free forever for solo writers</div>
+      </div>
+    </section>
+
+    <footer class="lp-footer">
+      <span>WriteWinged</span>
+      <span>FastAPI · SQLAlchemy · PostgreSQL · Redis</span>
+      <span>Yet to deploy</span>
+    </footer>
+
+  </div><!-- /screen-landing -->
+
+
+  <!-- ══════════════════════════════════════
+     SCREEN 2 — READER / DISCOVER
+══════════════════════════════════════ -->
+  <div class="screen" id="screen-reader">
+
+    <nav class="rd-nav">
+      <div class="rd-nav-logo" onclick="action.backFromReader()">
+        <svg class="lp-logo-wing" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+          <line x1="16" y1="8" x2="2" y2="22" />
+          <line x1="17.5" y1="15" x2="9" y2="15" />
+        </svg>WriteWinged
+      </div>
+      <a class="rd-back" onclick="action.backFromReader()">← Back to home</a>
+      <button class="btn btn-accent rd-signin" style="margin-left:12px;" onclick="action.enterApp()">Sign up
+        free</button>
+    </nav>
+
+    <!-- Hero bar — immediately visible on load, no scrolling required -->
+    <div class="rd-hero">
+      <div class="rd-hero-inner">
+        <div class="rd-hero-eyebrow">Published writing</div>
+        <h2>Read what writers are publishing.</h2>
+        <p>Essays, fiction, and ideas from writers using WriteWinged. No account needed.</p>
+      </div>
+    </div>
+
+    <!-- Filter bar — also visible without scrolling -->
+    <div class="rd-filter-bar">
+      <span class="rd-filter-label">Filter:</span>
+      <button class="rd-filter-chip active" data-tag="All" onclick="action.filterFeed('All')">All</button>
+      <button class="rd-filter-chip" data-tag="Essay" onclick="action.filterFeed('Essay')">Essay</button>
+      <button class="rd-filter-chip" data-tag="Linguistics"
+        onclick="action.filterFeed('Linguistics')">Linguistics</button>
+      <button class="rd-filter-chip" data-tag="Creative" onclick="action.filterFeed('Creative')">Creative</button>
+      <button class="rd-filter-chip" data-tag="History" onclick="action.filterFeed('History')">History</button>
+      <span class="rd-result-count" id="rd-result-count">4 pieces</span>
+    </div>
+
+    <!-- Feed + aside -->
+    <div id="rd-feed-view">
+      <div class="rd-body">
+        <div class="rd-feed" id="rd-feed">
+          <!-- populated by JS -->
+        </div>
+        <aside class="rd-aside">
+          <div class="rd-widget">
+            <div class="rd-widget-head">Writers</div>
+            <div class="rd-widget-body">
+              <div class="rd-writer-row">
+                <div class="rd-writer-av" style="background:var(--accent)">AK</div>
+                <div class="rd-writer-name">Amara K.</div>
+                <div class="rd-writer-count">2 pieces</div>
+              </div>
+              <div class="rd-writer-row">
+                <div class="rd-writer-av" style="background:var(--jade)">TM</div>
+                <div class="rd-writer-name">Tunde M.</div>
+                <div class="rd-writer-count">1 piece</div>
+              </div>
+              <div class="rd-writer-row">
+                <div class="rd-writer-av" style="background:var(--plum)">RO</div>
+                <div class="rd-writer-name">Remi O.</div>
+                <div class="rd-writer-count">1 piece</div>
+              </div>
+            </div>
+          </div>
+          <div class="rd-cta-box">
+            <div class="rd-cta-box-title">Publish your writing here.</div>
+            <p>Create an account to start writing and publishing version-controlled documents.</p>
+            <button class="btn btn-accent" style="width:100%;justify-content:center;" onclick="action.enterApp()">Get
+              started free</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Single article view (hidden until a card is clicked) -->
+    <div id="rd-article-view" style="display:none;">
+      <div class="rd-article-wrap">
+        <button class="rd-article-back" onclick="action.backToFeed()">← Back to all pieces</button>
+        <div class="rd-article-meta" id="rd-article-meta">
+          <span class="pill pill-published" id="rd-article-tag"></span>
+          <span class="rd-article-version-badge" id="rd-article-version"></span>
+        </div>
+        <h1 class="rd-article-title" id="rd-article-title"></h1>
+        <div class="rd-article-byline">
+          <div class="rd-article-av" id="rd-article-av"></div>
+          <div>
+            <div class="rd-article-author-name" id="rd-article-author-name"></div>
+            <div class="rd-article-date" id="rd-article-date"></div>
+          </div>
+        </div>
+        <div class="rd-article-body" id="rd-article-body"></div>
+        <div class="rd-article-footer">
+          <span class="rd-article-footer-note" id="rd-article-words"></span>
+          <span class="rd-article-footer-note">Published via WriteWinged</span>
+          <button class="btn btn-accent" onclick="action.enterApp()">Write on WriteWinged →</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /screen-reader -->
+
+
+  <!-- ══════════════════════════════════════
+     SCREEN 3 — APP
+══════════════════════════════════════ -->
+  <div class="screen" id="screen-app">
+
+    <header>
+      <div class="logo" onclick="action.backToLanding()">
+        <svg class="lp-logo-wing" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+          <line x1="16" y1="8" x2="2" y2="22" />
+          <line x1="17.5" y1="15" x2="9" y2="15" />
+        </svg>WriteWinged
+      </div>
+      <div class="header-doc-title">
+        ✦ <span>The Architecture of Forgotten Languages</span> &nbsp;/&nbsp; draft v4
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-ghost" onclick="action.showPublishModal()">Publish</button>
+        <button class="btn btn-accent" onclick="action.saveDraft()">Save Draft</button>
+        <div class="avatar" title="Your profile">AK</div>
+      </div>
+    </header>
+
+    <div class="app-body">
+
+      <nav class="sidebar">
+        <div class="sidebar-section">
+          <div class="sidebar-label">My Documents</div>
+          <div class="sidebar-item active"><span class="dot dot-draft"></span>The Architecture of…</div>
+          <div class="sidebar-item"><span class="dot dot-published"></span>On the Weight of Silence</div>
+          <div class="sidebar-item"><span class="dot dot-published"></span>Cartography of Dreams</div>
+          <div class="sidebar-item"><span class="dot dot-locked"></span>Meridiem (locked)</div>
+          <div class="sidebar-item"><span class="dot dot-private"></span>Untitled — June</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Shared with Me</div>
+          <div class="sidebar-item"><span class="dot dot-published"></span>The Iron Pastoral <span
+              class="sidebar-badge">2</span></div>
+          <div class="sidebar-item"><span class="dot dot-draft"></span>Coastal Fragments</div>
+        </div>
+        <div class="sidebar-section">
+          <div class="sidebar-label">Navigation</div>
+          <div class="sidebar-item" onclick="action.saveDraft()">✦ New Document</div>
+          <div class="sidebar-item" onclick="action.openReader()">Browse published</div>
+          <div class="sidebar-item" onclick="action.backToLanding()">← Back to Home</div>
+        </div>
+      </nav>
+
+      <div class="main">
+        <div class="tabs">
+          <div class="tab active" id="tab-editor" onclick="action.switchTab('editor')">Editor</div>
+          <div class="tab" id="tab-proposals" onclick="action.switchTab('proposals')">Proposals <span class="tab-count"
+              id="tc-proposals">3</span></div>
+          <div class="tab" id="tab-versions" onclick="action.switchTab('versions')">Versions <span
+              class="tab-count">4</span></div>
+          <div class="tab" id="tab-contributors" onclick="action.switchTab('contributors')">Contributors <span
+              class="tab-count">2</span></div>
+        </div>
+
+        <!-- ─── EDITOR ─── -->
+        <div class="content panel active" id="panel-editor">
+          <div style="margin-bottom:24px;">
+            <div class="doc-title">The Architecture of Forgotten Languages</div>
+            <div class="doc-meta-row">
+              <span class="pill pill-draft">Draft</span>
+              <span class="pill pill-private">Private</span>
+            </div>
+            <div class="doc-stats">
+              <span>2,847 words</span>
+              <span>Saved today, 14:32</span>
+              <span>v4 · 3 contributors</span>
+            </div>
+          </div>
+          <div class="editor-wrap">
+            <div class="editor-area">
+              <div class="editor-toolbar">
+                <button class="toolbar-btn"><strong>B</strong></button>
+                <button class="toolbar-btn"><em>I</em></button>
+                <button class="toolbar-btn" style="text-decoration:underline">U</button>
+                <div class="toolbar-sep"></div>
+                <button class="toolbar-btn">H1</button>
+                <button class="toolbar-btn">H2</button>
+                <button class="toolbar-btn">¶</button>
+                <div class="toolbar-sep"></div>
+                <button class="toolbar-btn">" "</button>
+                <button class="toolbar-btn">—</button>
+                <div style="flex:1"></div>
+                <span
+                  style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint);padding:4px 8px;">2,847
+                  words</span>
+              </div>
+              <div class="editor-body" contenteditable="true">
+                <h2>I. The Breath Between Words</h2>
+                <p>There is a language spoken only in the spaces between words — the soft architecture of breath before
+                  utterance, the grammar of hesitation. Linguists call these phenomena <em>paralinguistic features</em>,
+                  but the term feels clinical for something that carries the full weight of what we cannot say.</p>
+                <p>In Mandarin, a rising tone on the syllable <em>mā</em> yields mother; a falling tone, to scold. This
+                  tonal precision is one face of what linguists call the <em>prosodic layer</em> — the musical strata
+                  beneath meaning that most of us process without knowing we do so.</p>
+                <h2>II. What the Tongue Remembers</h2>
+                <p>Ubykh, a language of the Caucasus, died with its last native speaker in 1992. It had between eighty
+                  and eighty-four consonants, depending on how dialect variants are grouped. No recording fully captures
+                  what it sounded like when spoken in full rhetorical flight — in argument, in grief, in the telling of
+                  a particular kind of joke that has no equivalent elsewhere.</p>
+                <p>The Pirahã of the Amazon, studied controversially by Daniel Everett, reportedly lack recursion in
+                  their grammar — the ability to embed clauses within clauses that many linguists once held to be
+                  universal. Whether this is true remains debated, but the possibility alone unsettles something
+                  foundational in how we understand the relationship between language and mind.</p>
+              </div>
+            </div>
+            <div class="side-panel">
+              <div class="panel-card">
+                <div class="panel-card-head">Recent Versions</div>
+                <div class="panel-card-body">
+                  <div class="version-entry">
+                    <span class="version-num current">v4</span>
+                    <div class="version-meta">
+                      <div class="version-msg">Add Pirahã section</div>
+                      <div class="version-date">Today, 14:32</div>
+                    </div>
+                  </div>
+                  <div class="version-entry">
+                    <span class="version-num">v3</span>
+                    <div class="version-meta">
+                      <div class="version-msg">Ubykh passage revised</div>
+                      <div class="version-date">Yesterday</div>
+                    </div>
+                  </div>
+                  <div class="version-entry">
+                    <span class="version-num" style="background:var(--jade-light);color:var(--jade)">v2</span>
+                    <div class="version-meta">
+                      <div class="version-msg">Opening rewrite</div>
+                      <div class="version-date">Jun 29</div>
+                    </div>
+                  </div>
                 </div>
-                <div class="version-entry">
-                  <span class="version-num" style="background:var(--jade-light);color:var(--jade)">v2</span>
-                  <div class="version-meta"><div class="version-msg">Opening rewrite</div><div class="version-date">Jun 29</div></div>
+              </div>
+              <div class="panel-card">
+                <div class="panel-card-head">Contributors</div>
+                <div class="panel-card-body">
+                  <div class="contrib-entry">
+                    <div class="mini-avatar" style="background:var(--jade)">TM</div><span
+                      style="font-family:'Syne',sans-serif;font-size:13px;">Tunde Mensah</span>
+                  </div>
+                  <div class="contrib-entry">
+                    <div class="mini-avatar" style="background:var(--plum)">RO</div><span
+                      style="font-family:'Syne',sans-serif;font-size:13px;">Remi Osei</span>
+                  </div>
+                  <div class="contrib-entry">
+                    <div class="mini-avatar" style="background:#7a5a10">KA</div><span
+                      style="font-family:'Syne',sans-serif;font-size:13px;">Kwame A.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="panel-card">
+                <div class="panel-card-head">Open Proposals</div>
+                <div class="panel-card-body" style="padding:10px 14px;">
+                  <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--jade);margin-bottom:4px;">3
+                    open proposals</div>
+                  <button class="btn-sm btn-sm-ghost" style="width:100%;text-align:center;"
+                    onclick="action.switchTab('proposals')">Review all →</button>
                 </div>
               </div>
             </div>
-            <div class="panel-card">
-              <div class="panel-card-head">Contributors</div>
-              <div class="panel-card-body">
-                <div class="contrib-entry"><div class="mini-avatar" style="background:var(--jade)">TM</div><span style="font-family:'Syne',sans-serif;font-size:13px;">Tunde Mensah</span></div>
-                <div class="contrib-entry"><div class="mini-avatar" style="background:var(--plum)">RO</div><span style="font-family:'Syne',sans-serif;font-size:13px;">Remi Osei</span></div>
-                <div class="contrib-entry"><div class="mini-avatar" style="background:#7a5a10">KA</div><span style="font-family:'Syne',sans-serif;font-size:13px;">Kwame A.</span></div>
+          </div>
+        </div>
+
+        <!-- ─── PROPOSALS ─── -->
+        <div class="content panel" id="panel-proposals">
+          <div class="section-hd">
+            <div class="section-title">Proposals</div>
+            <button class="btn btn-accent" style="font-size:12px;" onclick="action.openProposalModal()">+ Open
+              Proposal</button>
+          </div>
+          <!-- Rendered by renderProposals() from state.app.proposals -->
+          <div class="proposals-list" id="proposals-list"></div>
+        </div>
+
+        <!-- ─── VERSIONS ─── -->
+        <div class="content panel" id="panel-versions">
+          <div class="section-hd">
+            <div class="section-title">Version History</div>
+            <button class="btn btn-accent" style="font-size:12px;" onclick="action.createVersion()">Create
+              Snapshot</button>
+          </div>
+          <div class="version-table" style="margin-bottom:24px;">
+            <div class="vt-row head">
+              <div>Version</div>
+              <div>Message</div>
+              <div>Author</div>
+              <div>Date</div>
+              <div>State</div>
+              <div></div>
+            </div>
+            <div class="vt-row" onclick="action.showDiff('v3','v4')">
+              <div><span class="vt-tag current-draft">v4 · draft</span></div>
+              <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Add Pirahã section + Everett
+                notes</div>
+              <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
+              <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Today, 14:32</div>
+              <div><span class="pill pill-draft">draft</span></div>
+              <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v3','v4')">diff
+                  ↓</button></div>
+            </div>
+            <div class="vt-row" onclick="action.showDiff('v2','v3')">
+              <div><span class="vt-tag">v3</span></div>
+              <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Ubykh passage revision —
+                consonant count corrected</div>
+              <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
+              <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Yesterday</div>
+              <div><span
+                  style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint)">unpublished</span></div>
+              <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v2','v3')">diff
+                  ↓</button></div>
+            </div>
+            <div class="vt-row" onclick="action.showDiff('v1','v2')">
+              <div><span class="vt-tag published">v2</span></div>
+              <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Opening rewrite —
+                paralinguistic framing</div>
+              <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
+              <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Jun 29, 09:14</div>
+              <div><span class="pill pill-published">published</span></div>
+              <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v1','v2')">diff
+                  ↓</button></div>
+            </div>
+            <div class="vt-row">
+              <div><span class="vt-tag">v1</span></div>
+              <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Initial draft — rough structure
+              </div>
+              <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
+              <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Jun 27, 18:05</div>
+              <div><span
+                  style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint)">unpublished</span></div>
+              <div></div>
+            </div>
+          </div>
+          <div style="margin-bottom:16px;font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint);">
+            ✓ Draft pointer: v4 &nbsp;·&nbsp; Published pointer: v2 &nbsp;·&nbsp; Publishing v4 will promote it and
+            archive v2 as historical.
+          </div>
+          <!-- Diff viewer (shown when a row is clicked) -->
+          <div class="diff-viewer" id="diff-viewer" style="display:none;">
+            <div class="diff-viewer-header">
+              <div class="diff-viewer-title" id="diff-viewer-title">Comparing…</div>
+              <div class="diff-viewer-meta">
+                <span class="diff-stat-add" id="diff-stat-add"></span>
+                <span class="diff-stat-del" id="diff-stat-del"></span>
+                <button class="btn-sm btn-sm-ghost" style="color:#888;border-color:#444;"
+                  onclick="action.closeDiff()">Close ✕</button>
               </div>
             </div>
-            <div class="panel-card">
-              <div class="panel-card-head">Open Proposals</div>
-              <div class="panel-card-body" style="padding:10px 14px;">
-                <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--jade);margin-bottom:4px;">⟳ 3 open proposals</div>
-                <button class="btn-sm btn-sm-ghost" style="width:100%;text-align:center;" onclick="action.switchTab('proposals')">Review all →</button>
+            <div class="diff-viewer-tabs">
+              <div class="diff-tab active" id="diff-tab-unified" onclick="action.switchDiffView('unified')">Unified
               </div>
+              <div class="diff-tab" id="diff-tab-split" onclick="action.switchDiffView('split')">Side by side</div>
+            </div>
+            <div class="diff-pane active" id="diff-pane-unified">
+              <div class="diff-block-inner" id="diff-unified-content"></div>
+            </div>
+            <div class="diff-pane" id="diff-pane-split">
+              <div class="diff-split" id="diff-split-content"></div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- ─── PROPOSALS ─── -->
-      <div class="content panel" id="panel-proposals">
-        <div class="section-hd">
-          <div class="section-title">Proposals</div>
-          <button class="btn btn-accent" style="font-size:12px;" onclick="action.openProposalModal()">+ Open Proposal</button>
-        </div>
-        <!-- Rendered by renderProposals() from state.app.proposals -->
-        <div class="proposals-list" id="proposals-list"></div>
-      </div>
-
-      <!-- ─── VERSIONS ─── -->
-      <div class="content panel" id="panel-versions">
-        <div class="section-hd">
-          <div class="section-title">Version History</div>
-          <button class="btn btn-accent" style="font-size:12px;" onclick="action.createVersion()">Create Snapshot</button>
-        </div>
-        <div class="version-table" style="margin-bottom:24px;">
-          <div class="vt-row head">
-            <div>Version</div><div>Message</div><div>Author</div><div>Date</div><div>State</div><div></div>
+        <!-- ─── CONTRIBUTORS ─── -->
+        <div class="content panel" id="panel-contributors">
+          <div class="section-hd">
+            <div class="section-title">Contributors</div>
+            <button class="btn btn-accent" style="font-size:12px;" onclick="action.inviteContrib()">+ Invite
+              Contributor</button>
           </div>
-          <div class="vt-row" onclick="action.showDiff('v3','v4')">
-            <div><span class="vt-tag current-draft">v4 · draft</span></div>
-            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Add Pirahã section + Everett notes</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Today, 14:32</div>
-            <div><span class="pill pill-draft">draft</span></div>
-            <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v3','v4')">diff ↓</button></div>
-          </div>
-          <div class="vt-row" onclick="action.showDiff('v2','v3')">
-            <div><span class="vt-tag">v3</span></div>
-            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Ubykh passage revision — consonant count corrected</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Yesterday</div>
-            <div><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint)">unpublished</span></div>
-            <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v2','v3')">diff ↓</button></div>
-          </div>
-          <div class="vt-row" onclick="action.showDiff('v1','v2')">
-            <div><span class="vt-tag published">v2</span></div>
-            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Opening rewrite — paralinguistic framing</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Jun 29, 09:14</div>
-            <div><span class="pill pill-published">published</span></div>
-            <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v1','v2')">diff ↓</button></div>
-          </div>
-          <div class="vt-row">
-            <div><span class="vt-tag">v1</span></div>
-            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Initial draft — rough structure</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Jun 27, 18:05</div>
-            <div><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint)">unpublished</span></div>
-            <div></div>
-          </div>
-        </div>
-        <div style="margin-bottom:16px;font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint);">
-          ✓ Draft pointer: v4 &nbsp;·&nbsp; Published pointer: v2 &nbsp;·&nbsp; Publishing v4 will promote it and archive v2 as historical.
-        </div>
-        <!-- Diff viewer (shown when a row is clicked) -->
-        <div class="diff-viewer" id="diff-viewer" style="display:none;">
-          <div class="diff-viewer-header">
-            <div class="diff-viewer-title" id="diff-viewer-title">Comparing…</div>
-            <div class="diff-viewer-meta">
-              <span class="diff-stat-add" id="diff-stat-add"></span>
-              <span class="diff-stat-del" id="diff-stat-del"></span>
-              <button class="btn-sm btn-sm-ghost" style="color:#888;border-color:#444;" onclick="action.closeDiff()">Close ✕</button>
+          <div class="contrib-table">
+            <div class="ct-row head">
+              <div style="width:32px;"></div>
+              <div class="ct-name">Name</div>
+              <div class="ct-email">Email</div>
+              <div style="width:140px;font-size:10px;">Proposals</div>
+              <div style="width:80px;font-size:10px;">Status</div>
+              <div style="width:80px;"></div>
             </div>
+            <!-- Rendered by renderContributors() from state.app.contributors -->
+            <div id="contributors-body"></div>
           </div>
-          <div class="diff-viewer-tabs">
-            <div class="diff-tab active" id="diff-tab-unified" onclick="action.switchDiffView('unified')">Unified</div>
-            <div class="diff-tab"        id="diff-tab-split"   onclick="action.switchDiffView('split')">Side by side</div>
-          </div>
-          <div class="diff-pane active" id="diff-pane-unified">
-            <div class="diff-block-inner" id="diff-unified-content"></div>
-          </div>
-          <div class="diff-pane" id="diff-pane-split">
-            <div class="diff-split" id="diff-split-content"></div>
+          <div
+            style="margin-top:20px;background:var(--parchment-warm);border:1px solid var(--parchment-border);border-radius:8px;padding:16px 20px;">
+            <div
+              style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--ink)">
+              Contributor permissions</div>
+            <div style="font-size:13px;color:var(--ink-muted);line-height:1.6">Contributors can <strong>propose
+                changes</strong> but cannot publish versions directly. All proposals require your explicit acceptance
+              before they are merged into the draft. You can revoke access at any time.</div>
           </div>
         </div>
-      </div>
 
-      <!-- ─── CONTRIBUTORS ─── -->
-      <div class="content panel" id="panel-contributors">
-        <div class="section-hd">
-          <div class="section-title">Contributors</div>
-          <button class="btn btn-accent" style="font-size:12px;" onclick="action.inviteContrib()">+ Invite Contributor</button>
-        </div>
-        <div class="contrib-table">
-          <div class="ct-row head">
-            <div style="width:32px;"></div>
-            <div class="ct-name">Name</div>
-            <div class="ct-email">Email</div>
-            <div style="width:140px;font-size:10px;">Proposals</div>
-            <div style="width:80px;font-size:10px;">Status</div>
-            <div style="width:80px;"></div>
-          </div>
-          <!-- Rendered by renderContributors() from state.app.contributors -->
-          <div id="contributors-body"></div>
-        </div>
-        <div style="margin-top:20px;background:var(--parchment-warm);border:1px solid var(--parchment-border);border-radius:8px;padding:16px 20px;">
-          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--ink)">Contributor permissions</div>
-          <div style="font-size:13px;color:var(--ink-muted);line-height:1.6">Contributors can <strong>propose changes</strong> but cannot publish versions directly. All proposals require your explicit acceptance before they are merged into the draft. You can revoke access at any time.</div>
-        </div>
-      </div>
+      </div><!-- /.main -->
+    </div><!-- /.app-body -->
 
-    </div><!-- /.main -->
-  </div><!-- /.app-body -->
+  </div><!-- /screen-app -->
 
-</div><!-- /screen-app -->
+  <div id="toast">Saved.</div>
 
-<div id="toast">Saved.</div>
-
-<script src="app.js"></script>
-<!-- app.js boot() function initialises all state and renders on load -->
+  <script src="app.js"></script>
+  <!-- app.js boot() function initialises all state and renders on load -->
 </body>
+
 </html>
