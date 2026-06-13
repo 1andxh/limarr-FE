@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════
-   WriteWinged — app.js  (state-first rewrite)
+   Limarr — app.js  (state-first rewrite)
 
    Architecture:
    ┌─────────────────────────────────────────────────┐
