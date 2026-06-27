@@ -7,8 +7,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<base target="_blank">
 </head>
 <body>
+
+<!-- Reading Progress Bar -->
+<div class="reading-progress" id="reading-progress"></div>
+
+<!-- Floating Table of Contents -->
+<div class="floating-toc" id="floating-toc">
+  <div class="floating-toc-label">Contents</div>
+  <div id="floating-toc-content"></div>
+</div>
+
+<!-- Focus Mode Overlay -->
+<div class="focus-mode-overlay" id="focus-mode-overlay"></div>
+<div class="focus-mode-toolbar" id="focus-mode-toolbar">
+  <span class="focus-mode-hint">Focus Mode</span>
+  <div class="toolbar-sep"></div>
+  <button class="toolbar-btn" onclick="action.toggleFocusMode()"><strong>B</strong></button>
+  <button class="toolbar-btn" onclick="action.toggleFocusMode()"><em>I</em></button>
+  <div class="toolbar-sep"></div>
+  <button class="toolbar-btn" onclick="action.toggleFocusMode()">H1</button>
+  <button class="toolbar-btn" onclick="action.toggleFocusMode()">H2</button>
+  <div class="toolbar-sep"></div>
+  <button class="btn-sm btn-sm-ghost" onclick="action.toggleFocusMode()">Exit Focus</button>
+</div>
 
 <!-- ══════════════════════════════════════
      SCREEN 1 — LANDING PAGE
@@ -16,14 +40,18 @@
 <div class="screen active" id="screen-landing">
 
   <nav class="lp-nav">
-    <a class="lp-logo" href="#">
+    <a class="lp-logo" href="#" onclick="action.backToLanding()">
       <svg class="lp-logo-wing" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 19 9 5 15 4C19 3 21 7 20 11C19 15 15 17 12 17C9 17 7 15 7 12C7 9 9 7 12 7C13.5 7 14.5 8 14.5 9.5"/><circle cx="14.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg>Limarr
     </a>
     <div class="lp-nav-links">
       <a class="nav-read" onclick="action.openReader()">Read ↗</a>
       <a onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</a>
+      <a onclick="document.getElementById('lp-features').scrollIntoView({behavior:'smooth'})">Features</a>
     </div>
     <div class="lp-nav-cta">
+      <button class="theme-toggle" id="theme-toggle-landing" onclick="action.toggleTheme()" title="Toggle dark mode">
+        <span id="theme-icon-landing">🌙</span>
+      </button>
       <button class="btn btn-ghost-ink" onclick="action.enterApp()">Log in</button>
       <button class="btn btn-accent" onclick="action.enterApp()">Sign up free</button>
     </div>
@@ -38,43 +66,201 @@
       <button class="lp-hero-cta" onclick="action.enterApp()">Start writing free</button>
       <button class="lp-hero-cta outline" onclick="document.getElementById('lp-how').scrollIntoView({behavior:'smooth'})">How it works</button>
     </div>
+  </section>
 
-    <!-- Social proof — hero pull quote + two supporting -->
-    <div class="lp-social-proof">
-      <div class="lp-sp-label">What writers are saying</div>
+  <!-- ══════════════════════════════════════
+       VOICES — Editorial Testimonials
+  ═══════════════════════════════════════ -->
+  <section class="lp-voices" id="lp-voices">
+    <div class="lp-voices-inner">
+      <div class="lp-voices-eyebrow">What writers are saying</div>
 
-      <!-- Hero quote -->
-      <div class="lp-sp-hero">
-        <div class="lp-sp-hero-mark">"</div>
-        <blockquote class="lp-sp-hero-quote">
-          I rewrote my introduction four times over two weeks. With Limarr I could actually see what I'd lost — and get it back. That alone changed how I write.
-        </blockquote>
-        <div class="lp-sp-hero-attr">
-          <div class="lp-sp-av" style="background:var(--accent)">AK</div>
-          <div>
-            <div class="lp-sp-name">Amara Kingsford</div>
-            <div class="lp-sp-role">Essayist &amp; independent researcher</div>
+      <!-- Hero voice — asymmetric editorial layout -->
+      <div class="lp-voices-hero">
+        <div class="lp-voices-hero-quote-wrap">
+          <div class="lp-voices-accent-rule"></div>
+          <blockquote class="lp-voices-hero-quote">
+            I rewrote my introduction four times over two weeks. With Limarr I could actually see what I'd lost — and get it back. That alone changed how I write.
+          </blockquote>
+        </div>
+        <div class="lp-voices-hero-meta">
+          <div class="lp-voices-av" style="background:var(--accent)">AK</div>
+          <div class="lp-voices-author">
+            <div class="lp-voices-name">Amara Kingsford</div>
+            <div class="lp-voices-role">Essayist &amp; independent researcher</div>
+          </div>
+          <div class="lp-voices-shift">
+            <div class="lp-voices-shift-label">Before</div>
+            <div class="lp-voices-shift-text">Lost drafts, scattered versions in Google Docs</div>
+            <div class="lp-voices-shift-arrow">→</div>
+            <div class="lp-voices-shift-label">After</div>
+            <div class="lp-voices-shift-text">Version tree, every word recoverable</div>
           </div>
         </div>
       </div>
 
-      <!-- Two supporting quotes -->
-      <div class="lp-sp-pair">
-        <div class="lp-sp-card">
-          <div class="lp-sp-card-av" style="background:var(--jade)">TM</div>
-          <p class="lp-sp-card-quote">"My editor used to send me a Google Doc full of comments. Now she opens a proposal and I can see exactly what she changed, line by line, before I decide."</p>
-          <div class="lp-sp-card-attr">
-            <span class="lp-sp-name">Tunde Mensah</span>
-            <span class="lp-sp-role">Novelist, Lagos</span>
+      <!-- Supporting voices — editorial pair -->
+      <div class="lp-voices-pair">
+        <div class="lp-voices-secondary">
+          <div class="lp-voices-secondary-top">
+            <div class="lp-voices-av" style="background:var(--jade)">TM</div>
+            <div>
+              <div class="lp-voices-name">Tunde Mensah</div>
+              <div class="lp-voices-role">Novelist, Lagos</div>
+            </div>
+          </div>
+          <blockquote class="lp-voices-secondary-quote">
+            My editor used to send me a Google Doc full of comments. Now she opens a proposal and I can see exactly what she changed, line by line, before I decide.
+          </blockquote>
+          <div class="lp-voices-shift compact">
+            <div class="lp-voices-shift-label">Before</div>
+            <div class="lp-voices-shift-text">47 comment threads, no diff</div>
+            <div class="lp-voices-shift-arrow">→</div>
+            <div class="lp-voices-shift-label">After</div>
+            <div class="lp-voices-shift-text">Line-by-line proposals, my choice to merge</div>
           </div>
         </div>
-        <div class="lp-sp-card">
-          <div class="lp-sp-card-av" style="background:var(--plum)">RO</div>
-          <p class="lp-sp-card-quote">"I published version two of a piece I thought was finished. The ability to keep writing without touching what readers already saw is something I didn't know I needed."</p>
-          <div class="lp-sp-card-attr">
-            <span class="lp-sp-name">Remi Osei</span>
-            <span class="lp-sp-role">Academic writer &amp; lecturer</span>
+
+        <div class="lp-voices-secondary">
+          <div class="lp-voices-secondary-top">
+            <div class="lp-voices-av" style="background:var(--plum)">RO</div>
+            <div>
+              <div class="lp-voices-name">Remi Osei</div>
+              <div class="lp-voices-role">Academic writer &amp; lecturer</div>
+            </div>
           </div>
+          <blockquote class="lp-voices-secondary-quote">
+            I published version two of a piece I thought was finished. The ability to keep writing without touching what readers already saw — I didn't know I needed that.
+          </blockquote>
+          <div class="lp-voices-shift compact">
+            <div class="lp-voices-shift-label">Before</div>
+            <div class="lp-voices-shift-text">Published = frozen, no iteration</div>
+            <div class="lp-voices-shift-arrow">→</div>
+            <div class="lp-voices-shift-label">After</div>
+            <div class="lp-voices-shift-text">Draft evolves, readers see stability</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FEATURES — Full-bleed alternating chapters
+  ═══════════════════════════════════════ -->
+  <section class="lp-features" id="lp-features">
+    <div class="lp-features-header">
+      <div class="lp-features-eyebrow">Built for writers who care about process</div>
+      <h2 class="lp-features-heading">The craft of writing,<br><em>rebuilt.</em></h2>
+    </div>
+
+    <!-- Chapter 01 — Version Snapshots -->
+    <div class="lp-chapter lp-chapter-left">
+      <div class="lp-chapter-inner">
+        <div class="lp-chapter-content">
+          <div class="lp-chapter-num">01</div>
+          <h3 class="lp-chapter-title">Version Snapshots</h3>
+          <p class="lp-chapter-lead">Every word, every version.</p>
+          <p class="lp-chapter-body">Save named snapshots at any point in your writing. Your working draft and published version are always separate — readers see stability, you see freedom.</p>
+        </div>
+        <div class="lp-chapter-visual">
+          <div class="lp-chapter-timeline">
+            <div class="lp-chapter-tl-item current">
+              <span class="lp-chapter-tl-dot"></span>
+              <span class="lp-chapter-tl-label">v4 · draft</span>
+              <span class="lp-chapter-tl-meta">editing now</span>
+            </div>
+            <div class="lp-chapter-tl-item published">
+              <span class="lp-chapter-tl-dot"></span>
+              <span class="lp-chapter-tl-label">v3 · published</span>
+              <span class="lp-chapter-tl-meta">what readers see</span>
+            </div>
+            <div class="lp-chapter-tl-item">
+              <span class="lp-chapter-tl-dot"></span>
+              <span class="lp-chapter-tl-label">v2</span>
+              <span class="lp-chapter-tl-meta">Jun 29</span>
+            </div>
+            <div class="lp-chapter-tl-item">
+              <span class="lp-chapter-tl-dot"></span>
+              <span class="lp-chapter-tl-label">v1 · initial draft</span>
+              <span class="lp-chapter-tl-meta">Jun 27</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 02 — Proposal Reviews -->
+    <div class="lp-chapter lp-chapter-right">
+      <div class="lp-chapter-inner">
+        <div class="lp-chapter-visual">
+          <div class="lp-chapter-diff-mock">
+            <div class="lp-chapter-diff-line del"><span class="lp-ch-d-num">−</span>reportedly lack recursion in their grammar</div>
+            <div class="lp-chapter-diff-line add"><span class="lp-ch-d-num">+</span>reportedly lack recursion — contested since 2009</div>
+            <div class="lp-chapter-comment-thread">
+              <div class="lp-chapter-comment">
+                <div class="lp-ch-c-av" style="background:var(--jade)">TM</div>
+                <div class="lp-ch-c-text">Can we soften 'contested'? 'Debated' feels more neutral.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lp-chapter-content">
+          <div class="lp-chapter-num">02</div>
+          <h3 class="lp-chapter-title">Proposal Reviews</h3>
+          <p class="lp-chapter-lead">Pull requests for prose.</p>
+          <p class="lp-chapter-body">Contributors propose changes line by line. You review the diff, discuss in threads, then accept or reject. Nothing merges without your sign-off.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 03 — Owner Controls -->
+    <div class="lp-chapter lp-chapter-left">
+      <div class="lp-chapter-inner">
+        <div class="lp-chapter-content">
+          <div class="lp-chapter-num">03</div>
+          <h3 class="lp-chapter-title">Owner Controls</h3>
+          <p class="lp-chapter-lead">Your work, your rules.</p>
+          <p class="lp-chapter-body">Lock, archive, soft-delete with recovery. Public or private. You own your words entirely.</p>
+          <div class="lp-chapter-chips">
+            <span class="lp-chapter-chip published">published</span>
+            <span class="lp-chapter-chip draft">draft</span>
+            <span class="lp-chapter-chip locked">locked</span>
+            <span class="lp-chapter-chip archived">archived</span>
+          </div>
+        </div>
+        <div class="lp-chapter-visual">
+          <div class="lp-chapter-lock-mock">
+            <div class="lp-ch-lock-icon">🔒</div>
+            <div class="lp-ch-lock-label">Document locked</div>
+            <div class="lp-ch-lock-meta">No new proposals · Read-only for contributors</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 04 — Public Reading -->
+    <div class="lp-chapter lp-chapter-right">
+      <div class="lp-chapter-inner">
+        <div class="lp-chapter-visual">
+          <div class="lp-chapter-reader-mock">
+            <div class="lp-ch-rm-tag">Essay</div>
+            <div class="lp-ch-rm-title">The Architecture of Forgotten Languages</div>
+            <div class="lp-ch-rm-body">
+              <p>There is a language spoken only in the spaces between words — the soft architecture of breath before utterance, the grammar of hesitation.</p>
+              <p>Linguists call these phenomena <em>paralinguistic features</em>, but the term feels clinical for something that carries the full weight of what we cannot say.</p>
+            </div>
+            <div class="lp-ch-rm-footer">
+              <span>2,847 words</span>
+              <span>Published via Limarr</span>
+            </div>
+          </div>
+        </div>
+        <div class="lp-chapter-content">
+          <div class="lp-chapter-num">04</div>
+          <h3 class="lp-chapter-title">Public Reading</h3>
+          <p class="lp-chapter-lead">Share freely. No account required.</p>
+          <p class="lp-chapter-body">Published documents are readable by anyone. Clean URLs, clean reading, no friction.</p>
+          <div class="lp-chapter-url">limarr.io/read/the-breath-between-words</div>
         </div>
       </div>
     </div>
@@ -121,89 +307,6 @@
       </div>
     </div>
   </div>
-
-  <section class="lp-features">
-    <div class="lp-features-inner">
-
-      <div class="lp-features-header">
-        <div class="lp-features-heading">Built for writers who<br>care about process.</div>
-        <p class="lp-features-sub">Everything you need to write collaboratively without losing control of your work.</p>
-      </div>
-
-      <!-- Bento grid: 1 hero tile + 3 supporting tiles -->
-      <div class="lp-bento">
-
-        <!-- Hero tile — version snapshots, spans 2 rows on the left -->
-        <div class="lp-bento-hero">
-          <div class="lp-bento-kicker">Core feature</div>
-          <div class="lp-bento-hero-title">Every word,<br><em>every version.</em></div>
-          <p class="lp-bento-hero-desc">Save named snapshots at any point in your writing. Publish and unpublish independently of your working draft — your readers always see the version you chose, not the one you're still editing.</p>
-          <!-- Visual: mock version timeline -->
-          <div class="lp-bento-timeline">
-            <div class="lp-bt-item current">
-              <span class="lp-bt-dot"></span>
-              <span class="lp-bt-label">v4 · draft</span>
-              <span class="lp-bt-meta">editing now</span>
-            </div>
-            <div class="lp-bt-item published">
-              <span class="lp-bt-dot"></span>
-              <span class="lp-bt-label">v3 · published</span>
-              <span class="lp-bt-meta">what readers see</span>
-            </div>
-            <div class="lp-bt-item">
-              <span class="lp-bt-dot"></span>
-              <span class="lp-bt-label">v2</span>
-              <span class="lp-bt-meta">Jun 29</span>
-            </div>
-            <div class="lp-bt-item">
-              <span class="lp-bt-dot"></span>
-              <span class="lp-bt-label">v1 · initial draft</span>
-              <span class="lp-bt-meta">Jun 27</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right column: 3 stacked tiles -->
-        <div class="lp-bento-stack">
-
-          <!-- Tile: Proposal reviews -->
-          <div class="lp-bento-tile lp-bt-jade">
-            <div class="lp-bento-tile-top">
-              <div class="lp-bento-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg></div>
-              <div class="lp-bento-tile-title">Proposal reviews</div>
-            </div>
-            <p class="lp-bento-tile-desc">Contributors propose changes like pull requests. Review the diff, then accept or reject — nothing merges without your sign-off.</p>
-            <!-- Mini diff preview -->
-            <div class="lp-bt-diff">
-              <div class="lp-bt-diff-del">− reportedly lack recursion in their grammar</div>
-              <div class="lp-bt-diff-add">+ reportedly lack recursion — contested since 2009</div>
-            </div>
-          </div>
-
-          <!-- Tile: Owner controls + Public reading — side by side -->
-          <div class="lp-bento-pair">
-            <div class="lp-bento-tile lp-bt-warm">
-              <div class="lp-bento-tile-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-              <div class="lp-bento-tile-title">Owner controls</div>
-              <p class="lp-bento-tile-desc">Lock, archive, soft-delete with recovery. Public or private. You own your work entirely.</p>
-              <!-- Mini status chips -->
-              <div class="lp-bt-chips">
-                <span class="lp-bt-chip lp-bt-chip-published">published</span>
-                <span class="lp-bt-chip lp-bt-chip-draft">draft</span>
-                <span class="lp-bt-chip lp-bt-chip-locked">locked</span>
-              </div>
-            </div>
-            <div class="lp-bento-tile lp-bt-dark">
-              <div class="lp-bento-tile-icon" style="font-size:20px;color:var(--accent);">✦</div>
-              <div class="lp-bento-tile-title" style="color:var(--parchment);">Public reading</div>
-              <p class="lp-bento-tile-desc" style="color:#888;">Published docs are readable by anyone. No account needed — share freely.</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="lp-how" id="lp-how">
     <div class="lp-how-heading">How Limarr works</div>
@@ -259,7 +362,7 @@
     <span>limarr.io</span>
   </footer>
 
-</div><!-- /screen-landing -->
+</div>
 
 
 <!-- ══════════════════════════════════════
@@ -271,11 +374,15 @@
     <div class="rd-nav-logo" onclick="action.backFromReader()">
       <svg class="lp-logo-wing" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 19 9 5 15 4C19 3 21 7 20 11C19 15 15 17 12 17C9 17 7 15 7 12C7 9 9 7 12 7C13.5 7 14.5 8 14.5 9.5"/><circle cx="14.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg>Limarr
     </div>
-    <a class="rd-back" onclick="action.backFromReader()">← Back to home</a>
-    <button class="btn btn-accent rd-signin" style="margin-left:12px;" onclick="action.enterApp()">Sign up free</button>
+    <div style="display:flex;align-items:center;gap:12px;margin-left:auto;">
+      <button class="theme-toggle" id="theme-toggle-reader" onclick="action.toggleTheme()" title="Toggle dark mode">
+        <span id="theme-icon-reader">🌙</span>
+      </button>
+      <a class="rd-back" onclick="action.backFromReader()">← Back to home</a>
+      <button class="btn btn-accent rd-signin" onclick="action.enterApp()">Sign up free</button>
+    </div>
   </nav>
 
-  <!-- Hero bar — immediately visible on load, no scrolling required -->
   <div class="rd-hero">
     <div class="rd-hero-inner">
       <div class="rd-hero-eyebrow">Published writing</div>
@@ -284,7 +391,6 @@
     </div>
   </div>
 
-  <!-- Filter bar — also visible without scrolling -->
   <div class="rd-filter-bar">
     <span class="rd-filter-label">Filter:</span>
     <button class="rd-filter-chip active" data-tag="All"        onclick="action.filterFeed('All')">All</button>
@@ -295,27 +401,24 @@
     <span class="rd-result-count" id="rd-result-count">4 pieces</span>
   </div>
 
-  <!-- Feed + aside -->
   <div id="rd-feed-view">
     <div class="rd-body">
-      <div class="rd-feed" id="rd-feed">
-        <!-- populated by JS -->
-      </div>
+      <div class="rd-feed" id="rd-feed"></div>
       <aside class="rd-aside">
         <div class="rd-widget">
           <div class="rd-widget-head">Writers</div>
           <div class="rd-widget-body">
-            <div class="rd-writer-row">
+            <div class="rd-writer-row" onclick="action.filterFeed('All')">
               <div class="rd-writer-av" style="background:var(--accent)">AK</div>
               <div class="rd-writer-name">Amara K.</div>
               <div class="rd-writer-count">2 pieces</div>
             </div>
-            <div class="rd-writer-row">
+            <div class="rd-writer-row" onclick="action.filterFeed('All')">
               <div class="rd-writer-av" style="background:var(--jade)">TM</div>
               <div class="rd-writer-name">Tunde M.</div>
               <div class="rd-writer-count">1 piece</div>
             </div>
-            <div class="rd-writer-row">
+            <div class="rd-writer-row" onclick="action.filterFeed('All')">
               <div class="rd-writer-av" style="background:var(--plum)">RO</div>
               <div class="rd-writer-name">Remi O.</div>
               <div class="rd-writer-count">1 piece</div>
@@ -331,10 +434,22 @@
     </div>
   </div>
 
-  <!-- Single article view (hidden until a card is clicked) -->
   <div id="rd-article-view" style="display:none;">
     <div class="rd-article-wrap">
-      <button class="rd-article-back" onclick="action.backToFeed()">← Back to all pieces</button>
+      <div class="rd-article-controls">
+        <button class="rd-article-back" onclick="action.backToFeed()">← Back to all pieces</button>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="theme-toggle" id="theme-toggle-article" onclick="action.toggleTheme()" title="Toggle dark mode">
+            <span id="theme-icon-article">🌙</span>
+          </button>
+          <div class="font-size-controls" id="font-size-controls">
+            <button class="font-size-btn" data-size="14" onclick="action.setFontSize(14)">A</button>
+            <button class="font-size-btn active" data-size="16" onclick="action.setFontSize(16)">A</button>
+            <button class="font-size-btn" data-size="18" onclick="action.setFontSize(18)">A</button>
+            <button class="font-size-btn" data-size="20" onclick="action.setFontSize(20)">A</button>
+          </div>
+        </div>
+      </div>
       <div class="rd-article-meta" id="rd-article-meta">
         <span class="pill pill-published" id="rd-article-tag"></span>
         <span class="rd-article-version-badge" id="rd-article-version"></span>
@@ -346,6 +461,7 @@
           <div class="rd-article-author-name" id="rd-article-author-name"></div>
           <div class="rd-article-date" id="rd-article-date"></div>
         </div>
+        <div class="rd-article-read-time" id="rd-article-read-time"></div>
       </div>
       <div class="rd-article-body" id="rd-article-body"></div>
       <div class="rd-article-footer">
@@ -356,7 +472,7 @@
     </div>
   </div>
 
-</div><!-- /screen-reader -->
+</div>
 
 
 <!-- ══════════════════════════════════════
@@ -366,12 +482,15 @@
 
   <header>
     <div class="logo" onclick="action.backToLanding()">
-      <svg class="lp-logo-wing" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 19 9 5 15 4C19 3 21 7 20 11C19 15 15 17 12 17C9 17 7 15 7 12C7 9 9 7 12 7C13.5 7 14.5 8 14.5 9.5"/><circle cx="14.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg>Limarr
+      <svg class="logo-wing" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 19 9 5 15 4C19 3 21 7 20 11C19 15 15 17 12 17C9 17 7 15 7 12C7 9 9 7 12 7C13.5 7 14.5 8 14.5 9.5"/><circle cx="14.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/></svg>Limarr
     </div>
     <div class="header-doc-title">
       ✦ <span>The Architecture of Forgotten Languages</span> &nbsp;/&nbsp; draft v4
     </div>
     <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle-app" onclick="action.toggleTheme()" title="Toggle dark mode">
+        <span id="theme-icon-app">🌙</span>
+      </button>
       <button class="btn btn-ghost" onclick="action.showPublishModal()">Publish</button>
       <button class="btn btn-accent" onclick="action.saveDraft()">Save Draft</button>
       <div class="avatar" title="Your profile">AK</div>
@@ -424,9 +543,9 @@
             <span>v4 · 3 contributors</span>
           </div>
         </div>
-        <div class="editor-wrap">
+        <div class="editor-wrap" id="editor-wrap">
           <div class="editor-area">
-            <div class="editor-toolbar">
+            <div class="editor-toolbar" id="editor-toolbar">
               <button class="toolbar-btn"><strong>B</strong></button>
               <button class="toolbar-btn"><em>I</em></button>
               <button class="toolbar-btn" style="text-decoration:underline">U</button>
@@ -438,9 +557,10 @@
               <button class="toolbar-btn">" "</button>
               <button class="toolbar-btn">—</button>
               <div style="flex:1"></div>
-              <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint);padding:4px 8px;">2,847 words</span>
+              <button class="toolbar-btn" onclick="action.toggleFocusMode()" title="Focus mode (Ctrl+Shift+F)">⛶</button>
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);padding:4px 8px;">2,847 words</span>
             </div>
-            <div class="editor-body" contenteditable="true">
+            <div class="editor-body" contenteditable="true" id="editor-body">
               <h2>I. The Breath Between Words</h2>
               <p>There is a language spoken only in the spaces between words — the soft architecture of breath before utterance, the grammar of hesitation. Linguists call these phenomena <em>paralinguistic features</em>, but the term feels clinical for something that carries the full weight of what we cannot say.</p>
               <p>In Mandarin, a rising tone on the syllable <em>mā</em> yields mother; a falling tone, to scold. This tonal precision is one face of what linguists call the <em>prosodic layer</em> — the musical strata beneath meaning that most of us process without knowing we do so.</p>
@@ -470,15 +590,15 @@
             <div class="panel-card">
               <div class="panel-card-head">Contributors</div>
               <div class="panel-card-body">
-                <div class="contrib-entry"><div class="mini-avatar" style="background:var(--jade)">TM</div><span style="font-family:'Syne',sans-serif;font-size:13px;">Tunde Mensah</span></div>
-                <div class="contrib-entry"><div class="mini-avatar" style="background:var(--plum)">RO</div><span style="font-family:'Syne',sans-serif;font-size:13px;">Remi Osei</span></div>
-                <div class="contrib-entry"><div class="mini-avatar" style="background:#7a5a10">KA</div><span style="font-family:'Syne',sans-serif;font-size:13px;">Kwame A.</span></div>
+                <div class="contrib-entry"><div class="mini-avatar" style="background:var(--jade)">TM</div><span style="font-family:var(--font-sans);font-size:13px;">Tunde Mensah</span></div>
+                <div class="contrib-entry"><div class="mini-avatar" style="background:var(--plum)">RO</div><span style="font-family:var(--font-sans);font-size:13px;">Remi Osei</span></div>
+                <div class="contrib-entry"><div class="mini-avatar" style="background:#7a5a10">KA</div><span style="font-family:var(--font-sans);font-size:13px;">Kwame A.</span></div>
               </div>
             </div>
             <div class="panel-card">
               <div class="panel-card-head">Open Proposals</div>
               <div class="panel-card-body" style="padding:10px 14px;">
-                <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--jade);margin-bottom:4px;">3 open proposals</div>
+                <div style="font-family:var(--font-mono);font-size:12px;color:var(--jade);margin-bottom:4px;">3 open proposals</div>
                 <button class="btn-sm btn-sm-ghost" style="width:100%;text-align:center;" onclick="action.switchTab('proposals')">Review all →</button>
               </div>
             </div>
@@ -492,7 +612,6 @@
           <div class="section-title">Proposals</div>
           <button class="btn btn-accent" style="font-size:12px;" onclick="action.openProposalModal()">+ Open Proposal</button>
         </div>
-        <!-- Rendered by renderProposals() from state.app.proposals -->
         <div class="proposals-list" id="proposals-list"></div>
       </div>
 
@@ -508,41 +627,40 @@
           </div>
           <div class="vt-row" onclick="action.showDiff('v3','v4')">
             <div><span class="vt-tag current-draft">v4 · draft</span></div>
-            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Add Pirahã section + Everett notes</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Today, 14:32</div>
+            <div style="font-family:var(--font-sans);font-size:13px;font-weight:600;">Add Pirahã section + Everett notes</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">Amara K.</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint)">Today, 14:32</div>
             <div><span class="pill pill-draft">draft</span></div>
             <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v3','v4')">diff ↓</button></div>
           </div>
           <div class="vt-row" onclick="action.showDiff('v2','v3')">
             <div><span class="vt-tag">v3</span></div>
-            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Ubykh passage revision — consonant count corrected</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Yesterday</div>
-            <div><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint)">unpublished</span></div>
+            <div style="font-family:var(--font-sans);font-size:13px;font-weight:600;">Ubykh passage revision — consonant count corrected</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">Amara K.</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint)">Yesterday</div>
+            <div><span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint)">unpublished</span></div>
             <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v2','v3')">diff ↓</button></div>
           </div>
           <div class="vt-row" onclick="action.showDiff('v1','v2')">
             <div><span class="vt-tag published">v2</span></div>
-            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Opening rewrite — paralinguistic framing</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Jun 29, 09:14</div>
+            <div style="font-family:var(--font-sans);font-size:13px;font-weight:600;">Opening rewrite — paralinguistic framing</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">Amara K.</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint)">Jun 29, 09:14</div>
             <div><span class="pill pill-published">published</span></div>
             <div><button class="vt-diff-btn" onclick="event.stopPropagation();action.showDiff('v1','v2')">diff ↓</button></div>
           </div>
           <div class="vt-row">
             <div><span class="vt-tag">v1</span></div>
-            <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;">Initial draft — rough structure</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">Amara K.</div>
-            <div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-faint)">Jun 27, 18:05</div>
-            <div><span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint)">unpublished</span></div>
+            <div style="font-family:var(--font-sans);font-size:13px;font-weight:600;">Initial draft — rough structure</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">Amara K.</div>
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-faint)">Jun 27, 18:05</div>
+            <div><span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-faint)">unpublished</span></div>
             <div></div>
           </div>
         </div>
-        <div style="margin-bottom:16px;font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-faint);">
+        <div style="margin-bottom:16px;font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);">
           ✓ Draft pointer: v4 &nbsp;·&nbsp; Published pointer: v2 &nbsp;·&nbsp; Publishing v4 will promote it and archive v2 as historical.
         </div>
-        <!-- Diff viewer (shown when a row is clicked) -->
         <div class="diff-viewer" id="diff-viewer" style="display:none;">
           <div class="diff-viewer-header">
             <div class="diff-viewer-title" id="diff-viewer-title">Comparing…</div>
@@ -580,23 +698,21 @@
             <div style="width:80px;font-size:10px;">Status</div>
             <div style="width:80px;"></div>
           </div>
-          <!-- Rendered by renderContributors() from state.app.contributors -->
           <div id="contributors-body"></div>
         </div>
-        <div style="margin-top:20px;background:var(--parchment-warm);border:1px solid var(--parchment-border);border-radius:8px;padding:16px 20px;">
-          <div style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;color:var(--ink)">Contributor permissions</div>
+        <div style="margin-top:20px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px 20px;">
+          <div style="font-family:var(--font-sans);font-size:13px;font-weight:700;margin-bottom:4px;color:var(--ink)">Contributor permissions</div>
           <div style="font-size:13px;color:var(--ink-muted);line-height:1.6">Contributors can <strong>propose changes</strong> but cannot publish versions directly. All proposals require your explicit acceptance before they are merged into the draft. You can revoke access at any time.</div>
         </div>
       </div>
 
-    </div><!-- /.main -->
-  </div><!-- /.app-body -->
+    </div>
+  </div>
 
-</div><!-- /screen-app -->
+</div>
 
 <div id="toast">Saved.</div>
 
 <script src="app.js"></script>
-<!-- app.js boot() function initialises all state and renders on load -->
 </body>
 </html>
