@@ -1,51 +1,24 @@
 /* ══════════════════════════════════════════════════════
-   Limarr — app.js  (state-first rewrite)
+   Limarr — app.js v3.0
+   Modern Editorial Interface — Interactive Layer
 
-   Architecture:
-   ┌─────────────────────────────────────────────────┐
-   │  STATE  — plain JS objects, single source of     │
-   │           truth. Never read the DOM for data.    │
-   ├─────────────────────────────────────────────────┤
-   │  RENDER — pure functions: state → DOM.           │
-   │           Called after every state mutation.     │
-   ├─────────────────────────────────────────────────┤
-   │  ACTIONS — user intent handlers. Mutate state,  │
-   │            then call the relevant render fn.     │
-   └─────────────────────────────────────────────────┘
-
-   When you move to SvelteKit each STATE block becomes
-   a $state() / writable store, each RENDER block
-   disappears (Svelte does it), each ACTION becomes a
-   component method or a store action.
-
-   Sections:
-     1.  Seed data  (replace with API calls)
-     2.  Application state
-     3.  Render helpers
-     4.  Render — screen / navigation
-     5.  Render — reader feed
-     6.  Render — reader article
-     7.  Render — app tabs
-     8.  Render — proposals
-     9.  Render — contributors
-    10.  Render — diff viewer
-    11.  Render — toast
-    12.  Actions — navigation
-    13.  Actions — reader
-    14.  Actions — app tabs
-    15.  Actions — editor
-    16.  Actions — proposals
-    17.  Actions — contributors
-    18.  Actions — diff viewer
-    19.  Boot
+   New in v3.0:
+   - Comment threads on proposals (inline + general)
+   - Redesigned Voices testimonials (asymmetric editorial)
+   - Redesigned Features (alternating full-bleed chapters)
+   - Dark mode toggle with persistence
+   - Reading progress bar
+   - Floating table of contents
+   - Font size controls for readers
+   - Editor focus mode
+   - Staggered card animations
+   - Scroll-triggered TOC visibility
+   - Keyboard shortcuts
 ══════════════════════════════════════════════════════ */
 
 
 /* ══════════════════════════════════════════════════
    1. SEED DATA
-   In SvelteKit these objects come from
-   +page.server.js load() functions calling your API.
-   Shape mirrors your FastAPI response schemas exactly.
 ══════════════════════════════════════════════════════ */
 
 const SEED_ARTICLES = [
@@ -136,16 +109,51 @@ const SEED_PROPOSALS = [
     title: 'Revised opening — paralinguistic framing',
     description: 'Expands the Mandarin tonal example and reframes the opening argument. Adds the mā/mǎ example inline.',
     author: 'Tunde Mensah',
+    authorInitials: 'TM',
+    authorColor: '#2a6b5c',
     age: '4h ago',
-    status: 'open',   // 'open' | 'merged' | 'rejected'
+    status: 'open',
     additions: 5,
     deletions: 5,
     diffExpanded: false,
+    commentsExpanded: false,
     diff: [
       { t: 'ctx', n: '1', text: 'There is a language spoken only in the spaces between words —' },
       { t: 'del', n: '2', text: 'the soft architecture of breath before utterance, the grammar of hesitation. Linguists call these phenomena paralinguistic features, but the term feels clinical' },
       { t: 'add', n: '2', text: 'the soft architecture of breath before utterance. In Mandarin, a rising tone on mā yields mother; a falling tone, to scold. This is what linguists call paralinguistic features — a term that feels clinical' },
       { t: 'ctx', n: '3', text: 'for something that carries the full weight of what we cannot say.' },
+    ],
+    comments: [
+      {
+        id: 'c1-1',
+        author: 'Tunde Mensah',
+        initials: 'TM',
+        color: '#2a6b5c',
+        text: 'The mā/mǎ example was buried in §II. Moving it inline makes the opening argument self-contained. Readers shouldn\'t have to wait 800 words for the tonal payoff.',
+        age: '3h ago',
+        resolved: false,
+        inline: false
+      },
+      {
+        id: 'c1-2',
+        author: 'Amara K.',
+        initials: 'AK',
+        color: '#b85c2a',
+        text: 'Good call. But "yields mother; a falling tone, to scold" — the parallel structure breaks. Can we keep the rhythm?',
+        age: '2h ago',
+        resolved: false,
+        inline: false
+      },
+      {
+        id: 'c1-3',
+        author: 'Tunde Mensah',
+        initials: 'TM',
+        color: '#2a6b5c',
+        text: 'Revised: "yields mother; a falling tone, scolds." See updated diff above.',
+        age: '1h ago',
+        resolved: true,
+        inline: false
+      }
     ]
   },
   {
@@ -153,16 +161,31 @@ const SEED_PROPOSALS = [
     title: 'Correct Ubykh consonant count',
     description: 'Phonological sources put the count at 80–84 depending on dialect grouping. Proposes a range with context.',
     author: 'Remi Osei',
+    authorInitials: 'RO',
+    authorColor: '#5c3a7a',
     age: '1d ago',
     status: 'open',
     additions: 2,
     deletions: 1,
     diffExpanded: false,
+    commentsExpanded: false,
     diff: [
       { t: 'ctx', n: '1', text: 'Ubykh, a language of the Caucasus, died with its last native speaker in 1992.' },
       { t: 'del', n: '2', text: 'It had eighty-four consonants.' },
       { t: 'add', n: '2', text: 'It had between eighty and eighty-four consonants, depending on how dialect variants are grouped.' },
       { t: 'ctx', n: '3', text: 'No recording fully captures what it sounded like in full rhetorical flight.' },
+    ],
+    comments: [
+      {
+        id: 'c2-1',
+        author: 'Remi Osei',
+        initials: 'RO',
+        color: '#5c3a7a',
+        text: 'Source: Comrie & Matthews (1990) and later work by Fenwick. The 84 count includes lateral fricative variants that some analyses treat as allophones.',
+        age: '1d ago',
+        resolved: false,
+        inline: false
+      }
     ]
   },
   {
@@ -170,16 +193,41 @@ const SEED_PROPOSALS = [
     title: 'Soften the Everett claim',
     description: 'Adds hedging language around the Pirahã recursion argument and notes the 2009 follow-up debate.',
     author: 'Kwame A.',
+    authorInitials: 'KA',
+    authorColor: '#7a5a10',
     age: '2d ago',
     status: 'open',
     additions: 3,
     deletions: 2,
     diffExpanded: false,
+    commentsExpanded: false,
     diff: [
       { t: 'ctx', n: '1', text: 'The Pirahã of the Amazon, studied controversially by Daniel Everett,' },
       { t: 'del', n: '2', text: 'reportedly lack recursion in their grammar — the ability to embed clauses that Chomsky argued was universal.' },
       { t: 'add', n: '2', text: 'reportedly lack recursion — the embedding of clauses within clauses. Everett\'s claim, contested sharply since 2009, remains one of the most heated debates in modern linguistics.' },
       { t: 'ctx', n: '3', text: 'Whether this is true remains debated, but the possibility alone unsettles something foundational.' },
+    ],
+    comments: [
+      {
+        id: 'c3-1',
+        author: 'Kwame A.',
+        initials: 'KA',
+        color: '#7a5a10',
+        text: 'The original phrasing made it sound like Everett\'s view was settled. The 2009 Nevins et al. response and subsequent back-and-forth needs to be acknowledged.',
+        age: '2d ago',
+        resolved: false,
+        inline: false
+      },
+      {
+        id: 'c3-2',
+        author: 'Amara K.',
+        initials: 'AK',
+        color: '#b85c2a',
+        text: '@Kwame A. Agreed. I\'d also suggest we mention that Everett\'s 2005 paper was the original claim, not 2009. The 2009 date refers to the counter-response.',
+        age: '1d ago',
+        resolved: false,
+        inline: false
+      }
     ]
   },
 ];
@@ -236,66 +284,46 @@ const SEED_DIFFS = {
 
 /* ══════════════════════════════════════════════════
    2. APPLICATION STATE
-   One object. Everything the UI needs lives here.
-   Never write to the DOM to "save" data — write here.
-
-   SvelteKit equivalent:
-     • ui.*           → local component $state()
-     • reader.*       → $page.data from load() + local $state()
-     • app.*          → $page.data from load() + local $state()
 ══════════════════════════════════════════════════════ */
 
 const state = {
-
-  // Which top-level screen is visible
-  // 'landing' | 'reader' | 'app'
   screen: 'landing',
-
   reader: {
-    // Full article list — replace with API response
     articles: SEED_ARTICLES,
-    // Active tag filter
     activeFilter: 'All',
-    // null = feed view; string id = article view
     openArticleId: null,
+    fontSize: 16,
   },
-
   app: {
-    // Which editor tab is active
     activeTab: 'editor',
-    // Proposals list — replace with API response
     proposals: SEED_PROPOSALS,
-    // Contributors list — replace with API response
     contributors: SEED_CONTRIBUTORS,
-    // Diff viewer
     diff: {
       visible: false,
-      activeView: 'unified',  // 'unified' | 'split'
-      data: null,             // one entry from SEED_DIFFS
+      activeView: 'unified',
+      data: null,
     },
+    focusMode: false,
   },
-
+  ui: {
+    darkMode: false,
+    scrollProgress: 0,
+    tocVisible: false,
+  },
   toast: {
     visible: false,
     message: '',
     color: 'var(--accent)',
     _timer: null,
   },
-
 };
 
 
 /* ══════════════════════════════════════════════════
    3. RENDER HELPERS
-   Pure functions — take data, return HTML strings.
-   No side-effects. Easy to unit-test and port to
-   Svelte component templates.
 ══════════════════════════════════════════════════════ */
 
 function _escape(str) {
-  // Prevent XSS when interpolating user content into innerHTML.
-  // In SvelteKit use {@html} only for trusted/sanitised content;
-  // bind text nodes with {variable} for everything else.
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -306,7 +334,7 @@ function _escape(str) {
 function _articleCardHTML(article, index) {
   const featured = article.featured && index === 0 ? 'rd-card-featured' : '';
   return `
-    <div class="rd-card ${featured}" onclick="action.openArticle('${_escape(article.id)}')">
+    <div class="rd-card ${featured}" onclick="action.openArticle('${_escape(article.id)}')" style="animation: fadeInUp 0.5s ease ${index * 60}ms forwards; opacity: 0;">
       <div class="rd-card-main">
         <div class="rd-card-meta">
           <span class="rd-card-author">
@@ -328,11 +356,65 @@ function _articleCardHTML(article, index) {
 }
 
 function _articleBodyHTML(body) {
-  return body.map(b =>
+  return body.map((b, i) =>
     b.type === 'h2'
-      ? `<h2>${_escape(b.text)}</h2>`
+      ? `<h2 id="section-${i}">${_escape(b.text)}</h2>`
       : `<p>${_escape(b.text)}</p>`
   ).join('');
+}
+
+function _buildTOC(body) {
+  const headings = body.filter(b => b.type === 'h2' || b.type === 'h3');
+  if (headings.length === 0) return '';
+  return headings.map((h, i) => {
+    const indent = h.type === 'h3' ? 'h3' : 'h2';
+    return `<a class="floating-toc-item ${indent}" onclick="action.scrollToSection('section-${body.indexOf(h)}')">${_escape(h.text)}</a>`;
+  }).join('');
+}
+
+function _estimateReadTime(words) {
+  const minutes = Math.ceil(words / 200);
+  return minutes + ' min read';
+}
+
+function _commentThreadHTML(comments, proposalId) {
+  if (!comments || comments.length === 0) return '';
+  const resolvedCount = comments.filter(c => c.resolved).length;
+  const totalCount = comments.length;
+
+  const commentsHTML = comments.map(c => {
+    const resolvedClass = c.resolved ? 'comment-resolved' : '';
+    const resolvedBadge = c.resolved ? '<span class="comment-resolved-badge">✓ resolved</span>' : '';
+    return `
+      <div class="comment-item ${resolvedClass}">
+        <div class="comment-avatar" style="background:${_escape(c.color)}">${_escape(c.initials)}</div>
+        <div class="comment-content">
+          <div class="comment-header">
+            <span class="comment-author">${_escape(c.author)}</span>
+            <span class="comment-age">${_escape(c.age)}</span>
+            ${resolvedBadge}
+          </div>
+          <div class="comment-text">${_escape(c.text)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="comment-thread">
+      <div class="comment-thread-header">
+        <span class="comment-thread-label">💬 Discussion</span>
+        <span class="comment-thread-count">${totalCount} comment${totalCount !== 1 ? 's' : ''}${resolvedCount > 0 ? ` · ${resolvedCount} resolved` : ''}</span>
+      </div>
+      <div class="comment-list">
+        ${commentsHTML}
+      </div>
+      <div class="comment-input-area">
+        <div class="comment-input-avatar" style="background:var(--accent)">AK</div>
+        <input type="text" class="comment-input" placeholder="Add a comment... (use @ to mention)" onkeydown="if(event.key==='Enter'){action.addComment('${proposalId}',this.value);this.value='';}">
+      </div>
+    </div>
+  `;
 }
 
 function _proposalCardHTML(p) {
@@ -348,7 +430,7 @@ function _proposalCardHTML(p) {
           </div>
         </div>
         <div class="proposal-actions">
-          <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--jade);">Merged into draft ✓</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--jade);">Merged into draft ✓</span>
         </div>
       </div>`;
   }
@@ -361,17 +443,20 @@ function _proposalCardHTML(p) {
           <div class="proposal-title">${_escape(p.title)}</div>
           <div class="proposal-footer">
             <span class="proposal-by">${_escape(p.author)}</span>
-            <span class="pill" style="background:#f5e0e0;color:#a33">rejected</span>
+            <span class="pill" style="background:var(--danger-light);color:var(--danger)">rejected</span>
           </div>
         </div>
         <div class="proposal-actions">
-          <span style="font-family:'DM Mono',monospace;font-size:11px;color:#c0392b;">Rejected</span>
+          <span style="font-family:var(--font-mono);font-size:11px;color:var(--danger);">Rejected</span>
         </div>
       </div>`;
   }
 
-  // open
   const diffHTML = p.diffExpanded ? _inlineDiffHTML(p.diff) : '';
+  const commentsHTML = p.commentsExpanded && p.comments ? _commentThreadHTML(p.comments, p.id) : '';
+  const commentCount = p.comments ? p.comments.length : 0;
+  const resolvedCount = p.comments ? p.comments.filter(c => c.resolved).length : 0;
+
   return `
     <div class="proposal-card" id="${p.id}">
       <div class="proposal-icon open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg></div>
@@ -383,8 +468,12 @@ function _proposalCardHTML(p) {
           <span class="pill pill-draft">open</span>
           <span class="proposal-diff diff-add">+${p.additions}</span>
           <span class="proposal-diff diff-del">−${p.deletions}</span>
+          <button class="proposal-comment-toggle" onclick="action.toggleComments('${p.id}')">
+            💬 ${commentCount}${resolvedCount > 0 ? ` · ${resolvedCount}✓` : ''}
+          </button>
         </div>
         ${diffHTML}
+        ${commentsHTML}
       </div>
       <div class="proposal-actions">
         <button class="btn-sm btn-sm-jade"   onclick="action.mergeProposal('${p.id}')">Accept</button>
@@ -412,7 +501,7 @@ function _contribRowHTML(c) {
       <div class="mini-avatar" style="background:${_escape(c.color)}">${_escape(c.initials)}</div>
       <div class="ct-name">${_escape(c.name)}</div>
       <div class="ct-email">${_escape(c.email)}</div>
-      <div style="width:140px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink-muted)">
+      <div style="width:140px;font-family:var(--font-mono);font-size:12px;color:var(--ink-muted)">
         ${c.openProposals} open · ${c.mergedProposals} merged
       </div>
       <div class="ct-status" style="width:80px;">${_escape(c.status)}</div>
@@ -443,7 +532,7 @@ function _splitDiffHTML(lines) {
   });
   const col = (rows, label) => `
     <div class="diff-split-col">
-      <div class="diff-split-header">${label}</div>
+      <div class="diff-split-header">${_escape(label)}</div>
       ${rows.map(l => {
         const cls = l.t === 'del' ? 'del' : l.t === 'add' ? 'add' : '';
         return `<div class="diff-split-line ${cls}"><div class="diff-split-num">${_escape(l.n || '')}</div><div class="diff-split-text">${_escape(l.text.trim())}</div></div>`;
@@ -471,13 +560,11 @@ function renderScreen() {
 function renderReaderFeed() {
   const { articles, activeFilter, openArticleId } = state.reader;
 
-  // toggle feed / article views
   document.getElementById('rd-feed-view').style.display    = openArticleId ? 'none' : '';
   document.getElementById('rd-article-view').style.display = openArticleId ? 'block' : 'none';
 
   if (openArticleId) { renderArticle(); return; }
 
-  // filter chips
   document.querySelectorAll('.rd-filter-chip').forEach(c => {
     c.classList.toggle('active', c.dataset.tag === activeFilter);
   });
@@ -511,6 +598,25 @@ function renderArticle() {
   document.getElementById('rd-article-body').innerHTML          = _articleBodyHTML(article.body);
   document.getElementById('rd-article-version').textContent     = article.version + ' · published';
   document.getElementById('rd-article-words').textContent       = article.words.toLocaleString() + ' words';
+  document.getElementById('rd-article-read-time').textContent   = _estimateReadTime(article.words);
+
+  // Build and show TOC
+  const tocContent = _buildTOC(article.body);
+  const tocEl = document.getElementById('floating-toc-content');
+  const tocContainer = document.getElementById('floating-toc');
+  if (tocEl && tocContent) {
+    tocEl.innerHTML = tocContent;
+    tocContainer.classList.add('visible');
+  }
+
+  // Apply font size
+  const bodyEl = document.getElementById('rd-article-body');
+  bodyEl.className = 'rd-article-body fs-' + state.reader.fontSize;
+
+  // Update font size buttons
+  document.querySelectorAll('.font-size-btn').forEach(btn => {
+    btn.classList.toggle('active', parseInt(btn.dataset.size) === state.reader.fontSize);
+  });
 
   document.getElementById('screen-reader').scrollTo(0, 0);
 }
@@ -534,18 +640,14 @@ function renderTabs() {
 
 function renderProposals() {
   const openCount = state.app.proposals.filter(p => p.status === 'open').length;
-
-  // Tab badge
   const badge = document.getElementById('tc-proposals');
   if (badge) badge.textContent = openCount;
 
-  // Full proposals list
   const list = document.getElementById('proposals-list');
   if (list) {
     list.innerHTML = state.app.proposals.map(_proposalCardHTML).join('');
   }
 
-  // Sidebar "open proposals" count in editor panel
   const sideCount = document.getElementById('side-proposal-count');
   if (sideCount) sideCount.textContent = openCount + ' open proposal' + (openCount !== 1 ? 's' : '');
 }
@@ -579,7 +681,6 @@ function renderDiff() {
   document.getElementById('diff-stat-add').textContent     = '+' + data.additions + ' addition' + (data.additions !== 1 ? 's' : '');
   document.getElementById('diff-stat-del').textContent     = '−' + data.deletions + ' deletion' + (data.deletions !== 1 ? 's' : '');
 
-  // tabs
   document.getElementById('diff-tab-unified').classList.toggle('active', activeView === 'unified');
   document.getElementById('diff-tab-split').classList.toggle('active',   activeView === 'split');
   document.getElementById('diff-pane-unified').classList.toggle('active', activeView === 'unified');
@@ -608,13 +709,188 @@ function renderToast() {
 
 
 /* ══════════════════════════════════════════════════
+   12. THEME MANAGEMENT
+══════════════════════════════════════════════════════ */
+
+function initTheme() {
+  const saved = localStorage.getItem('limarr-theme');
+  if (saved === 'dark') {
+    state.ui.darkMode = true;
+    document.documentElement.classList.add('dark');
+  } else if (saved === 'light') {
+    state.ui.darkMode = false;
+  } else {
+    // Check system preference
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      state.ui.darkMode = true;
+      document.documentElement.classList.add('dark');
+    }
+  }
+  updateThemeIcons();
+}
+
+function toggleTheme() {
+  state.ui.darkMode = !state.ui.darkMode;
+  document.documentElement.classList.toggle('dark', state.ui.darkMode);
+  localStorage.setItem('limarr-theme', state.ui.darkMode ? 'dark' : 'light');
+  updateThemeIcons();
+  _showToast(state.ui.darkMode ? '🌙 Dark mode enabled' : '☀️ Light mode enabled', 'var(--accent)');
+}
+
+function updateThemeIcons() {
+  const icon = state.ui.darkMode ? '☀️' : '🌙';
+  ['theme-icon-landing', 'theme-icon-reader', 'theme-icon-article', 'theme-icon-app'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = icon;
+  });
+}
+
+
+/* ══════════════════════════════════════════════════
+   13. READING PROGRESS & SCROLL
+══════════════════════════════════════════════════════ */
+
+function initScrollTracking() {
+  const readerScreen = document.getElementById('screen-reader');
+  if (!readerScreen) return;
+
+  readerScreen.addEventListener('scroll', () => {
+    if (state.reader.openArticleId) {
+      updateReadingProgress();
+      updateTOCActiveState();
+    }
+  });
+}
+
+function updateReadingProgress() {
+  const articleBody = document.getElementById('rd-article-body');
+  const progressBar = document.getElementById('reading-progress');
+  if (!articleBody || !progressBar) return;
+
+  const rect = articleBody.getBoundingClientRect();
+  const windowHeight = window.innerHeight;
+  const articleTop = rect.top;
+  const articleHeight = rect.height;
+
+  let progress = 0;
+  if (articleTop < windowHeight) {
+    progress = Math.min(100, Math.max(0, ((windowHeight - articleTop) / (articleHeight + windowHeight - 200)) * 100));
+  }
+
+  progressBar.style.width = progress + '%';
+}
+
+function updateTOCActiveState() {
+  const headings = document.querySelectorAll('.rd-article-body h2, .rd-article-body h3');
+  const tocItems = document.querySelectorAll('.floating-toc-item');
+  if (!headings.length || !tocItems.length) return;
+
+  const scrollPos = window.innerHeight / 2;
+  let activeIndex = -1;
+
+  headings.forEach((h, i) => {
+    const rect = h.getBoundingClientRect();
+    if (rect.top <= scrollPos) {
+      activeIndex = i;
+    }
+  });
+
+  tocItems.forEach((item, i) => {
+    item.classList.toggle('active', i === activeIndex);
+  });
+}
+
+
+/* ══════════════════════════════════════════════════
+   14. EDITOR FOCUS MODE
+══════════════════════════════════════════════════════ */
+
+let focusModeTimer = null;
+
+function initFocusMode() {
+  const editorBody = document.getElementById('editor-body');
+  const editorWrap = document.getElementById('editor-wrap');
+  if (!editorBody || !editorWrap) return;
+
+  editorBody.addEventListener('input', () => {
+    if (state.app.focusMode) return;
+    // Reset timer on typing
+    if (focusModeTimer) clearTimeout(focusModeTimer);
+    focusModeTimer = setTimeout(() => {
+      if (!state.app.focusMode) {
+        // Optional: auto-enter focus mode after 3s of idle
+        // toggleFocusMode();
+      }
+    }, 3000);
+  });
+}
+
+function toggleFocusMode() {
+  state.app.focusMode = !state.app.focusMode;
+  const editorWrap = document.getElementById('editor-wrap');
+  const overlay = document.getElementById('focus-mode-overlay');
+  const toolbar = document.getElementById('focus-mode-toolbar');
+
+  if (editorWrap) editorWrap.classList.toggle('focus-mode', state.app.focusMode);
+  if (overlay) overlay.classList.toggle('active', state.app.focusMode);
+  if (toolbar) toolbar.classList.toggle('active', state.app.focusMode);
+
+  if (state.app.focusMode) {
+    _showToast('Focus mode — press Esc to exit', 'var(--accent)');
+  }
+}
+
+
+/* ══════════════════════════════════════════════════
+   15. KEYBOARD SHORTCUTS
+══════════════════════════════════════════════════════ */
+
+document.addEventListener('keydown', (e) => {
+  // Escape: exit focus mode or go back
+  if (e.key === 'Escape') {
+    if (state.app.focusMode) {
+      toggleFocusMode();
+      return;
+    }
+    if (state.reader.openArticleId) {
+      action.backToFeed();
+      return;
+    }
+  }
+
+  // Ctrl/Cmd + Shift + F: toggle focus mode
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'F') {
+    e.preventDefault();
+    toggleFocusMode();
+  }
+
+  // Ctrl/Cmd + K: command palette (placeholder)
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    _showToast('Command palette — coming soon', 'var(--accent)');
+  }
+});
+
+
+/* ══════════════════════════════════════════════════
    ACTION HELPERS
-   setScreen / showToast used internally by actions.
 ══════════════════════════════════════════════════════ */
 
 function _setScreen(name) {
   state.screen = name;
   renderScreen();
+
+  // Hide TOC when leaving reader
+  if (name !== 'reader') {
+    const toc = document.getElementById('floating-toc');
+    if (toc) toc.classList.remove('visible');
+  }
+
+  // Reset progress bar
+  if (name !== 'reader' || !state.reader.openArticleId) {
+    const progressBar = document.getElementById('reading-progress');
+    if (progressBar) progressBar.style.width = '0%';
+  }
 }
 
 function _showToast(message, color) {
@@ -631,29 +907,25 @@ function _showToast(message, color) {
 
 
 /* ══════════════════════════════════════════════════
-   12–18. ACTIONS
-   All exposed on a single `action` object so the
-   HTML can call action.foo() and there are no loose
-   globals. In SvelteKit these become component event
-   handlers or store methods.
+   16–22. ACTIONS
 ══════════════════════════════════════════════════════ */
 
 const action = {
 
-  /* ── 12. Navigation ── */
-
+  /* ── Navigation ── */
   enterApp()      { _setScreen('app'); },
   backToLanding() { _setScreen('landing'); },
   openReader()    {
-    // Reset reader to feed view when navigating in
     state.reader.openArticleId = null;
     _setScreen('reader');
     renderReaderFeed();
   },
   backFromReader() { _setScreen('landing'); },
 
-  /* ── 13. Reader ── */
+  /* ── Theme ── */
+  toggleTheme() { toggleTheme(); },
 
+  /* ── Reader ── */
   filterFeed(tag) {
     state.reader.activeFilter = tag;
     renderReaderFeed();
@@ -661,23 +933,37 @@ const action = {
 
   openArticle(id) {
     state.reader.openArticleId = id;
-    renderReaderFeed(); // renderReaderFeed calls renderArticle when openArticleId is set
+    renderReaderFeed();
   },
 
   backToFeed() {
     state.reader.openArticleId = null;
+    const toc = document.getElementById('floating-toc');
+    if (toc) toc.classList.remove('visible');
+    const progressBar = document.getElementById('reading-progress');
+    if (progressBar) progressBar.style.width = '0%';
     renderReaderFeed();
   },
 
-  /* ── 14. App tabs ── */
+  setFontSize(size) {
+    state.reader.fontSize = size;
+    renderArticle();
+  },
 
+  scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  },
+
+  /* ── App tabs ── */
   switchTab(name) {
     state.app.activeTab = name;
     renderTabs();
   },
 
-  /* ── 15. Editor ── */
-
+  /* ── Editor ── */
   saveDraft()        { _showToast('✓ Draft saved as v4'); },
   showPublishModal() { _showToast('✦ Publishing v4 as the live version…', 'var(--jade)'); },
   createVersion()    { _showToast('✓ Snapshot created: v5 (draft)', 'var(--jade)'); },
@@ -686,14 +972,15 @@ const action = {
     if (email) _showToast('Invitation sent to ' + email, 'var(--jade)');
   },
   openProposalModal() { _showToast('✦ Proposal form would open here.'); },
+  toggleFocusMode() { toggleFocusMode(); },
 
-  /* ── 16. Proposals ── */
-
+  /* ── Proposals ── */
   mergeProposal(id) {
     const p = state.app.proposals.find(p => p.id === id);
     if (!p || p.status !== 'open') return;
     p.status       = 'merged';
     p.diffExpanded = false;
+    p.commentsExpanded = false;
     renderProposals();
     _showToast('✓ Proposal merged into draft', 'var(--jade)');
   },
@@ -703,6 +990,7 @@ const action = {
     if (!p || p.status !== 'open') return;
     p.status       = 'rejected';
     p.diffExpanded = false;
+    p.commentsExpanded = false;
     renderProposals();
     _showToast('Proposal rejected.', 'var(--ink-faint)');
   },
@@ -714,8 +1002,34 @@ const action = {
     renderProposals();
   },
 
-  /* ── 17. Contributors ── */
+  toggleComments(id) {
+    const p = state.app.proposals.find(p => p.id === id);
+    if (!p) return;
+    p.commentsExpanded = !p.commentsExpanded;
+    renderProposals();
+  },
 
+  addComment(proposalId, text) {
+    if (!text || !text.trim()) return;
+    const p = state.app.proposals.find(p => p.id === proposalId);
+    if (!p) return;
+    if (!p.comments) p.comments = [];
+    p.comments.push({
+      id: 'c-' + Date.now(),
+      author: 'Amara K.',
+      initials: 'AK',
+      color: '#b85c2a',
+      text: text.trim(),
+      age: 'just now',
+      resolved: false,
+      inline: false
+    });
+    p.commentsExpanded = true;
+    renderProposals();
+    _showToast('Comment added', 'var(--accent)');
+  },
+
+  /* ── Contributors ── */
   revokeContrib(id) {
     const c = state.app.contributors.find(c => c.id === id);
     if (!c || c.status === 'revoked') return;
@@ -725,8 +1039,7 @@ const action = {
     _showToast('Access revoked for ' + c.name + '.', 'var(--ink-faint)');
   },
 
-  /* ── 18. Diff viewer ── */
-
+  /* ── Diff viewer ── */
   showDiff(from, to) {
     const key  = from + '-' + to;
     const data = SEED_DIFFS[key];
@@ -751,17 +1064,28 @@ const action = {
 
 
 /* ══════════════════════════════════════════════════
-   19. BOOT
-   Run once on page load. Renders initial state and
-   pre-populates any dynamic regions so they are
-   never empty if the user navigates there directly.
+   23. BOOT
 ══════════════════════════════════════════════════════ */
 
 (function boot() {
+  initTheme();
+  initScrollTracking();
+  initFocusMode();
   renderScreen();
-  renderReaderFeed();  // pre-render so reader is instant on first open
+  renderReaderFeed();
   renderProposals();
   renderContributors();
   renderDiff();
   renderToast();
+
+  // Listen for system theme changes
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (!localStorage.getItem('limarr-theme')) {
+        state.ui.darkMode = e.matches;
+        document.documentElement.classList.toggle('dark', e.matches);
+        updateThemeIcons();
+      }
+    });
+  }
 })();
