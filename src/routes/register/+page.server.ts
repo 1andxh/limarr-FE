@@ -1,0 +1,35 @@
+import { fail, redirect } from '@sveltejs/kit';
+import { z } from 'zod';
+import { register } from '$api/auth';
+
+const schema = z.object({
+  name: z.string().min(2),
+  email: z.string().email(),
+  password: z.string().min(8)
+});
+
+export const load = async ({ locals }) => {
+  if (locals.user) throw redirect(303, '/app');
+};
+
+export const actions = {
+  default: async ({ request, cookies, fetch }) => {
+    const raw = Object.fromEntries(await request.formData());
+    const parsed = schema.safeParse(raw);
+    if (!parsed.success) return fail(400, { error: 'Complete every field to register.' });
+    const session = await register(
+      parsed.data.email,
+      parsed.data.password,
+      parsed.data.name,
+      fetch
+    );
+    cookies.set('refresh_token', session.refreshToken, {
+      httpOnly: true,
+      secure: false,
+      sameSite: 'strict',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 30
+    });
+    throw redirect(303, '/app');
+  }
+};
