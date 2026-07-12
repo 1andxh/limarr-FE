@@ -1,0 +1,158 @@
+# OpenAPI Snippet — Limarr v3.0 Comment Threads
+
+openapi: 3.0.3
+info:
+  title: Limarr API
+  version: 3.0.0
+
+paths:
+  /api/proposals/{proposal_id}/comments:
+    get:
+      summary: List comments on a proposal
+      parameters:
+        - name: proposal_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: per_page
+          in: query
+          schema: { type: integer, default: 20 }
+        - name: include_resolved
+          in: query
+          schema: { type: boolean, default: true }
+      responses:
+        200:
+          description: Paginated comments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  comments: { type: array, items: { $ref: '#/components/schemas/Comment' } }
+                  total: { type: integer }
+                  resolved_count: { type: integer }
+                  page: { type: integer }
+                  per_page: { type: integer }
+
+    post:
+      summary: Create a comment
+      parameters:
+        - name: proposal_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, minLength: 1, maxLength: 2000 }
+                inline: { type: boolean, default: false }
+                line_number: { type: integer, nullable: true }
+                parent_id: { type: string, format: uuid, nullable: true }
+      responses:
+        201:
+          description: Created comment
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Comment' }
+        403:
+          description: Not authorized to comment on this proposal
+
+  /api/proposals/{proposal_id}/comments/{comment_id}:
+    patch:
+      summary: Update a comment (edit or resolve)
+      parameters:
+        - name: proposal_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: comment_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text: { type: string, minLength: 1, maxLength: 2000 }
+                resolved: { type: boolean }
+      responses:
+        200:
+          description: Updated comment
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Comment' }
+        403:
+          description: Not authorized (only author can edit text, only owner can resolve)
+
+    delete:
+      summary: Delete a comment
+      parameters:
+        - name: proposal_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: comment_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        204: { description: Deleted }
+        403: { description: Not authorized }
+
+components:
+  schemas:
+    Comment:
+      type: object
+      required: [id, proposal_id, author, initials, color, text, age, resolved, inline]
+      properties:
+        id: { type: string, format: uuid }
+        proposal_id: { type: string, format: uuid }
+        author: { type: string, example: "Tunde Mensah" }
+        initials: { type: string, maxLength: 2, example: "TM" }
+        color: { type: string, pattern: '^#[0-9a-fA-F]{6}$', example: "#2a6b5c" }
+        text: { type: string, maxLength: 2000 }
+        age: { type: string, example: "3h ago" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        resolved: { type: boolean, default: false }
+        resolved_at: { type: string, format: date-time, nullable: true }
+        resolved_by: { type: string, format: uuid, nullable: true }
+        inline: { type: boolean, default: false }
+        line_number: { type: integer, nullable: true }
+        parent_id: { type: string, format: uuid, nullable: true }
+
+    Proposal:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        description: { type: string }
+        author: { type: string }
+        author_initials: { type: string }
+        author_color: { type: string }
+        age: { type: string }
+        status: { type: string, enum: [open, merged, rejected] }
+        additions: { type: integer }
+        deletions: { type: integer }
+        diff: { type: array, items: { $ref: '#/components/schemas/DiffLine' } }
+        comments: { type: array, items: { $ref: '#/components/schemas/Comment' } }
+        comment_count: { type: integer }
+        resolved_count: { type: integer }
+
+    DiffLine:
+      type: object
+      properties:
+        t: { type: string, enum: [ctx, add, del, hdr] }
+        n: { type: string, nullable: true }
+        text: { type: string }
