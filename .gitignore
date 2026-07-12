@@ -1,0 +1,20 @@
+BACKEND_HANDOFF_v3.0.md
+fastapi_comments_example.py
+migration_v3.0_comments.sql
+node_modules
+
+# build artifacts
+.svelte-kit
+build
+
+# env
+.env
+.env.*
+!.env.example
+
+# test artifacts
+test-results
+playwright-report
+
+# local Claude Code settings (machine-specific)
+.claude/settings.local.json

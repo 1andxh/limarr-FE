@@ -1,0 +1,10 @@
+.svelte-kit
+build
+node_modules
+docs/prototype
+SVELTEKIT_HANDOFF.md
+BACKEND_HANDOFF_v3.0.md
+openapi_comments_v3.0.yaml
+fastapi_comments_example.py
+migration_v3.0_comments.sql
+package-lock.json
