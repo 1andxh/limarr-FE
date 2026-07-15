@@ -42,7 +42,7 @@
     </div>
   </div>
 
-  <div class="lp-chapter lp-chapter-right">
+  <div class="lp-chapter lp-chapter-right lp-chapter-dark">
     <div class="lp-chapter-inner">
       <div class="lp-chapter-visual">
         <div class="lp-chapter-diff-mock">
@@ -74,7 +74,7 @@
     </div>
   </div>
 
-  <div class="lp-chapter lp-chapter-left">
+  <div class="lp-chapter lp-chapter-left lp-chapter-gold">
     <div class="lp-chapter-inner">
       <div class="lp-chapter-content">
         <div class="lp-chapter-num">03</div>
