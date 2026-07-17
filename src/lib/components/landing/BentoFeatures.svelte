@@ -54,7 +54,7 @@
           </div>
           <div class="lp-chapter-comment-thread">
             <div class="lp-chapter-comment">
-              <div class="lp-ch-c-av" style="background: var(--jade)">TM</div>
+              <div class="lp-ch-c-av" style="background: var(--accent)">TM</div>
               <div class="lp-ch-c-text">
                 Can we soften 'contested'? 'Debated' feels more neutral.
               </div>
@@ -74,7 +74,7 @@
     </div>
   </div>
 
-  <div class="lp-chapter lp-chapter-left lp-chapter-gold">
+  <div class="lp-chapter lp-chapter-left lp-chapter-paper">
     <div class="lp-chapter-inner">
       <div class="lp-chapter-content">
         <div class="lp-chapter-num">03</div>
