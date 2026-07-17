@@ -3,6 +3,13 @@
 </script>
 
 <main class="auth-page">
+  <div class="auth-brand-panel">
+    <a class="auth-brand-logo" href="/">Limarr</a>
+    <div class="auth-brand-copy">
+      <p class="auth-brand-kicker">Collaborative publishing for careful writers</p>
+      <p class="auth-brand-quote">"A draft is not unlike a dream. It keeps arranging itself."</p>
+    </div>
+  </div>
   <section class="auth-panel">
     <h1>Create account</h1>
     <p>Start a Limarr workspace with mock-backed data.</p>
@@ -21,6 +28,6 @@
       {#if form?.error}<p class="form-error">{form.error}</p>{/if}
       <button class="btn primary" type="submit">Register</button>
     </form>
-    <p><a href="/login">Log in instead</a></p>
+    <p class="auth-alt-link"><a href="/login">Log in instead →</a></p>
   </section>
 </main>
