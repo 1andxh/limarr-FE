@@ -8,9 +8,7 @@
     </p>
     <div class="lp-cta-btns">
       <a class="lp-hero-cta shell-link" href="/register">Start writing free →</a>
-      <a class="lp-hero-cta outline lp-cta-outline-light shell-link" href="/read"
-        >Browse published writing</a
-      >
+      <a class="lp-hero-cta outline shell-link" href="/read">Browse published writing</a>
     </div>
     <div class="lp-cta-footnote">
       No credit card required &nbsp;·&nbsp; Free forever for solo writers
