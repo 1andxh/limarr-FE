@@ -26,8 +26,8 @@
       <div class="version-entry">
         <div class="version-meta">
           <div class="version-msg">Visibility</div>
-          <div class="version-date">{doc.visibility}</div>
         </div>
+        <span class="visibility-pill {doc.visibility}">{doc.visibility}</span>
       </div>
       <div class="version-entry">
         <div class="version-meta">
@@ -46,9 +46,9 @@
   <div class="panel-card">
     <div class="panel-card-head">Recent Versions</div>
     <div class="panel-card-body">
-      {#each recentVersions as version, i (version.id)}
+      {#each recentVersions as version (version.id)}
         <div class="version-entry">
-          <span class="version-num" class:current={i === 0}>{version.label}</span>
+          <span class="version-num" class:published={version.published}>{version.label}</span>
           <div class="version-meta">
             <div class="version-msg">{version.message}</div>
             <div class="version-date">{relativeTime(version.createdAt)}</div>
@@ -76,7 +76,7 @@
     <div class="panel-card-head">Open Proposals</div>
     <div class="panel-card-body" style="padding: 10px 14px">
       <div
-        style="font-family: var(--font-mono); font-size: 12px; color: var(--jade); margin-bottom: 4px"
+        style="font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 4px"
       >
         {openProposalCount} open proposal{openProposalCount === 1 ? '' : 's'}
       </div>
