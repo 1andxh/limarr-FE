@@ -4,7 +4,6 @@
     initials: string;
     name: string;
     role: string;
-    color: string;
     quote: string;
     teaser: string;
     proofKind: 'timeline' | 'diff' | 'split';
@@ -17,7 +16,6 @@
       initials: 'AK',
       name: 'Amara Kingsford',
       role: 'Essayist & independent researcher',
-      color: 'var(--accent)',
       quote:
         "I rewrote my introduction four times over two weeks. With Limarr I could actually see what I'd lost — and get it back. That alone changed how I write.",
       teaser: 'Version tree, every word recoverable',
@@ -29,7 +27,6 @@
       initials: 'TM',
       name: 'Tunde Mensah',
       role: 'Novelist, Lagos',
-      color: 'var(--jade)',
       quote:
         'My editor used to send me a Google Doc full of comments. Now she opens a proposal and I can see exactly what she changed, line by line, before I decide.',
       teaser: 'Line-by-line proposals, my choice to merge',
@@ -41,7 +38,6 @@
       initials: 'RO',
       name: 'Remi Osei',
       role: 'Academic writer & lecturer',
-      color: 'var(--plum)',
       quote:
         "I published version two of a piece I thought was finished. The ability to keep writing without touching what readers already saw — I didn't know I needed that.",
       teaser: 'Draft evolves, readers see stability',
@@ -65,7 +61,6 @@
             type="button"
             class="lp-voices-spot-item"
             class:active={i === activeIndex}
-            style="--voice-color: {voice.color}"
             role="tab"
             aria-selected={i === activeIndex}
             onclick={() => (activeIndex = i)}
@@ -82,7 +77,7 @@
         {/each}
       </div>
 
-      <div class="lp-voices-spot-story" style="--voice-color: {active.color}">
+      <div class="lp-voices-spot-story">
         <blockquote class="lp-voices-spot-quote">{active.quote}</blockquote>
         <div class="lp-voices-spot-attr">
           <span class="lp-voices-av small">{active.initials}</span>
