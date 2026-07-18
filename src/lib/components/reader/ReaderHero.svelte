@@ -2,6 +2,6 @@
   <div class="rd-hero-inner">
     <div class="rd-hero-eyebrow">Published writing</div>
     <h2>Read what writers are publishing.</h2>
-    <p>Essays, fiction, and ideas from writers using Limarr. No account needed.</p>
+    <p>Essays, fiction, and ideas from writers using Limarr — every piece, clean and versioned.</p>
   </div>
 </div>
