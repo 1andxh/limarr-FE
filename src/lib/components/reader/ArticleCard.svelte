@@ -9,8 +9,8 @@
 <article class="rd-card">
   <a class="shell-link" href={`/read/${article.id}`}>
     <div class="rd-card-tag">{article.tag}</div>
-    <h2>{article.title}</h2>
-    <p>{article.excerpt}</p>
+    <h2 class="rd-card-title">{article.title}</h2>
+    <p class="rd-card-excerpt">{article.excerpt}</p>
     <div class="rd-card-meta">
       <span class="rd-card-author">
         <Avatar
