@@ -3,7 +3,12 @@
   import Icon from './Icon.svelte';
 </script>
 
-<button class="icon-btn" type="button" aria-label="Toggle theme" onclick={() => theme.toggle()}>
+<button
+  class="icon-btn theme-toggle"
+  type="button"
+  aria-label="Toggle theme"
+  onclick={() => theme.toggle()}
+>
   {#if $theme}
     <Icon name="sun" />
   {:else}
