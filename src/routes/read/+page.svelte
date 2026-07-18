@@ -3,7 +3,7 @@
   import ReaderHero from '$components/reader/ReaderHero.svelte';
   import FilterBar from '$components/reader/FilterBar.svelte';
   import ArticleCard from '$components/reader/ArticleCard.svelte';
-  import WritersSidebar from '$components/reader/WritersSidebar.svelte';
+  import ReaderCta from '$components/reader/ReaderCta.svelte';
 
   let { data } = $props();
 </script>
@@ -18,6 +18,6 @@
         <ArticleCard {article} />
       {/each}
     </div>
-    <WritersSidebar articles={data.allArticles} />
+    <ReaderCta />
   </div>
 </main>
