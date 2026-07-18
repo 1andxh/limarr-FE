@@ -1029,13 +1029,15 @@ html.dark .lp-nav {
   color: color-mix(in srgb, var(--bg) 65%, transparent);
 }
 .lp-chapter-dark .lp-chapter-diff-mock {
-  background: color-mix(in srgb, var(--ink) 100%, var(--bg) 12%);
+  /* Fixed dark panel, not derived from the theme-flipping --ink token — this
+     represents a literal snippet of product UI (a diff), so it needs to stay
+     dark and legible regardless of site theme, same as .lp-voices-proof. */
+  background: #161310;
+  border-color: #2a2622;
 }
 
 .lp-chapter-paper {
   background: var(--surface);
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
 }
 .lp-chapter-paper .lp-chapter-chip.draft {
   background: var(--bg);
@@ -1906,70 +1908,21 @@ html.dark .rd-nav {
   margin-bottom: 20px;
   transition: all var(--transition-fast);
   cursor: pointer;
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
   position: relative;
-  overflow: hidden;
-}
-.rd-card::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: transparent;
-  transition: background var(--transition-fast);
 }
 .rd-card:hover {
   box-shadow: var(--shadow-lg);
-  border-color: var(--border);
+  border-color: var(--ink-faint);
   transform: translateY(-3px);
-}
-.rd-card:hover::before {
-  background: var(--accent);
-}
-.rd-card-main {
-  flex: 1;
-  min-width: 0;
-}
-.rd-card-meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-}
-.rd-card-author {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-faint);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.rd-card-author-av {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-size: 8px;
-  font-weight: 700;
-  color: #fff;
-  flex-shrink: 0;
-  box-shadow: var(--shadow-sm);
 }
 .rd-card-tag {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--ink-faint);
-  background: var(--bg-elevated);
-  padding: 3px 10px;
-  border-radius: var(--radius-sm);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
 }
 .rd-card-title {
   font-family: var(--font-sans);
@@ -1979,26 +1932,40 @@ html.dark .rd-nav {
   margin-bottom: 10px;
   letter-spacing: -0.3px;
   line-height: 1.25;
-  transition: color var(--transition-fast);
-}
-.rd-card:hover .rd-card-title {
-  color: var(--accent);
 }
 .rd-card-excerpt {
   font-size: 14px;
   color: var(--ink-muted);
   line-height: 1.7;
-  margin-bottom: 18px;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.rd-card-footer {
+.rd-card-meta {
   display: flex;
   align-items: center;
   gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+.rd-card-author {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rd-card-author .avatar {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  font-size: 9px;
+  cursor: default;
 }
 .rd-card-stat {
   font-family: var(--font-mono);
@@ -2008,105 +1975,8 @@ html.dark .rd-nav {
   align-items: center;
   gap: 4px;
 }
-.rd-card-read-btn {
-  margin-left: auto;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.rd-card-read-btn:hover {
-  color: var(--accent-dark);
-  transform: translateX(2px);
-}
 
-/* featured card (first item) */
-.rd-card-featured {
-  border-left: 3px solid var(--accent);
-}
-.rd-card-featured .rd-card-title {
-  font-size: 22px;
-}
-
-/* aside widgets */
-.rd-widget {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  margin-bottom: 20px;
-  transition:
-    box-shadow var(--transition-fast),
-    transform var(--transition-fast);
-}
-.rd-widget:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-.rd-widget-head {
-  padding: 12px 18px;
-  background: var(--bg-elevated);
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--ink-muted);
-}
-.rd-widget-body {
-  padding: 16px 18px;
-}
-.rd-writer-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: 13px;
-  transition: padding-left var(--transition-fast);
-  cursor: pointer;
-}
-.rd-writer-row:hover {
-  padding-left: 4px;
-}
-.rd-writer-row:last-child {
-  border-bottom: none;
-}
-.rd-writer-av {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 700;
-  color: #fff;
-  flex-shrink: 0;
-  box-shadow: var(--shadow-sm);
-}
-.rd-writer-name {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  flex: 1;
-}
-.rd-writer-count {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-faint);
-}
+/* aside CTA */
 .rd-cta-box {
   background: var(--ink);
   border-radius: var(--radius-md);
@@ -4203,6 +4073,18 @@ header {
 .icon-btn {
   width: 40px;
   padding: 0;
+}
+
+.theme-toggle {
+  border-width: 1px;
+  border-color: var(--border);
+  color: var(--ink-muted);
+}
+.theme-toggle svg {
+  stroke-width: 1.5;
+}
+.theme-toggle:hover {
+  color: var(--ink);
 }
 
 .toast-stack {
