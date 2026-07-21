@@ -455,6 +455,7 @@ body {
   justify-content: center;
   gap: 6px;
   text-decoration: none;
+  white-space: nowrap;
   line-height: 1.4;
 }
 .btn-ghost {
@@ -3636,14 +3637,22 @@ header {
   .doc-title {
     font-size: 20px;
   }
+  .doc-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .doc-header-actions {
+    justify-content: flex-end;
+  }
 
   .vt-row {
-    grid-template-columns: 60px 1fr 44px;
+    grid-template-columns: 60px 1fr;
     padding: 12px;
   }
   .vt-row > div:nth-child(3),
   .vt-row > div:nth-child(4),
-  .vt-row > div:nth-child(5) {
+  .vt-row > div:nth-child(5),
+  .vt-row > div:nth-child(6) {
     display: none;
   }
 
@@ -3663,6 +3672,17 @@ header {
   .ct-email,
   .ct-row > div:nth-child(4) {
     display: none;
+  }
+
+  .panel-heading {
+    flex-wrap: wrap;
+  }
+  .invite-form {
+    width: 100%;
+  }
+  .invite-form input {
+    flex: 1;
+    min-width: 0;
   }
 }
 /* SvelteKit application glue */
@@ -3823,10 +3843,12 @@ header {
 @media (max-width: 860px) {
   .auth-page {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
   .auth-brand-panel {
     padding: 32px 24px;
     gap: 24px;
+    justify-content: flex-start;
   }
   .auth-brand-quote {
     display: none;
@@ -4348,5 +4370,7 @@ header {
 
   .app-tabs {
     overflow-x: auto;
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(to right, black calc(100% - 24px), transparent 100%);
   }
 }
