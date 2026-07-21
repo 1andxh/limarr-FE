@@ -1,7 +1,10 @@
-import { listVersions, getVersionDiff } from '$api/versions';
+import { listVersions } from '$api/versions';
 
-export const load = async () => {
-  return { versions: await listVersions(), diff: await getVersionDiff() };
+export const load = async ({ params, locals, fetch }) => {
+  return {
+    docId: params.docId,
+    versions: await listVersions(params.docId, locals.accessToken, fetch)
+  };
 };
 
 export const actions = {

@@ -17,6 +17,8 @@ export type Document = {
   updatedAt: string;
   wordCount: number;
   locked: boolean;
+  draftVersionId: string | null;
+  publishedVersionId: string | null;
 };
 
 export type PublicArticle = {

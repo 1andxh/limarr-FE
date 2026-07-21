@@ -32,7 +32,9 @@ export const documents: Document[] = [
     ownerId: mockUser.id,
     updatedAt: hoursAgo(3),
     wordCount: 1560,
-    locked: false
+    locked: false,
+    draftVersionId: null,
+    publishedVersionId: 'v4'
   },
   {
     id: 'doc-rivers',
@@ -43,7 +45,9 @@ export const documents: Document[] = [
     ownerId: mockUser.id,
     updatedAt: daysAgo(2),
     wordCount: 920,
-    locked: false
+    locked: false,
+    draftVersionId: null,
+    publishedVersionId: null
   }
 ];
 

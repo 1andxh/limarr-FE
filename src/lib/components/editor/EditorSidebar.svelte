@@ -36,7 +36,13 @@
         </div>
       </div>
       <form method="POST" action="?/publish" style="margin-top: 12px">
-        <button class="btn primary" style="width: 100%; justify-content: center" type="submit">
+        <input type="hidden" name="versionId" value={doc.draftVersionId} />
+        <button
+          class="btn primary"
+          style="width: 100%; justify-content: center"
+          type="submit"
+          disabled={!doc.draftVersionId}
+        >
           Publish snapshot
         </button>
       </form>
