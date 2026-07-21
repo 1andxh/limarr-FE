@@ -1,6 +1,12 @@
 import { env } from '$env/dynamic/private';
 import type { UserSummary } from '$lib/types';
+import { apiFetch } from './client';
 import { mockUser } from './mock';
+
+async function fetchMe(accessToken: string, fetcher: typeof fetch): Promise<UserSummary> {
+  const data = await apiFetch('/api/auth/me', { accessToken }, fetcher);
+  return { id: data.id, email: data.email, name: data.username };
+}
 
 export async function login(email: string, password: string, fetcher = fetch) {
   if (env.USE_MOCKS !== 'false') {
@@ -8,14 +14,13 @@ export async function login(email: string, password: string, fetcher = fetch) {
     return { user: mockUser, refreshToken: 'mock-refresh-token' };
   }
 
-  const res = await fetcher(`${env.API_BASE}/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password })
-  });
-  if (!res.ok) throw new Error('Invalid credentials');
-  const data = await res.json();
-  return { user: data.user as UserSummary, refreshToken: data.refresh_token as string };
+  const data = await apiFetch(
+    '/api/auth/login',
+    { method: 'POST', body: JSON.stringify({ email, password }) },
+    fetcher
+  );
+  const user = await fetchMe(data.access_token, fetcher);
+  return { user, refreshToken: data.refresh_token as string };
 }
 
 export async function register(email: string, password: string, name: string, fetcher = fetch) {
@@ -23,14 +28,13 @@ export async function register(email: string, password: string, name: string, fe
     return { user: { id: 'user-new', email, name }, refreshToken: 'mock-refresh-token' };
   }
 
-  const res = await fetcher(`${env.API_BASE}/auth/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password, name })
-  });
-  if (!res.ok) throw new Error('Could not register');
-  const data = await res.json();
-  return { user: data.user as UserSummary, refreshToken: data.refresh_token as string };
+  const data = await apiFetch(
+    '/api/auth/signup',
+    { method: 'POST', body: JSON.stringify({ username: name, email, password }) },
+    fetcher
+  );
+  const user = await fetchMe(data.access_token, fetcher);
+  return { user, refreshToken: data.refresh_token as string };
 }
 
 export async function refreshSession(refreshToken: string, fetcher = fetch) {
@@ -39,11 +43,15 @@ export async function refreshSession(refreshToken: string, fetcher = fetch) {
     return { user: mockUser, accessToken: 'mock-access-token' };
   }
 
-  const res = await fetcher(`${env.API_BASE}/auth/refresh`, {
-    method: 'POST',
-    headers: { Cookie: `refresh_token=${refreshToken}` }
-  });
-  if (!res.ok) return null;
-  const data = await res.json();
-  return { user: data.user as UserSummary, accessToken: data.access_token as string };
+  try {
+    const data = await apiFetch(
+      '/api/auth/refresh',
+      { method: 'POST', body: JSON.stringify({ refresh_token: refreshToken }) },
+      fetcher
+    );
+    const user = await fetchMe(data.access_token, fetcher);
+    return { user, accessToken: data.access_token as string };
+  } catch {
+    return null;
+  }
 }
