@@ -5,6 +5,7 @@
   import BentoFeatures from '$components/landing/BentoFeatures.svelte';
   import HowItWorks from '$components/landing/HowItWorks.svelte';
   import ClosingCTA from '$components/landing/ClosingCTA.svelte';
+  import Footer from '$components/landing/Footer.svelte';
 </script>
 
 <main class="page lp-page">
@@ -14,4 +15,5 @@
   <BentoFeatures />
   <HowItWorks />
   <ClosingCTA />
+  <Footer />
 </main>
