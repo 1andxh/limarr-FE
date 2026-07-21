@@ -4,8 +4,9 @@
   import InlineDiff from './InlineDiff.svelte';
   import CommentThread from './CommentThread.svelte';
 
-  let { proposal, ownerId, currentUserId } = $props<{
+  let { proposal, docId, ownerId, currentUserId } = $props<{
     proposal: Proposal;
+    docId: string;
     ownerId: string;
     currentUserId: string;
   }>();
@@ -19,7 +20,7 @@
     commentsExpanded = !commentsExpanded;
     if (commentsExpanded && comments === null) {
       loading = true;
-      const res = await fetch(`/api/proposals/${proposal.id}/comments`);
+      const res = await fetch(`/app/${docId}/proposals/${proposal.id}/comments`);
       const data = await res.json();
       comments = data.comments;
       loading = false;
