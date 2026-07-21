@@ -1,11 +1,12 @@
 import { fail } from '@sveltejs/kit';
+import { ApiError } from '$api/client';
 import { inviteContributor, listContributors, revokeContributor } from '$api/contributors';
 import { listProposals } from '$api/proposals';
 
-export const load = async ({ params }) => {
+export const load = async ({ params, locals, fetch }) => {
   const [contributors, proposals] = await Promise.all([
-    listContributors(),
-    listProposals(params.docId)
+    listContributors(params.docId, locals.accessToken, fetch),
+    listProposals(params.docId, locals.accessToken, fetch)
   ]);
   const proposalCounts = new Map<string, { open: number; merged: number }>();
   for (const proposal of proposals) {
@@ -23,15 +24,25 @@ export const load = async ({ params }) => {
 };
 
 export const actions = {
-  invite: async ({ request }) => {
+  invite: async ({ request, params, locals, fetch }) => {
     const data = await request.formData();
     const email = String(data.get('email') ?? '').trim();
     if (!email.includes('@')) return fail(400, { error: 'Enter a valid email.' });
-    return { contributor: await inviteContributor(email) };
+
+    try {
+      return {
+        contributor: await inviteContributor(params.docId, email, locals.accessToken, fetch)
+      };
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) {
+        return fail(400, { error: 'No account found with that email.' });
+      }
+      throw err;
+    }
   },
-  revoke: async ({ request }) => {
+  revoke: async ({ request, params, locals, fetch }) => {
     const data = await request.formData();
-    await revokeContributor(String(data.get('id')));
+    await revokeContributor(params.docId, String(data.get('id')), locals.accessToken, fetch);
     return { revoked: true };
   }
 };
