@@ -61,7 +61,9 @@
                 <input type="hidden" name="proposalId" value={proposalId} />
                 <input type="hidden" name="commentId" value={comment.id} />
                 <input type="hidden" name="resolved" value={String(!comment.resolved)} />
-                <button type="submit">{comment.resolved ? 'Unresolve' : 'Resolve'}</button>
+                <button class="btn-sm btn-sm-ghost" type="submit"
+                  >{comment.resolved ? 'Unresolve' : 'Resolve'}</button
+                >
               </form>
             {/if}
           </div>
@@ -84,6 +86,6 @@
   >
     <input type="hidden" name="proposalId" value={proposalId} />
     <input class="comment-input" name="text" maxlength="2000" placeholder="Add a comment..." />
-    <button class="btn secondary" type="submit">Post</button>
+    <button class="btn secondary btn-quiet" type="submit">Post</button>
   </form>
 </div>

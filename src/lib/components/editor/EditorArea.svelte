@@ -86,7 +86,7 @@
       <input class="doc-title" name="title" bind:value={title} aria-label="Document title" />
       <div class="doc-header-actions">
         {#if saved}<span class="pill pill-published">Saved</span>{/if}
-        <button class="btn primary" type="submit">Save draft</button>
+        <button class="btn secondary btn-quiet" type="submit">Save draft</button>
       </div>
     </div>
     <div class="doc-meta-row">
@@ -162,7 +162,7 @@
       >
       <div style="flex: 1"></div>
       <button
-        class="icon-btn"
+        class="icon-btn icon-btn-quiet"
         type="button"
         aria-label="Focus mode"
         title="Focus mode (Ctrl+Shift+F)"

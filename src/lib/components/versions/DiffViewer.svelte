@@ -20,33 +20,28 @@
     <div class="diff-viewer-meta">
       <span class="diff-stat-add">+{diff.additions}</span>
       <span class="diff-stat-del">−{diff.deletions}</span>
-      <button
-        class="btn-sm btn-sm-ghost"
-        style="color: #888; border-color: #444"
-        type="button"
-        onclick={onClose}
-      >
-        Close ✕
-      </button>
+      <button class="btn-sm btn-sm-ghost" type="button" onclick={onClose}> Close ✕ </button>
     </div>
   </div>
   <div class="diff-viewer-tabs">
-    <button
-      class="diff-tab"
-      class:active={view === 'unified'}
-      type="button"
-      onclick={() => (view = 'unified')}
-    >
-      Unified
-    </button>
-    <button
-      class="diff-tab"
-      class:active={view === 'split'}
-      type="button"
-      onclick={() => (view = 'split')}
-    >
-      Side by side
-    </button>
+    <div class="diff-tab-group" role="group" aria-label="Diff view">
+      <button
+        class="diff-tab"
+        class:active={view === 'unified'}
+        type="button"
+        onclick={() => (view = 'unified')}
+      >
+        Unified
+      </button>
+      <button
+        class="diff-tab"
+        class:active={view === 'split'}
+        type="button"
+        onclick={() => (view = 'split')}
+      >
+        Side by side
+      </button>
+    </div>
   </div>
 
   <div class="diff-pane" class:active={view === 'unified'}>

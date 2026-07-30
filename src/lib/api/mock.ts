@@ -27,7 +27,7 @@ export const documents: Document[] = [
     id: 'doc-dreams',
     title: 'The architecture of dreams',
     content:
-      '# The architecture of dreams\n\nFreud would have answers. His answers were too neat. I prefer the rawer version: that some part of the mind builds what the waking mind cannot afford to.\n\n## A house with no architect\n\nEvery dream has a room that changes when you look away. That is not a failure of memory. It is the point.\n\n## The useful fracture\n\nA draft is not unlike a dream. It keeps arranging itself until the shape can survive daylight.',
+      "# The architecture of dreams\n\nFreud would have answers. His answers were too neat. I prefer ~~the tidy explanation~~ the rougher one — the one that admits it doesn't fully know why the mind does this.\n\n## A house with no architect\n\nEvery dream has a room that changes when you look away. That is not a failure of memory. It is the point.\n\n## The useful fracture\n\nA draft is not unlike a dream. It keeps arranging itself until the shape can survive daylight. Which might be why I keep circling back to this paragraph and not the one that actually",
     visibility: 'shared',
     ownerId: mockUser.id,
     updatedAt: hoursAgo(3),
@@ -57,7 +57,8 @@ export const articles: PublicArticle[] = [
     title: 'The architecture of dreams',
     excerpt:
       'A meditation on how the sleeping mind builds rooms, revisions, and necessary fictions out of what daylight cannot hold.',
-    content: documents[0].content,
+    content:
+      '# The architecture of dreams\n\nFreud would have answers. His answers were too neat. I prefer the rougher version: that some part of the mind builds what the waking mind cannot afford to.\n\n## A house with no architect\n\nEvery dream has a room that changes when you look away. That is not a failure of memory. It is the point.\n\n## The useful fracture\n\nA draft is not unlike a dream. It keeps arranging itself until the shape can survive daylight.',
     tag: 'Essay',
     authorId: mockUser.id,
     authorName: 'Amara K.',
@@ -72,7 +73,8 @@ export const articles: PublicArticle[] = [
     title: 'Cities that remember water',
     excerpt:
       'Even when rivers are buried under concrete, streets and neighborhoods keep the memory of their old paths.',
-    content: documents[1].content,
+    content:
+      '# Cities that remember water\n\nA city never forgets the river it buried. The streets keep a faint curve where the water once insisted.',
     tag: 'Urbanism',
     authorId: 'user-tunde',
     authorName: 'Tunde M.',

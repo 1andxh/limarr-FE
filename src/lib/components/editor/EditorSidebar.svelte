@@ -38,7 +38,7 @@
       <form method="POST" action="?/publish" style="margin-top: 12px">
         <input type="hidden" name="versionId" value={doc.draftVersionId} />
         <button
-          class="btn primary"
+          class="btn btn-accent"
           style="width: 100%; justify-content: center"
           type="submit"
           disabled={!doc.draftVersionId}

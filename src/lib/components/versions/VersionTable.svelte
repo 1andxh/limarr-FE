@@ -35,13 +35,13 @@
       <div>
         <span class="vt-tag" class:current-draft={i === 0}>{version.label}</span>
       </div>
-      <div style="font-family: var(--font-sans); font-size: 13px; font-weight: 600">
+      <div class="vt-message">
         {version.message}
       </div>
-      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted)">
+      <div class="vt-author">
         {version.authorName}
       </div>
-      <div style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint)">
+      <div class="vt-changed">
         {relativeTime(version.createdAt)}
       </div>
       <div>

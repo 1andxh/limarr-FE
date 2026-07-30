@@ -68,11 +68,11 @@
     {#if proposal.status === 'open' && currentUserId === ownerId}
       <form method="POST" action="?/accept">
         <input type="hidden" name="proposalId" value={proposal.id} />
-        <button class="btn primary" type="submit">Accept</button>
+        <button class="btn btn-accent" type="submit">Accept</button>
       </form>
       <form method="POST" action="?/reject">
         <input type="hidden" name="proposalId" value={proposal.id} />
-        <button class="btn secondary" type="submit">Reject</button>
+        <button class="btn secondary btn-quiet" type="submit">Reject</button>
       </form>
     {:else}
       <span class="pill">{proposal.status}</span>
