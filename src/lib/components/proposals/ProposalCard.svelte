@@ -16,6 +16,8 @@
   let loading = $state(false);
   let comments = $state<Comment[] | null>(null);
 
+  const isOwnerReview = $derived(proposal.status === 'open' && currentUserId === ownerId);
+
   async function expandComments() {
     commentsExpanded = !commentsExpanded;
     if (commentsExpanded && comments === null) {
@@ -31,10 +33,10 @@
 <article class="proposal-card" id={proposal.id}>
   <div class={`proposal-icon ${proposal.status}`}>
     {#if proposal.status === 'open'}<Icon
-        name="message"
+        name="edit"
         size={16}
-      />{:else if proposal.status === 'merged'}<Icon name="check" size={16} />{:else}<Icon
-        name="x"
+      />{:else if proposal.status === 'merged'}<Icon name="git-merge" size={16} />{:else}<Icon
+        name="minus"
         size={16}
       />{/if}
   </div>
@@ -43,15 +45,19 @@
     <div class="proposal-desc">{proposal.description}</div>
     <div class="proposal-footer">
       <span class="proposal-by">by {proposal.authorName} · {proposal.age}</span>
-      <button class="link-button" type="button" onclick={() => (diffExpanded = !diffExpanded)}>
-        +{proposal.additions} / -{proposal.deletions}
+      <button class="proposal-diff" type="button" onclick={() => (diffExpanded = !diffExpanded)}>
+        <span class="diff-add">+{proposal.additions}</span>
+        <span class="diff-sep">/</span>
+        <span class="diff-del">-{proposal.deletions}</span>
       </button>
-      <button class="proposal-comment-toggle" type="button" onclick={expandComments}>
-        <Icon name="message" size={13} />
-        {proposal.commentCount}
-        {#if proposal.resolvedCount}
-          · {proposal.resolvedCount} resolved{/if}
-      </button>
+      {#if isOwnerReview}
+        <button class="proposal-comment-toggle" type="button" onclick={expandComments}>
+          <Icon name="message" size={13} />
+          {proposal.commentCount}
+          {#if proposal.resolvedCount}
+            · {proposal.resolvedCount} resolved{/if}
+        </button>
+      {/if}
     </div>
     {#if diffExpanded}
       <InlineDiff lines={proposal.diff} />
@@ -65,17 +71,23 @@
     {/if}
   </div>
   <div class="proposal-actions">
-    {#if proposal.status === 'open' && currentUserId === ownerId}
+    {#if isOwnerReview}
       <form method="POST" action="?/accept">
         <input type="hidden" name="proposalId" value={proposal.id} />
-        <button class="btn btn-accent" type="submit">Accept</button>
+        <button class="btn-proposal btn-proposal-accept" type="submit">Accept</button>
       </form>
       <form method="POST" action="?/reject">
         <input type="hidden" name="proposalId" value={proposal.id} />
-        <button class="btn secondary btn-quiet" type="submit">Reject</button>
+        <button class="btn-proposal btn-proposal-reject" type="submit">Reject</button>
       </form>
     {:else}
-      <span class="pill">{proposal.status}</span>
+      <span class={`proposal-status-text ${proposal.status}`}>{proposal.status}</span>
+      <button class="proposal-comment-toggle" type="button" onclick={expandComments}>
+        <Icon name="message" size={13} />
+        {proposal.commentCount}
+        {#if proposal.resolvedCount}
+          · {proposal.resolvedCount} resolved{/if}
+      </button>
     {/if}
   </div>
 </article>
