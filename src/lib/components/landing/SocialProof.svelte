@@ -6,8 +6,6 @@
     role: string;
     quote: string;
     teaser: string;
-    proofKind: 'timeline' | 'diff' | 'split';
-    proofLabel: string;
   };
 
   const voices: Voice[] = [
@@ -18,9 +16,7 @@
       role: 'Essayist & independent researcher',
       quote:
         "I rewrote my introduction four times over two weeks. With Limarr I could actually see what I'd lost — and get it back. That alone changed how I write.",
-      teaser: 'Version tree, every word recoverable',
-      proofKind: 'timeline',
-      proofLabel: 'The actual version history'
+      teaser: 'Version tree, every word recoverable'
     },
     {
       id: 'tunde',
@@ -29,9 +25,7 @@
       role: 'Novelist, Lagos',
       quote:
         'My editor used to send me a Google Doc full of comments. Now she opens a proposal and I can see exactly what she changed, line by line, before I decide.',
-      teaser: 'Line-by-line proposals, my choice to merge',
-      proofKind: 'diff',
-      proofLabel: 'The exact proposal, reviewed'
+      teaser: 'Line-by-line proposals, my choice to merge'
     },
     {
       id: 'remi',
@@ -40,9 +34,7 @@
       role: 'Academic writer & lecturer',
       quote:
         "I published version two of a piece I thought was finished. The ability to keep writing without touching what readers already saw — I didn't know I needed that.",
-      teaser: 'Draft evolves, readers see stability',
-      proofKind: 'split',
-      proofLabel: 'What changed, what stayed put'
+      teaser: 'Draft evolves, readers see stability'
     }
   ];
 
@@ -85,39 +77,6 @@
             <div class="lp-voices-spot-attr-name">{active.name}</div>
             <div class="lp-voices-spot-attr-role">{active.role}</div>
           </div>
-        </div>
-
-        <div class="lp-voices-proof">
-          <div class="lp-voices-proof-label">{active.proofLabel}</div>
-          {#if active.proofKind === 'timeline'}
-            <div class="lp-voices-proof-row current">
-              <span>v4 · draft</span><span>editing now</span>
-            </div>
-            <div class="lp-voices-proof-row published">
-              <span>v3 · published</span><span>what readers see</span>
-            </div>
-            <div class="lp-voices-proof-row"><span>v2</span><span>4d ago</span></div>
-            <div class="lp-voices-proof-row">
-              <span>v1 · initial draft</span><span>12d ago</span>
-            </div>
-          {:else if active.proofKind === 'diff'}
-            <div class="lp-voices-proof-diff-line del">
-              − reportedly lack recursion in their grammar
-            </div>
-            <div class="lp-voices-proof-diff-line add">
-              + reportedly lack recursion — contested since 2009
-            </div>
-            <div class="lp-voices-proof-note">
-              "Can we soften 'contested'? 'Debated' feels more neutral."
-            </div>
-          {:else if active.proofKind === 'split'}
-            <div class="lp-voices-proof-row published">
-              <span>v3 · published</span><span>frozen — what readers see</span>
-            </div>
-            <div class="lp-voices-proof-row current">
-              <span>v4 · draft</span><span>evolving, privately</span>
-            </div>
-          {/if}
         </div>
       </div>
     </div>
