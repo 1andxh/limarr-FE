@@ -7,7 +7,7 @@
           >→ Limarr</span
         >
       </h1>
-      <p>
+      <p class="lp-hero-sub">
         Draft essays, invite trusted contributors, review proposals, publish clean versions, and
         keep the editorial conversation attached to the work.
       </p>
@@ -20,10 +20,6 @@
       <div class="lp-hero-stage">
         <div class="lp-hero-doc-back" aria-hidden="true"></div>
         <div class="lp-hero-doc-front">
-          <div class="lp-hero-doc-tags">
-            <span class="lp-hero-doc-tag v">Draft v4</span>
-            <span class="lp-hero-doc-tag p">Private</span>
-          </div>
           <div class="lp-hero-doc-title">The architecture of dreams</div>
           <div class="lp-hero-doc-body">
             <p>
@@ -35,10 +31,7 @@
             </p>
             <p>Every dream has a room that changes when you look away.</p>
           </div>
-        </div>
-        <div class="lp-hero-callout">
-          <span class="dot"></span>
-          <span><strong>2 open proposals</strong> · 1 resolved</span>
+          <p class="lp-hero-doc-caption">Mid-revision — nothing here is published yet.</p>
         </div>
       </div>
     </div>
