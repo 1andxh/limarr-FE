@@ -11,7 +11,6 @@
           published until you decide it's ready.
         </div>
       </div>
-      <span class="lp-step-chip visibility">Private</span>
     </div>
     <div class="lp-step">
       <div class="lp-step-num">02</div>
@@ -22,7 +21,6 @@
           published version are always managed separately — readers only ever see what you choose.
         </div>
       </div>
-      <span class="lp-step-chip version">v3 → v4</span>
     </div>
     <div class="lp-step">
       <div class="lp-step-num">03</div>
@@ -33,11 +31,6 @@
           cannot publish directly. You stay in control.
         </div>
       </div>
-      <span class="lp-step-chip avatars">
-        <span style="background: var(--accent)">AK</span>
-        <span style="background: var(--accent)">TM</span>
-        <span style="background: var(--accent)">RO</span>
-      </span>
     </div>
     <div class="lp-step">
       <div class="lp-step-num">04</div>
@@ -48,7 +41,6 @@
           Accept it to fold it into your draft, or close it. Nothing changes without your say.
         </div>
       </div>
-      <span class="lp-step-chip diff">+1 −1 line</span>
     </div>
   </div>
 </section>
