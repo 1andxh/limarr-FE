@@ -2,6 +2,7 @@
   import { enhance } from '$app/forms';
   import type { Comment } from '$lib/types';
   import Avatar from '$components/ui/Avatar.svelte';
+  import Icon from '$components/ui/Icon.svelte';
 
   let {
     proposalId,
@@ -18,6 +19,8 @@
   const resolvedCount = $derived.by(
     () => comments.filter((comment: Comment) => comment.resolved).length
   );
+
+  let commentText = $state('');
 </script>
 
 <div class="comment-thread">
@@ -61,7 +64,7 @@
                 <input type="hidden" name="proposalId" value={proposalId} />
                 <input type="hidden" name="commentId" value={comment.id} />
                 <input type="hidden" name="resolved" value={String(!comment.resolved)} />
-                <button class="btn-sm btn-sm-ghost" type="submit"
+                <button class="comment-resolve" type="submit"
                   >{comment.resolved ? 'Unresolve' : 'Resolve'}</button
                 >
               </form>
@@ -80,12 +83,26 @@
         if (result.type === 'success' && result.data?.comment) {
           comments = [...comments, result.data.comment as Comment];
           formElement.reset();
+          commentText = '';
         }
       };
     }}
   >
     <input type="hidden" name="proposalId" value={proposalId} />
-    <input class="comment-input" name="text" maxlength="2000" placeholder="Add a comment..." />
-    <button class="btn secondary btn-quiet" type="submit">Post</button>
+    <input
+      class="comment-input"
+      name="text"
+      maxlength="2000"
+      placeholder="Add a comment..."
+      bind:value={commentText}
+    />
+    <button
+      class="comment-send"
+      type="submit"
+      aria-label="Post comment"
+      disabled={!commentText.trim()}
+    >
+      <Icon name="arrow" size={14} />
+    </button>
   </form>
 </div>
