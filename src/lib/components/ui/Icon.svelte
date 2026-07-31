@@ -10,7 +10,11 @@
     check: '<path d="M20 6 9 17l-5-5"/>',
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
-    arrow: '<path d="M5 12h14M13 5l7 7-7 7"/>'
+    arrow: '<path d="M5 12h14M13 5l7 7-7 7"/>',
+    edit: '<path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>',
+    'git-merge':
+      '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>',
+    minus: '<path d="M5 12h14"/>'
   };
 </script>
 
