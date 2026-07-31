@@ -32,11 +32,11 @@
         class="sidebar-doc shell-link"
         href={`/app/${doc.id}`}
       >
-        <span style="display: flex; align-items: center; gap: 8px">
+        <span class="sidebar-doc-row">
           <span class={`dot ${statusDot(doc)}`}></span>
-          {doc.title}
+          <span class="sidebar-doc-title">{doc.title}</span>
         </span>
-        <small>{doc.wordCount.toLocaleString()} words</small>
+        <small class="sidebar-doc-meta">{doc.wordCount.toLocaleString()} words</small>
       </a>
     {/each}
   </div>
