@@ -2004,7 +2004,13 @@ header {
   transition: all var(--transition-base);
 }
 .editor-body p {
-  margin-bottom: 1.2em;
+  margin: 0;
+  text-indent: 1.5em;
+}
+.editor-body p:first-child,
+.editor-body h1 + p,
+.editor-body h2 + p {
+  text-indent: 0;
 }
 .editor-body h1 {
   font-family: var(--font-sans);
