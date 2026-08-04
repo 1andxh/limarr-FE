@@ -1,4 +1,5 @@
 import { fail } from '@sveltejs/kit';
+import { ApiError } from '$api/client';
 import { getDocument } from '$api/documents';
 import {
   addComment,
@@ -30,7 +31,11 @@ export const actions = {
   accept: async ({ request, params, locals, fetch }) => {
     const data = await request.formData();
     const proposalId = String(data.get('proposalId'));
-    await updateProposalState(params.docId, proposalId, 'accepted', locals.accessToken, fetch);
+    try {
+      await updateProposalState(params.docId, proposalId, 'accepted', locals.accessToken, fetch);
+    } catch (err) {
+      if (!(err instanceof ApiError && err.status === 400)) throw err;
+    }
     await mergeProposal(params.docId, proposalId, locals.accessToken, fetch);
     return { accepted: true };
   },

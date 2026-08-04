@@ -1,5 +1,5 @@
 <script lang="ts">
-  let { form } = $props();
+  let { data, form } = $props();
 </script>
 
 <main class="auth-page">
@@ -25,6 +25,8 @@
       {#if form?.error}<p class="form-error">{form.error}</p>{/if}
       <button class="btn primary" type="submit">Log in</button>
     </form>
+    <div class="auth-divider">or</div>
+    <a class="btn secondary auth-google-btn" href={data.googleLoginUrl}>Sign in with Google</a>
     <p class="auth-alt-link"><a href="/register">Create an account →</a></p>
   </section>
 </main>

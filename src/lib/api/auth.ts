@@ -28,13 +28,12 @@ export async function register(email: string, password: string, name: string, fe
     return { user: { id: 'user-new', email, name }, refreshToken: 'mock-refresh-token' };
   }
 
-  const data = await apiFetch(
+  await apiFetch(
     '/api/auth/signup',
     { method: 'POST', body: JSON.stringify({ username: name, email, password }) },
     fetcher
   );
-  const user = await fetchMe(data.access_token, fetcher);
-  return { user, refreshToken: data.refresh_token as string };
+  return login(email, password, fetcher);
 }
 
 export async function refreshSession(refreshToken: string, fetcher = fetch) {

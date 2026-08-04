@@ -1,5 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
+import { env } from '$env/dynamic/private';
 import { register } from '$api/auth';
 
 const schema = z.object({
@@ -10,6 +11,7 @@ const schema = z.object({
 
 export const load = async ({ locals }) => {
   if (locals.user) throw redirect(303, '/app');
+  return { googleLoginUrl: `${env.API_BASE}/api/auth/google` };
 };
 
 export const actions = {
