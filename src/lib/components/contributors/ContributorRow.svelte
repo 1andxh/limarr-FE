@@ -21,7 +21,7 @@
 
 <div class="ct-row" role="row" style:opacity={revoked ? 0.35 : 1}>
   <div style="width: 32px" role="cell">
-    <Avatar initials={contributor.initials} color={contributor.color} label={contributor.name} />
+    <Avatar seed={contributor.id} label={contributor.name} />
   </div>
   <div class="ct-name" role="cell">{contributor.name}</div>
   <div class="ct-email" role="cell">{contributor.email}</div>
@@ -36,7 +36,7 @@
       {contributor.role === 'owner' ? 'Owner' : 'Active'}
     </span>
   </div>
-  <div role="cell" style="width: 80px">
+  <div role="cell" style="width: 110px">
     {#if contributor.role !== 'owner'}
       <form
         method="POST"
@@ -53,7 +53,7 @@
         }}
       >
         <input type="hidden" name="id" value={contributor.id} />
-        <button class="link-button" type="submit" disabled={revoking || revoked}>
+        <button class="btn-sm btn-sm-danger" type="submit" disabled={revoking || revoked}>
           {revoking ? 'Revoking…' : 'Revoke'}
         </button>
       </form>
