@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Contributor, Document, Version } from '$lib/types';
   import { relativeTime } from '$lib/utils/time';
+  import Avatar from '$components/ui/Avatar.svelte';
 
   let {
     document: doc,
@@ -69,9 +70,7 @@
     <div class="panel-card-body">
       {#each contributors as contributor (contributor.id)}
         <div class="contrib-entry">
-          <div class="mini-avatar" style="background: {contributor.color}">
-            {contributor.initials}
-          </div>
+          <Avatar seed={contributor.id} label={contributor.name} />
           <span style="font-family: var(--font-sans); font-size: 13px">{contributor.name}</span>
         </div>
       {/each}
