@@ -36,7 +36,7 @@
       <div class="ct-email" role="columnheader">Email</div>
       <div style="width: 140px; font-size: 10px" role="columnheader">Proposals</div>
       <div style="width: 80px; font-size: 10px" role="columnheader">Status</div>
-      <div style="width: 80px" role="columnheader" aria-hidden="true"></div>
+      <div style="width: 110px" role="columnheader" aria-hidden="true"></div>
     </div>
     {#each data.contributors as contributor (contributor.id)}
       <ContributorRow {contributor} />
