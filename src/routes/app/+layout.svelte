@@ -9,11 +9,7 @@
 <div class="app-layout">
   <AppHeader user={data.user} />
   <div class="app-main">
-    <AppSidebar
-      documents={data.documents}
-      activeDocId={data.activeDocId}
-      proposals={data.proposals}
-    />
+    <AppSidebar documents={data.documents} activeDocId={data.activeDocId} />
     <section class="app-content">
       {#if data.activeDocId}
         <AppTabs
