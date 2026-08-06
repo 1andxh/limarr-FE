@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import type { UserSummary } from '$lib/types';
-  import { initialsFromName, colorFromId } from '$lib/utils/avatar';
   import Avatar from '$components/ui/Avatar.svelte';
   import Icon from '$components/ui/Icon.svelte';
 
@@ -42,11 +41,7 @@
         aria-expanded={menuOpen}
         onclick={() => (menuOpen = !menuOpen)}
       >
-        <Avatar
-          initials={initialsFromName(user.name)}
-          color={colorFromId(user.id)}
-          label={user.name}
-        />
+        <Avatar seed={user.id} label={user.name} />
         <span class="account-trigger-caret"><Icon name="arrow" size={10} /></span>
       </button>
       {#if menuOpen}
