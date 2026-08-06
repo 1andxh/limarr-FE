@@ -35,11 +35,7 @@
   <div class="comment-list">
     {#each comments as comment (comment.id)}
       <article class:comment-resolved={comment.resolved} class="comment-item">
-        <Avatar
-          initials={comment.authorInitials}
-          color={comment.authorColor}
-          label={comment.authorName}
-        />
+        <Avatar seed={comment.authorId} label={comment.authorName} />
         <div class="comment-content">
           <div class="comment-header">
             <span class="comment-author">{comment.authorName}</span>
