@@ -13,11 +13,7 @@
     <p class="rd-card-excerpt">{article.excerpt}</p>
     <div class="rd-card-meta">
       <span class="rd-card-author">
-        <Avatar
-          initials={article.authorInitials}
-          color={article.authorColor}
-          label={article.authorName}
-        />
+        <Avatar seed={article.authorId} label={article.authorName} />
         {article.authorName}
       </span>
       <span class="rd-card-stat">{article.version}</span>
