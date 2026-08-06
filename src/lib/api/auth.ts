@@ -25,7 +25,11 @@ export async function login(email: string, password: string, fetcher = fetch) {
 
 export async function register(email: string, password: string, name: string, fetcher = fetch) {
   if (env.USE_MOCKS !== 'false') {
-    return { user: { id: 'user-new', email, name }, refreshToken: 'mock-refresh-token' };
+    return {
+      status: 'verified' as const,
+      user: { id: 'user-new', email, name },
+      refreshToken: 'mock-refresh-token'
+    };
   }
 
   await apiFetch(
@@ -33,7 +37,9 @@ export async function register(email: string, password: string, name: string, fe
     { method: 'POST', body: JSON.stringify({ username: name, email, password }) },
     fetcher
   );
-  return login(email, password, fetcher);
+  // The backend requires email verification before a new account can log in,
+  // so signup can't be chained straight into a session the way mocks allow.
+  return { status: 'needs-verification' as const };
 }
 
 export async function refreshSession(refreshToken: string, fetcher = fetch) {

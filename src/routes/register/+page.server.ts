@@ -1,6 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { env } from '$env/dynamic/private';
+import { ApiError } from '$api/client';
 import { register } from '$api/auth';
 
 const schema = z.object({
@@ -19,13 +20,22 @@ export const actions = {
     const raw = Object.fromEntries(await request.formData());
     const parsed = schema.safeParse(raw);
     if (!parsed.success) return fail(400, { error: 'Complete every field to register.' });
-    const session = await register(
-      parsed.data.email,
-      parsed.data.password,
-      parsed.data.name,
-      fetch
-    );
-    cookies.set('refresh_token', session.refreshToken, {
+
+    let result;
+    try {
+      result = await register(parsed.data.email, parsed.data.password, parsed.data.name, fetch);
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 409) {
+        return fail(409, { error: 'An account with that email already exists.' });
+      }
+      throw err;
+    }
+
+    if (result.status === 'needs-verification') {
+      return { needsVerification: true, email: parsed.data.email };
+    }
+
+    cookies.set('refresh_token', result.refreshToken, {
       httpOnly: true,
       secure: false,
       sameSite: 'strict',
