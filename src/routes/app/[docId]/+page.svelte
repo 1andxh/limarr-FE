@@ -2,12 +2,12 @@
   import EditorArea from '$components/editor/EditorArea.svelte';
   import EditorSidebar from '$components/editor/EditorSidebar.svelte';
 
-  let { data, form } = $props();
+  let { data } = $props();
 </script>
 
 <div class="panel editor-panel">
   <div class="editor-layout">
-    <EditorArea document={data.document} saved={Boolean(form?.saved)} />
+    <EditorArea document={data.document} />
     <EditorSidebar
       document={data.document}
       versions={data.versions}
