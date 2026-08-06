@@ -1,19 +1,10 @@
 <script lang="ts">
-  import type { Document, Proposal } from '$lib/types';
+  import type { Document } from '$lib/types';
 
-  let {
-    documents,
-    activeDocId,
-    proposals = []
-  } = $props<{
+  let { documents, activeDocId } = $props<{
     documents: Document[];
     activeDocId: string;
-    proposals?: Proposal[];
   }>();
-
-  const openCount = $derived.by(
-    () => proposals.filter((proposal: Proposal) => proposal.status === 'open').length
-  );
 
   function statusDot(doc: Document): string {
     if (doc.locked) return 'dot-locked';
@@ -39,9 +30,5 @@
         <small class="sidebar-doc-meta">{doc.wordCount.toLocaleString()} words</small>
       </a>
     {/each}
-  </div>
-  <div class="sidebar-section">
-    <div class="sidebar-label">Workspace</div>
-    <p id="side-proposal-count">{openCount} open proposal{openCount === 1 ? '' : 's'}</p>
   </div>
 </aside>
