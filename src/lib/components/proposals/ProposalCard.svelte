@@ -60,14 +60,12 @@
         <span class="diff-sep">/</span>
         <span class="diff-del">-{proposal.deletions}</span>
       </button>
-      {#if isOwnerReview}
-        <button class="proposal-comment-toggle" type="button" onclick={expandComments}>
-          <Icon name="message" size={13} />
-          {proposal.commentCount}
-          {#if proposal.resolvedCount}
-            · {proposal.resolvedCount} resolved{/if}
-        </button>
-      {/if}
+      <button class="proposal-comment-toggle" type="button" onclick={expandComments}>
+        <Icon name="message" size={13} />
+        {proposal.commentCount}
+        {#if proposal.resolvedCount}
+          · {proposal.resolvedCount} resolved{/if}
+      </button>
     </div>
     {#if diffExpanded}
       <InlineDiff lines={proposal.diff} />
@@ -95,13 +93,7 @@
         </button>
       </form>
     {:else}
-      <span class={`pill pill-${proposal.status}`}>{proposal.status}</span>
-      <button class="proposal-comment-toggle" type="button" onclick={expandComments}>
-        <Icon name="message" size={13} />
-        {proposal.commentCount}
-        {#if proposal.resolvedCount}
-          · {proposal.resolvedCount} resolved{/if}
-      </button>
+      <span class={`proposal-status-text ${proposal.status}`}>{proposal.status}</span>
     {/if}
   </div>
 </article>
