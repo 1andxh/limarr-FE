@@ -20,3 +20,4 @@ playwright-report
 .claude/settings.local.json
 LIVE.md
 THINKING.md
+mocks.md
