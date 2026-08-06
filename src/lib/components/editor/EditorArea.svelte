@@ -10,7 +10,7 @@
   import { relativeTime } from '$lib/utils/time';
   import type { Document } from '$lib/types';
 
-  let { document: doc, saved = false } = $props<{ document: Document; saved?: boolean }>();
+  let { document: doc } = $props<{ document: Document }>();
 
   function visibilityPill(visibility: Document['visibility']): string {
     if (visibility === 'public') return 'pill-published';
@@ -25,6 +25,17 @@
   let focusMode = $state(false);
   let wordCount = $state(0);
   let activeMarks = $state<Record<string, boolean>>({});
+
+  const isDirty = $derived(title !== doc.title || markdown !== doc.content);
+  const blockTypeLabel = $derived(
+    activeMarks.h1
+      ? 'Heading 1'
+      : activeMarks.h2
+        ? 'Heading 2'
+        : activeMarks.blockquote
+          ? 'Quote'
+          : 'Paragraph'
+  );
 
   function toggleFocus() {
     focusMode = !focusMode;
@@ -86,15 +97,15 @@
     <div class="doc-header-row">
       <input class="doc-title" name="title" bind:value={title} aria-label="Document title" />
       <div class="doc-header-actions">
-        {#if saved}<span class="pill pill-published">Saved</span>{/if}
-        <button class="btn secondary btn-quiet" type="submit">Save draft</button>
+        <button class="btn secondary btn-quiet" type="submit" disabled={!isDirty}>
+          Save draft
+        </button>
       </div>
     </div>
     <div class="doc-meta-row">
       <span class={`pill ${visibilityPill(doc.visibility)}`}>{doc.visibility}</span>
       {#if doc.locked}<span class="pill pill-locked">Locked</span>{/if}
       <div class="doc-stats">
-        <span>{wordCount.toLocaleString()} words</span>
         <span>Updated {relativeTime(doc.updatedAt)}</span>
       </div>
     </div>
@@ -108,23 +119,28 @@
         class:active={activeMarks.bold}
         type="button"
         aria-label="Bold"
-        onclick={() => editor?.chain().focus().toggleBold().run()}><strong>B</strong></button
+        onclick={() => editor?.chain().focus().toggleBold().run()}
       >
+        <Icon name="bold" size={14} />
+      </button>
       <button
         class="toolbar-btn"
         class:active={activeMarks.italic}
         type="button"
         aria-label="Italic"
-        onclick={() => editor?.chain().focus().toggleItalic().run()}><em>I</em></button
+        onclick={() => editor?.chain().focus().toggleItalic().run()}
       >
+        <Icon name="italic" size={14} />
+      </button>
       <button
         class="toolbar-btn"
         class:active={activeMarks.underline}
         type="button"
         aria-label="Underline"
-        style="text-decoration: underline"
-        onclick={() => editor?.chain().focus().toggleUnderline().run()}>U</button
+        onclick={() => editor?.chain().focus().toggleUnderline().run()}
       >
+        <Icon name="underline" size={14} />
+      </button>
       <div class="toolbar-sep"></div>
       <button
         class="toolbar-btn"
@@ -171,8 +187,14 @@
       >
         <Icon name="maximize" size={14} />
       </button>
-      <span class="editor-toolbar-wordcount">{wordCount.toLocaleString()} words</span>
     </div>
     <div bind:this={element} class="editor-body tiptap-host"></div>
+    <div class="editor-status-bar">
+      <span class="editor-status-save" class:dirty={isDirty}
+        >{isDirty ? 'Unsaved changes' : 'Saved'}</span
+      >
+      <span class="editor-status-block">{blockTypeLabel}</span>
+      <span class="editor-status-words">{wordCount.toLocaleString()} words</span>
+    </div>
   </div>
 </form>
