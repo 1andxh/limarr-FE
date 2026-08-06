@@ -50,13 +50,13 @@
         <span class="account-trigger-caret"><Icon name="arrow" size={10} /></span>
       </button>
       {#if menuOpen}
-        <div class="account-dropdown" role="menu">
+        <div class="account-dropdown">
           <div class="account-dropdown-identity">
             <div class="account-dropdown-name">{user.name}</div>
             <div class="account-dropdown-email">{user.email}</div>
           </div>
           <form method="POST" action="/login?/logout">
-            <button class="account-dropdown-item" type="submit" role="menuitem">Log out</button>
+            <button class="account-dropdown-item" type="submit">Log out</button>
           </form>
         </div>
       {/if}

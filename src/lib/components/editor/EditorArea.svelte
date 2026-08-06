@@ -81,6 +81,7 @@
 </div>
 
 <form class:focus-mode={focusMode} class="editor-form editor-wrap" method="POST" action="?/save">
+  <h1 class="sr-only">Editing: {title || 'Untitled document'}</h1>
   <div class="doc-header">
     <div class="doc-header-row">
       <input class="doc-title" name="title" bind:value={title} aria-label="Document title" />

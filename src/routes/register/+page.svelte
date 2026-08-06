@@ -25,7 +25,7 @@
         <label for="password">Password</label>
         <input id="password" name="password" type="password" minlength="8" required />
       </div>
-      {#if form?.error}<p class="form-error">{form.error}</p>{/if}
+      {#if form?.error}<p class="form-error" role="alert">{form.error}</p>{/if}
       <button class="btn primary" type="submit">Register</button>
     </form>
     <div class="auth-divider">or</div>

@@ -16,6 +16,8 @@
     <div class="rd-feed">
       {#each data.articles as article (article.id)}
         <ArticleCard {article} />
+      {:else}
+        <p class="rd-feed-empty">No articles match this filter yet — try a different tag.</p>
       {/each}
     </div>
     <ReaderCta />

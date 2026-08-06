@@ -62,5 +62,9 @@
         </button>
       </div>
     </div>
+  {:else}
+    <p class="version-table-empty">
+      No versions saved yet — create a snapshot to start the history.
+    </p>
   {/each}
 </div>

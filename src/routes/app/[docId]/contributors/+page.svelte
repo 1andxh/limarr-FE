@@ -1,40 +1,56 @@
 <script lang="ts">
+  import { enhance } from '$app/forms';
   import ContributorRow from '$components/contributors/ContributorRow.svelte';
 
   let { data, form } = $props();
+  let inviting = $state(false);
 </script>
 
 <div class="panel">
   <div class="panel-heading">
     <h1>Contributors</h1>
-    <form class="invite-form" method="POST" action="?/invite">
-      <input name="email" type="email" placeholder="name@example.com" required />
-      <button class="btn primary" type="submit">Invite</button>
+    <form
+      class="invite-form"
+      method="POST"
+      action="?/invite"
+      use:enhance={() => {
+        inviting = true;
+        return async ({ update }) => {
+          await update();
+          inviting = false;
+        };
+      }}
+    >
+      <label class="sr-only" for="invite-email">Email address</label>
+      <input id="invite-email" name="email" type="email" placeholder="name@example.com" required />
+      <button class="btn primary" type="submit" disabled={inviting}>
+        {inviting ? 'Inviting…' : 'Invite'}
+      </button>
     </form>
   </div>
-  {#if form?.error}<p class="form-error">{form.error}</p>{/if}
-  <div class="contrib-table">
-    <div class="ct-row head">
-      <div style="width: 32px"></div>
-      <div class="ct-name">Name</div>
-      <div class="ct-email">Email</div>
-      <div style="width: 140px; font-size: 10px">Proposals</div>
-      <div style="width: 80px; font-size: 10px">Status</div>
-      <div style="width: 80px"></div>
+  {#if form?.error}<p class="form-error" role="alert">{form.error}</p>{/if}
+  <div class="contrib-table" role="table">
+    <div class="ct-row head" role="row">
+      <div style="width: 32px" role="columnheader" aria-hidden="true"></div>
+      <div class="ct-name" role="columnheader">Name</div>
+      <div class="ct-email" role="columnheader">Email</div>
+      <div style="width: 140px; font-size: 10px" role="columnheader">Proposals</div>
+      <div style="width: 80px; font-size: 10px" role="columnheader">Status</div>
+      <div style="width: 80px" role="columnheader" aria-hidden="true"></div>
     </div>
     {#each data.contributors as contributor (contributor.id)}
       <ContributorRow {contributor} />
+    {:else}
+      <div role="row">
+        <div class="contrib-empty" role="cell">
+          No contributors yet — invite someone above to get started.
+        </div>
+      </div>
     {/each}
   </div>
-  <div
-    style="margin-top: 20px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 20px"
-  >
-    <div
-      style="font-family: var(--font-sans); font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--ink)"
-    >
-      Contributor permissions
-    </div>
-    <div style="font-size: 13px; color: var(--ink-muted); line-height: 1.6">
+  <div class="contrib-permissions">
+    <div class="contrib-permissions-title">Contributor permissions</div>
+    <div class="contrib-permissions-body">
       Contributors can <strong>propose changes</strong> but cannot publish versions directly. All proposals
       require your explicit acceptance before they are merged into the draft. You can revoke access at
       any time.

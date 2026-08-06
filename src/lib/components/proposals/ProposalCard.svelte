@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { enhance } from '$app/forms';
   import type { Comment, Proposal } from '$lib/types';
   import Icon from '$components/ui/Icon.svelte';
   import InlineDiff from './InlineDiff.svelte';
@@ -15,6 +16,15 @@
   let commentsExpanded = $state(false);
   let loading = $state(false);
   let comments = $state<Comment[] | null>(null);
+  let deciding = $state(false);
+
+  function withPending() {
+    deciding = true;
+    return async ({ update }: { update: () => Promise<void> }) => {
+      await update();
+      deciding = false;
+    };
+  }
 
   const isOwnerReview = $derived(proposal.status === 'open' && currentUserId === ownerId);
 
@@ -72,16 +82,20 @@
   </div>
   <div class="proposal-actions">
     {#if isOwnerReview}
-      <form method="POST" action="?/accept">
+      <form method="POST" action="?/accept" use:enhance={withPending}>
         <input type="hidden" name="proposalId" value={proposal.id} />
-        <button class="btn-proposal btn-proposal-accept" type="submit">Accept</button>
+        <button class="btn-proposal btn-proposal-accept" type="submit" disabled={deciding}>
+          {deciding ? 'Working…' : 'Accept'}
+        </button>
       </form>
-      <form method="POST" action="?/reject">
+      <form method="POST" action="?/reject" use:enhance={withPending}>
         <input type="hidden" name="proposalId" value={proposal.id} />
-        <button class="btn-proposal btn-proposal-reject" type="submit">Reject</button>
+        <button class="btn-proposal btn-proposal-reject" type="submit" disabled={deciding}>
+          {deciding ? 'Working…' : 'Reject'}
+        </button>
       </form>
     {:else}
-      <span class={`proposal-status-text ${proposal.status}`}>{proposal.status}</span>
+      <span class={`pill pill-${proposal.status}`}>{proposal.status}</span>
       <button class="proposal-comment-toggle" type="button" onclick={expandComments}>
         <Icon name="message" size={13} />
         {proposal.commentCount}
