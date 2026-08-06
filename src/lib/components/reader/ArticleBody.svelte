@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import type { PublicArticle } from '$lib/types';
   import { estimateReadTime, relativeTime } from '$lib/utils/time';
+  import Avatar from '$components/ui/Avatar.svelte';
 
   let { article, contentHtml } = $props<{ article: PublicArticle; contentHtml: string }>();
   let fontSize = $state(1);
@@ -67,17 +68,10 @@
     </div>
   </div>
 
-  <div class="rd-article-meta">
-    <span class="pill pill-published">{article.tag}</span>
-    <span class="rd-article-version-badge">{article.version} · published</span>
-  </div>
-
   <h1 class="rd-article-title">{article.title}</h1>
 
   <div class="rd-article-byline">
-    <div class="rd-article-av" style="background: {article.authorColor}">
-      {article.authorInitials}
-    </div>
+    <Avatar seed={article.authorId} label={article.authorName} />
     <div>
       <div class="rd-article-author-name">{article.authorName}</div>
       <div class="rd-article-date">{relativeTime(article.publishedAt)}</div>
@@ -92,7 +86,6 @@
 
   <div class="rd-article-footer">
     <span class="rd-article-footer-note">{article.wordCount.toLocaleString()} words</span>
-    <span class="rd-article-footer-note">Published via Limarr</span>
-    <a class="btn btn-accent shell-link" href="/register">Write on Limarr →</a>
+    <a class="rd-article-cta-link" href="/register">Write on Limarr →</a>
   </div>
 </div>
