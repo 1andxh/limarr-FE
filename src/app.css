@@ -3069,11 +3069,13 @@ header {
     display: none;
   }
 
-  .lp-nav {
+  .lp-nav,
+  .rd-nav {
     padding: 0 20px;
     height: 56px;
   }
-  .lp-nav-links {
+  .lp-nav-links,
+  .rd-nav-links {
     display: none;
   }
 
