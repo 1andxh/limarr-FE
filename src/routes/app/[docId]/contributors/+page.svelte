@@ -1,6 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import ContributorRow from '$components/contributors/ContributorRow.svelte';
+  import { toasts } from '$stores/toast';
 
   let { data, form } = $props();
   let inviting = $state(false);
@@ -13,11 +14,15 @@
       class="invite-form"
       method="POST"
       action="?/invite"
-      use:enhance={() => {
+      use:enhance={({ formElement }) => {
         inviting = true;
-        return async ({ update }) => {
-          await update();
+        return async ({ result, update }) => {
           inviting = false;
+          if (result.type === 'success' && result.data?.invited) {
+            toasts.push(`Invitation sent to ${result.data.email}`, 'success');
+            formElement.reset();
+          }
+          await update();
         };
       }}
     >

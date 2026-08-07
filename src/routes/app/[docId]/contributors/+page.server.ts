@@ -30,12 +30,19 @@ export const actions = {
     if (!email.includes('@')) return fail(400, { error: 'Enter a valid email.' });
 
     try {
-      return {
-        contributor: await inviteContributor(params.docId, email, locals.accessToken, fetch)
-      };
+      const { message, email: invitedEmail } = await inviteContributor(
+        params.docId,
+        email,
+        locals.accessToken,
+        fetch
+      );
+      return { invited: true, message, email: invitedEmail };
     } catch (err) {
       if (err instanceof ApiError && err.status === 404) {
         return fail(400, { error: 'No account found with that email.' });
+      }
+      if (err instanceof ApiError && err.status === 409) {
+        return fail(409, { error: 'This person is already a contributor.' });
       }
       throw err;
     }
