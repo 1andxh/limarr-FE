@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { env } from '$env/dynamic/private';
 import { ApiError } from '$api/client';
 import { register } from '$api/auth';
+import { setAccessTokenCookie, setRefreshTokenCookie } from '$lib/server/authCookie';
 
 const schema = z.object({
   name: z.string().min(2),
@@ -35,13 +36,8 @@ export const actions = {
       return { needsVerification: true, email: parsed.data.email };
     }
 
-    cookies.set('refresh_token', result.refreshToken, {
-      httpOnly: true,
-      secure: false,
-      sameSite: 'strict',
-      path: '/',
-      maxAge: 60 * 60 * 24 * 30
-    });
+    setAccessTokenCookie(cookies, result.accessToken);
+    setRefreshTokenCookie(cookies, result.refreshToken);
     throw redirect(303, '/app');
   }
 };

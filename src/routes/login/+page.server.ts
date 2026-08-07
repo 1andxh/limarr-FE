@@ -2,6 +2,11 @@ import { fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { env } from '$env/dynamic/private';
 import { login } from '$api/auth';
+import {
+  clearAuthCookies,
+  setAccessTokenCookie,
+  setRefreshTokenCookie
+} from '$lib/server/authCookie';
 import { safeRedirectPath } from '$lib/utils/redirect';
 
 const schema = z.object({
@@ -25,13 +30,8 @@ export const actions = {
 
     try {
       const session = await login(parsed.data.email, parsed.data.password, fetch);
-      cookies.set('refresh_token', session.refreshToken, {
-        httpOnly: true,
-        secure: false,
-        sameSite: 'strict',
-        path: '/',
-        maxAge: 60 * 60 * 24 * 30
-      });
+      setAccessTokenCookie(cookies, session.accessToken);
+      setRefreshTokenCookie(cookies, session.refreshToken);
     } catch {
       return fail(401, { error: 'Invalid email or password.' });
     }
@@ -45,7 +45,7 @@ export const actions = {
     throw redirect(303, safeRedirectPath(redirectTo));
   },
   logout: async ({ cookies }) => {
-    cookies.delete('refresh_token', { path: '/' });
+    clearAuthCookies(cookies);
     throw redirect(303, '/');
   }
 };

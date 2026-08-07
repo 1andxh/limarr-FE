@@ -1,20 +1,40 @@
 import type { Handle } from '@sveltejs/kit';
-import { refreshSession } from '$api/auth';
+import { fetchMe, refreshSession } from '$api/auth';
+import {
+  clearAuthCookies,
+  setAccessTokenCookie,
+  setRefreshTokenCookie
+} from '$lib/server/authCookie';
 
 export const handle: Handle = async ({ event, resolve }) => {
-  const refreshToken = event.cookies.get('refresh_token');
+  const accessToken = event.cookies.get('access_token');
+  let authenticated = false;
 
-  if (refreshToken) {
+  if (accessToken) {
     try {
+      event.locals.user = await fetchMe(accessToken, event.fetch);
+      event.locals.accessToken = accessToken;
+      authenticated = true;
+    } catch {
+      // Cached access token didn't work (expired server-side, revoked,
+      // etc) -- fall through and try a full refresh below instead of
+      // failing outright.
+    }
+  }
+
+  if (!authenticated) {
+    const refreshToken = event.cookies.get('refresh_token');
+    if (refreshToken) {
       const session = await refreshSession(refreshToken, event.fetch);
       if (session) {
         event.locals.accessToken = session.accessToken;
         event.locals.user = session.user;
+        setAccessTokenCookie(event.cookies, session.accessToken);
+        setRefreshTokenCookie(event.cookies, session.refreshToken);
       } else {
-        event.cookies.delete('refresh_token', { path: '/' });
+        clearAuthCookies(event.cookies);
+        event.locals.user = null;
       }
-    } catch {
-      event.locals.user = null;
     }
   }
 
