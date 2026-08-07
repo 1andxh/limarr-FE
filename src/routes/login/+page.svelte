@@ -14,6 +14,7 @@
     <h1>Log in</h1>
     <p>Return to your writing workspace.</p>
     <form class="form-stack" method="POST" action="?/login">
+      <input type="hidden" name="redirectTo" value={data.redirectTo ?? ''} />
       <div class="field">
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required />

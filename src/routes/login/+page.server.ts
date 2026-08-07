@@ -9,13 +9,16 @@ const schema = z.object({
   password: z.string().min(8)
 });
 
-export const load = async ({ locals }) => {
+export const load = async ({ locals, url }) => {
   if (locals.user) throw redirect(303, '/app');
-  return { googleLoginUrl: `${env.API_BASE}/api/auth/google` };
+  return {
+    googleLoginUrl: `${env.API_BASE}/api/auth/google`,
+    redirectTo: url.searchParams.get('redirectTo')
+  };
 };
 
 export const actions = {
-  login: async ({ request, cookies, url, fetch }) => {
+  login: async ({ request, cookies, fetch }) => {
     const raw = Object.fromEntries(await request.formData());
     const parsed = schema.safeParse(raw);
     if (!parsed.success) return fail(400, { error: 'Enter a valid email and password.' });
@@ -33,7 +36,13 @@ export const actions = {
       return fail(401, { error: 'Invalid email or password.' });
     }
 
-    throw redirect(303, safeRedirectPath(url.searchParams.get('redirectTo')));
+    // The form's action="?/login" shorthand resolves as a relative URL
+    // against the current page, which replaces (drops) any existing query
+    // string -- so redirectTo never survives on the request URL itself.
+    // Carrying it as a hidden form field instead means it comes back in
+    // the POST body, which isn't affected by that URL resolution.
+    const redirectTo = typeof raw.redirectTo === 'string' ? raw.redirectTo : null;
+    throw redirect(303, safeRedirectPath(redirectTo));
   },
   logout: async ({ cookies }) => {
     cookies.delete('refresh_token', { path: '/' });
