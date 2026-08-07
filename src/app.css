@@ -1167,17 +1167,6 @@ html.dark .lp-hero-doc-front:hover {
   overflow: hidden;
   border-top: 1px solid var(--border);
 }
-.lp-cta-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 700px;
-  height: 350px;
-  background: radial-gradient(ellipse at top, rgba(224, 36, 94, 0.18) 0%, transparent 70%);
-  pointer-events: none;
-}
 .lp-cta-inner {
   position: relative;
   max-width: 720px;
