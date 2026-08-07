@@ -282,3 +282,10 @@ export const versionDiff: VersionDiff = {
   deletions: 6,
   lines: diffLines
 };
+
+export const mockInvite = {
+  documentId: documents[0].id,
+  documentTitle: documents[0].title,
+  inviterName: mockUser.name,
+  inviteeEmail: 'tunde@example.com'
+};

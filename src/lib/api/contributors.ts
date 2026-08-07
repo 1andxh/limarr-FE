@@ -2,7 +2,16 @@ import { env } from '$env/dynamic/private';
 import { colorFromId, initialsFromName } from '$lib/utils/avatar';
 import type { Contributor } from '$lib/types';
 import { apiFetch } from './client';
-import { contributors as mockContributors } from './mock';
+import { contributors as mockContributors, mockInvite } from './mock';
+
+export type InviteSent = { message: string; email: string };
+
+export type InvitePreview = {
+  documentId: string;
+  documentTitle: string;
+  inviterName: string;
+  inviteeEmail: string;
+};
 
 function toContributor(data: {
   id: string;
@@ -24,6 +33,20 @@ function toContributor(data: {
   };
 }
 
+function toInvitePreview(data: {
+  document_id: string;
+  document_title: string;
+  inviter_name: string;
+  invitee_email: string;
+}): InvitePreview {
+  return {
+    documentId: data.document_id,
+    documentTitle: data.document_title,
+    inviterName: data.inviter_name,
+    inviteeEmail: data.invitee_email
+  };
+}
+
 export async function listContributors(
   docId: string,
   accessToken?: string,
@@ -40,8 +63,36 @@ export async function inviteContributor(
   email: string,
   accessToken?: string,
   fetcher = fetch
+): Promise<InviteSent> {
+  if (env.USE_MOCKS !== 'false') {
+    return { message: 'Invitation sent', email };
+  }
+
+  return apiFetch(
+    `/api/documents/${docId}/contributors`,
+    { method: 'POST', accessToken, body: JSON.stringify({ email }) },
+    fetcher
+  );
+}
+
+export async function previewInvitation(
+  token: string,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<InvitePreview> {
+  if (env.USE_MOCKS !== 'false') return mockInvite;
+
+  const data = await apiFetch(`/api/invitations/${token}`, { accessToken }, fetcher);
+  return toInvitePreview(data);
+}
+
+export async function acceptInvitation(
+  token: string,
+  accessToken?: string,
+  fetcher = fetch
 ): Promise<Contributor> {
   if (env.USE_MOCKS !== 'false') {
+    const { inviteeEmail: email } = mockInvite;
     const name = email.split('@')[0].replace(/[._-]+/g, ' ');
     const id = `user-${email}`;
     const contributor: Contributor = {
@@ -58,8 +109,8 @@ export async function inviteContributor(
   }
 
   const data = await apiFetch(
-    `/api/documents/${docId}/contributors`,
-    { method: 'POST', accessToken, body: JSON.stringify({ email }) },
+    `/api/invitations/${token}/accept`,
+    { method: 'POST', accessToken },
     fetcher
   );
   return toContributor(data);
