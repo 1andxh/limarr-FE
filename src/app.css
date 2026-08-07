@@ -589,6 +589,11 @@ body {
   border: 1px solid var(--ink-muted);
   color: var(--ink-muted);
 }
+.pill-archived {
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border);
+  color: var(--ink-muted);
+}
 
 /* ─── 4. LANDING PAGE ─── */
 
@@ -1908,6 +1913,12 @@ header {
   display: flex;
   align-items: center;
   gap: 5px;
+}
+.doc-readonly-note {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin: 0;
 }
 
 .editor-wrap {
@@ -3988,6 +3999,95 @@ header {
 .account-dropdown-item:hover {
   background: var(--bg-elevated);
   color: var(--danger);
+}
+
+.doc-actions-menu {
+  position: relative;
+}
+.doc-actions-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 180px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  z-index: 70;
+  animation: fadeInUp 0.15s ease forwards;
+}
+.doc-actions-dropdown-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    color var(--transition-fast);
+}
+.doc-actions-dropdown-item:hover {
+  background: var(--bg-elevated);
+}
+.doc-actions-dropdown-item-danger {
+  color: var(--danger);
+}
+.doc-actions-dropdown-item-danger:hover {
+  background: var(--danger-light);
+}
+.doc-actions-dropdown-sep {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 4px 0;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-panel {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-width: 420px;
+  width: 100%;
+  padding: 24px;
+  animation: fadeInUp 0.15s ease forwards;
+}
+.modal-title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+.modal-body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .app-sidebar {

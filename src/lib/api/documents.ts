@@ -24,6 +24,7 @@ function toDocument(data: {
     updatedAt: data.updated_at,
     wordCount: data.word_count,
     locked: data.state === 'locked',
+    archived: data.state === 'archived',
     draftVersionId: data.draft_version_id,
     publishedVersionId: data.published_version_id
   };
@@ -67,6 +68,7 @@ export async function createDocument(
       updatedAt: new Date().toISOString(),
       wordCount: 0,
       locked: false,
+      archived: false,
       draftVersionId: null,
       publishedVersionId: null
     };
@@ -99,4 +101,74 @@ export async function renameDocument(
     { method: 'PATCH', accessToken, body: JSON.stringify({ title }) },
     fetcher
   );
+}
+
+export async function archiveDocument(
+  id: string,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<void> {
+  if (env.USE_MOCKS !== 'false') {
+    const doc = mockDocuments.find((item) => item.id === id);
+    if (doc) doc.archived = true;
+    return;
+  }
+
+  await apiFetch(`/api/documents/${id}/archive`, { method: 'POST', accessToken }, fetcher);
+}
+
+export async function unarchiveDocument(
+  id: string,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<void> {
+  if (env.USE_MOCKS !== 'false') {
+    const doc = mockDocuments.find((item) => item.id === id);
+    if (doc) doc.archived = false;
+    return;
+  }
+
+  await apiFetch(`/api/documents/${id}/unarchive`, { method: 'POST', accessToken }, fetcher);
+}
+
+export async function lockDocument(
+  id: string,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<void> {
+  if (env.USE_MOCKS !== 'false') {
+    const doc = mockDocuments.find((item) => item.id === id);
+    if (doc) doc.locked = true;
+    return;
+  }
+
+  await apiFetch(`/api/documents/${id}/lock`, { method: 'POST', accessToken }, fetcher);
+}
+
+export async function unlockDocument(
+  id: string,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<void> {
+  if (env.USE_MOCKS !== 'false') {
+    const doc = mockDocuments.find((item) => item.id === id);
+    if (doc) doc.locked = false;
+    return;
+  }
+
+  await apiFetch(`/api/documents/${id}/unlock`, { method: 'POST', accessToken }, fetcher);
+}
+
+export async function deleteDocument(
+  id: string,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<void> {
+  if (env.USE_MOCKS !== 'false') {
+    const index = mockDocuments.findIndex((item) => item.id === id);
+    if (index !== -1) mockDocuments.splice(index, 1);
+    return;
+  }
+
+  await apiFetch(`/api/documents/${id}`, { method: 'DELETE', accessToken }, fetcher);
 }

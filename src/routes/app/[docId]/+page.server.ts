@@ -1,15 +1,39 @@
-import { fail } from '@sveltejs/kit';
-import { getDocument, renameDocument } from '$api/documents';
+import { fail, redirect } from '@sveltejs/kit';
+import { ApiError, orEmptyOnApiError } from '$api/client';
+import {
+  archiveDocument,
+  deleteDocument,
+  getDocument,
+  lockDocument,
+  renameDocument,
+  unarchiveDocument,
+  unlockDocument
+} from '$api/documents';
 import { createVersion, listVersions, publishVersion } from '$api/versions';
 import { listContributors } from '$api/contributors';
 import { listProposals } from '$api/proposals';
+
+async function runDocumentAction(action: () => Promise<void>) {
+  try {
+    await action();
+    return null;
+  } catch (err) {
+    if (err instanceof ApiError) {
+      return fail(err.status, {
+        error:
+          'That action could not be completed. The document may be in a different state than shown — try reloading.'
+      });
+    }
+    throw err;
+  }
+}
 
 export const load = async ({ params, locals, fetch }) => {
   const [document, versions, contributors, proposals] = await Promise.all([
     getDocument(params.docId, locals.accessToken, fetch),
     listVersions(params.docId, locals.accessToken, fetch),
-    listContributors(params.docId, locals.accessToken, fetch),
-    listProposals(params.docId, locals.accessToken, fetch)
+    orEmptyOnApiError(listContributors(params.docId, locals.accessToken, fetch)),
+    orEmptyOnApiError(listProposals(params.docId, locals.accessToken, fetch))
   ]);
   return {
     document,
@@ -39,5 +63,36 @@ export const actions = {
 
     await publishVersion(params.docId, versionId, locals.accessToken, fetch);
     return { published: true };
+  },
+  archive: async ({ params, locals, fetch }) => {
+    const failure = await runDocumentAction(() =>
+      archiveDocument(params.docId, locals.accessToken, fetch)
+    );
+    return failure ?? { archived: true };
+  },
+  unarchive: async ({ params, locals, fetch }) => {
+    const failure = await runDocumentAction(() =>
+      unarchiveDocument(params.docId, locals.accessToken, fetch)
+    );
+    return failure ?? { unarchived: true };
+  },
+  lock: async ({ params, locals, fetch }) => {
+    const failure = await runDocumentAction(() =>
+      lockDocument(params.docId, locals.accessToken, fetch)
+    );
+    return failure ?? { locked: true };
+  },
+  unlock: async ({ params, locals, fetch }) => {
+    const failure = await runDocumentAction(() =>
+      unlockDocument(params.docId, locals.accessToken, fetch)
+    );
+    return failure ?? { unlocked: true };
+  },
+  delete: async ({ params, locals, fetch }) => {
+    const failure = await runDocumentAction(() =>
+      deleteDocument(params.docId, locals.accessToken, fetch)
+    );
+    if (failure) return failure;
+    throw redirect(303, '/app');
   }
 };

@@ -42,7 +42,7 @@
           class="btn btn-accent"
           style="width: 100%; justify-content: center"
           type="submit"
-          disabled={!doc.draftVersionId}
+          disabled={!doc.draftVersionId || doc.archived}
         >
           Publish snapshot
         </button>

@@ -7,6 +7,7 @@
   import Underline from '@tiptap/extension-underline';
   import { Markdown } from 'tiptap-markdown';
   import Icon from '$components/ui/Icon.svelte';
+  import DocumentActionsMenu from '$components/editor/DocumentActionsMenu.svelte';
   import { relativeTime } from '$lib/utils/time';
   import type { Document } from '$lib/types';
 
@@ -27,6 +28,10 @@
   let activeMarks = $state<Record<string, boolean>>({});
 
   const isDirty = $derived(title !== doc.title || markdown !== doc.content);
+  const isEditable = $derived(!doc.locked && !doc.archived);
+  const readOnlyReason = $derived(
+    doc.archived ? 'Archived — unarchive to edit.' : doc.locked ? 'Locked — unlock to edit.' : ''
+  );
   const blockTypeLabel = $derived(
     activeMarks.h1
       ? 'Heading 1'
@@ -97,18 +102,21 @@
     <div class="doc-header-row">
       <input class="doc-title" name="title" bind:value={title} aria-label="Document title" />
       <div class="doc-header-actions">
-        <button class="btn secondary btn-quiet" type="submit" disabled={!isDirty}>
+        <button class="btn secondary btn-quiet" type="submit" disabled={!isDirty || !isEditable}>
           Save draft
         </button>
+        <DocumentActionsMenu document={doc} />
       </div>
     </div>
     <div class="doc-meta-row">
       <span class={`pill ${visibilityPill(doc.visibility)}`}>{doc.visibility}</span>
       {#if doc.locked}<span class="pill pill-locked">Locked</span>{/if}
+      {#if doc.archived}<span class="pill pill-archived">Archived</span>{/if}
       <div class="doc-stats">
         <span>Updated {relativeTime(doc.updatedAt)}</span>
       </div>
     </div>
+    {#if readOnlyReason}<p class="doc-readonly-note">{readOnlyReason}</p>{/if}
   </div>
 
   <input type="hidden" name="content" value={markdown} />

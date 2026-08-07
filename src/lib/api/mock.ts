@@ -33,6 +33,7 @@ export const documents: Document[] = [
     updatedAt: hoursAgo(3),
     wordCount: 1560,
     locked: false,
+    archived: false,
     draftVersionId: null,
     publishedVersionId: 'v4'
   },
@@ -46,6 +47,7 @@ export const documents: Document[] = [
     updatedAt: daysAgo(2),
     wordCount: 920,
     locked: false,
+    archived: false,
     draftVersionId: null,
     publishedVersionId: null
   }

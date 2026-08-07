@@ -17,6 +17,7 @@ export type Document = {
   updatedAt: string;
   wordCount: number;
   locked: boolean;
+  archived: boolean;
   draftVersionId: string | null;
   publishedVersionId: string | null;
 };
