@@ -3074,8 +3074,7 @@ header {
     padding: 0 20px;
     height: 56px;
   }
-  .lp-nav-links,
-  .rd-nav-links {
+  .lp-nav-links {
     display: none;
   }
 
