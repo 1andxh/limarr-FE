@@ -68,7 +68,12 @@
     markdown = doc.content;
     editor = new Editor({
       element,
-      extensions: [StarterKit, Underline, Markdown, CharacterCount],
+      extensions: [
+        StarterKit.configure({ code: false, codeBlock: false }),
+        Underline,
+        Markdown,
+        CharacterCount
+      ],
       content: doc.content,
       onUpdate: syncEditorState,
       onSelectionUpdate: syncEditorState
@@ -166,9 +171,9 @@
       >
       <button
         class="toolbar-btn"
-        class:active={activeMarks.paragraph}
         type="button"
         aria-label="Paragraph"
+        disabled={activeMarks.paragraph}
         onclick={() => editor?.chain().focus().setParagraph().run()}>¶</button
       >
       <div class="toolbar-sep"></div>

@@ -7,7 +7,9 @@
 
 <div class="panel editor-panel">
   <div class="editor-layout">
-    <EditorArea document={data.document} />
+    {#key data.document.id}
+      <EditorArea document={data.document} />
+    {/key}
     <EditorSidebar
       document={data.document}
       versions={data.versions}

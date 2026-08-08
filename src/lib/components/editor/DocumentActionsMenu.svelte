@@ -118,13 +118,14 @@
               : 'That action could not be completed.';
           toasts.push(message, 'danger');
         } else if (result.type === 'redirect') {
+          deleteModalOpen = false;
           toasts.push('Document deleted', 'success');
         }
         await update();
       };
     }}
   >
-    <button class="btn-danger" type="submit" disabled={deleting}>
+    <button class="btn btn-danger" type="submit" disabled={deleting}>
       {deleting ? 'Deleting…' : 'Delete document'}
     </button>
   </form>

@@ -62,6 +62,11 @@
           </div>
         </div>
       {/each}
+      <a
+        class="btn-sm btn-sm-ghost shell-link"
+        style="width: 100%; text-align: center; justify-content: center; margin-top: 8px"
+        href={`/app/${docId}/versions`}>View all versions →</a
+      >
     </div>
   </div>
 

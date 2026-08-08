@@ -37,6 +37,16 @@ export async function listDocuments(accessToken?: string, fetcher = fetch): Prom
   return data.map(toDocument);
 }
 
+export async function listArchivedDocuments(
+  accessToken?: string,
+  fetcher = fetch
+): Promise<Document[]> {
+  if (env.USE_MOCKS !== 'false') return mockDocuments.filter((doc) => doc.archived);
+
+  const data = await apiFetch('/api/documents/archive', { accessToken }, fetcher);
+  return data.map(toDocument);
+}
+
 export async function getDocument(
   id: string,
   accessToken?: string,
