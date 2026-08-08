@@ -4,7 +4,13 @@
   import { estimateReadTime, relativeTime } from '$lib/utils/time';
   import Avatar from '$components/ui/Avatar.svelte';
 
-  let { article, contentHtml } = $props<{ article: PublicArticle; contentHtml: string }>();
+  let { article, contentHtml, loggedIn, viewerIsAuthor, form } = $props<{
+    article: PublicArticle;
+    contentHtml: string;
+    loggedIn: boolean;
+    viewerIsAuthor: boolean;
+    form?: { requested?: boolean; error?: string } | null;
+  }>();
   let fontSize = $state(1);
   let progress = $state(0);
   let headings = $state<{ id: string; text: string; level: string }[]>([]);
@@ -86,6 +92,31 @@
 
   <div class="rd-article-footer">
     <span class="rd-article-footer-note">{article.wordCount.toLocaleString()} words</span>
-    <a class="rd-article-cta-link" href="/register">Write on Limarr →</a>
   </div>
+
+  {#if !viewerIsAuthor}
+    <div class="rd-collaborate">
+      {#if form?.requested}
+        <p class="rd-collaborate-sent">Request sent — {article.authorName} will review it.</p>
+      {:else if loggedIn}
+        <form class="form-stack" method="POST" action="?/requestCollaboration">
+          <div class="field">
+            <label for="collab-message">Want to help edit this piece?</label>
+            <textarea
+              id="collab-message"
+              name="message"
+              placeholder="Add a short note (optional)"
+              rows="2"
+            ></textarea>
+          </div>
+          {#if form?.error}<p class="form-error" role="alert">{form.error}</p>{/if}
+          <button class="btn-sm btn-sm-ghost" type="submit">Request to collaborate</button>
+        </form>
+      {:else}
+        <a class="rd-article-cta-link" href={`/login?redirectTo=/read/${article.id}`}>
+          Log in to request to collaborate →
+        </a>
+      {/if}
+    </div>
+  {/if}
 </div>

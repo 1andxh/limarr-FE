@@ -1618,6 +1618,19 @@ html.dark .rd-nav {
   color: var(--ink);
   transition: font-size var(--transition-base);
 }
+.rd-article-body pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.rd-article-body code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
 .rd-article-body.fs-14 {
   font-size: 14px;
 }
@@ -1677,14 +1690,23 @@ html.dark .rd-nav {
 .rd-article-cta-link {
   font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
+  font-weight: 500;
+  color: var(--ink-muted);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 .rd-article-cta-link:hover {
-  color: var(--accent-dark);
+  color: var(--ink);
   text-decoration: underline;
+}
+.rd-collaborate {
+  margin-top: 20px;
+  max-width: 420px;
+}
+.rd-collaborate-sent {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
 /* ─── 6. APP SHELL ─── */
@@ -3634,6 +3656,7 @@ header {
   --success: #4ade80;
   --danger: #f87171;
   --danger-light: #3a1420;
+  --diff-add-bg: #1a2e28;
   /* Alias tokens only re-resolve their var() reference if redeclared at the
      same scope as the override above — otherwise they stay frozen to
      :root's light-mode value. Redeclare them here so app-shell rules
@@ -4133,7 +4156,7 @@ header {
 .sidebar-doc-title {
   font-family: var(--font-sans);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -4187,8 +4210,7 @@ header {
   font-weight: 700;
 }
 
-.editor-sidebar,
-.diff-panel {
+.editor-sidebar {
   border: 1px solid var(--line);
   border-radius: 3px;
   background: var(--paper);
@@ -4216,10 +4238,6 @@ header {
 .segmented button.active {
   background: var(--accent);
   color: white;
-}
-
-.diff-panel {
-  padding: 18px;
 }
 
 .invite-form {
