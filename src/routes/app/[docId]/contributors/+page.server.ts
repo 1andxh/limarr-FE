@@ -1,12 +1,20 @@
 import { fail } from '@sveltejs/kit';
 import { ApiError } from '$api/client';
-import { inviteContributor, listContributors, revokeContributor } from '$api/contributors';
+import {
+  approveContributionRequest,
+  declineContributionRequest,
+  inviteContributor,
+  listContributionRequests,
+  listContributors,
+  revokeContributor
+} from '$api/contributors';
 import { listProposals } from '$api/proposals';
 
 export const load = async ({ params, locals, fetch }) => {
-  const [contributors, proposals] = await Promise.all([
+  const [contributors, proposals, requests] = await Promise.all([
     listContributors(params.docId, locals.accessToken, fetch),
-    listProposals(params.docId, locals.accessToken, fetch)
+    listProposals(params.docId, locals.accessToken, fetch),
+    listContributionRequests(params.docId, locals.accessToken, fetch)
   ]);
   const proposalCounts = new Map<string, { open: number; merged: number }>();
   for (const proposal of proposals) {
@@ -19,7 +27,8 @@ export const load = async ({ params, locals, fetch }) => {
     contributors: contributors.map((contributor) => ({
       ...contributor,
       proposalCounts: proposalCounts.get(contributor.id) ?? { open: 0, merged: 0 }
-    }))
+    })),
+    requests
   };
 };
 
@@ -51,5 +60,31 @@ export const actions = {
     const data = await request.formData();
     await revokeContributor(params.docId, String(data.get('id')), locals.accessToken, fetch);
     return { revoked: true };
+  },
+  approveRequest: async ({ request, params, locals, fetch }) => {
+    const data = await request.formData();
+    const requestId = String(data.get('id') ?? '');
+    try {
+      await approveContributionRequest(params.docId, requestId, locals.accessToken, fetch);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        return fail(400, { error: 'That request could not be approved — try reloading.' });
+      }
+      throw err;
+    }
+    return { approved: true };
+  },
+  declineRequest: async ({ request, params, locals, fetch }) => {
+    const data = await request.formData();
+    const requestId = String(data.get('id') ?? '');
+    try {
+      await declineContributionRequest(params.docId, requestId, locals.accessToken, fetch);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        return fail(400, { error: 'That request could not be declined — try reloading.' });
+      }
+      throw err;
+    }
+    return { declined: true };
   }
 };

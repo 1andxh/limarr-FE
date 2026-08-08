@@ -1,8 +1,13 @@
 import { env } from '$env/dynamic/private';
 import { colorFromId, initialsFromName } from '$lib/utils/avatar';
-import type { Contributor } from '$lib/types';
+import type { ContributionRequest, Contributor } from '$lib/types';
 import { apiFetch } from './client';
-import { contributors as mockContributors, mockInvite } from './mock';
+import {
+  contributionRequests as mockContributionRequests,
+  contributors as mockContributors,
+  mockInvite,
+  mockUser
+} from './mock';
 
 export type InviteSent = { message: string; email: string };
 
@@ -30,6 +35,30 @@ function toContributor(data: {
     color: data.color,
     role: data.role as Contributor['role'],
     joinedAt: data.joined_at
+  };
+}
+
+function toContributionRequest(data: {
+  id: string;
+  document_id: string;
+  requester_id: string;
+  email: string;
+  name: string;
+  initials: string;
+  color: string;
+  message: string | null;
+  created_at: string;
+}): ContributionRequest {
+  return {
+    id: data.id,
+    documentId: data.document_id,
+    requesterId: data.requester_id,
+    email: data.email,
+    name: data.name,
+    initials: data.initials,
+    color: data.color,
+    message: data.message,
+    createdAt: data.created_at
   };
 }
 
@@ -131,6 +160,103 @@ export async function revokeContributor(
   await apiFetch(
     `/api/documents/${docId}/contributors/${id}`,
     { method: 'DELETE', accessToken },
+    fetcher
+  );
+}
+
+export async function requestContribution(
+  docId: string,
+  message: string | null,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<ContributionRequest> {
+  if (env.USE_MOCKS !== 'false') {
+    const request: ContributionRequest = {
+      id: `request-${crypto.randomUUID()}`,
+      documentId: docId,
+      requesterId: mockUser.id,
+      email: mockUser.email,
+      name: mockUser.name,
+      initials: initialsFromName(mockUser.name),
+      color: colorFromId(mockUser.id),
+      message,
+      createdAt: new Date().toISOString()
+    };
+    mockContributionRequests.push(request);
+    return request;
+  }
+
+  const data = await apiFetch(
+    `/api/documents/${docId}/contribution-requests`,
+    { method: 'POST', accessToken, body: JSON.stringify({ message }) },
+    fetcher
+  );
+  return toContributionRequest(data);
+}
+
+export async function listContributionRequests(
+  docId: string,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<ContributionRequest[]> {
+  if (env.USE_MOCKS !== 'false') {
+    return mockContributionRequests.filter((request) => request.documentId === docId);
+  }
+
+  const data = await apiFetch(
+    `/api/documents/${docId}/contribution-requests`,
+    { accessToken },
+    fetcher
+  );
+  return data.map(toContributionRequest);
+}
+
+export async function approveContributionRequest(
+  docId: string,
+  requestId: string,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<Contributor> {
+  if (env.USE_MOCKS !== 'false') {
+    const index = mockContributionRequests.findIndex((item) => item.id === requestId);
+    const request = mockContributionRequests[index];
+    if (index >= 0) mockContributionRequests.splice(index, 1);
+    const contributor: Contributor = {
+      id: request?.requesterId ?? `user-${requestId}`,
+      email: request?.email ?? 'requester@example.com',
+      name: request?.name ?? 'Requester',
+      initials: request?.initials ?? initialsFromName('Requester'),
+      color: request?.color ?? colorFromId(requestId),
+      role: 'contributor',
+      joinedAt: new Date().toISOString()
+    };
+    mockContributors.push(contributor);
+    return contributor;
+  }
+
+  const data = await apiFetch(
+    `/api/documents/${docId}/contribution-requests/${requestId}/approve`,
+    { method: 'POST', accessToken },
+    fetcher
+  );
+  return toContributor(data);
+}
+
+export async function declineContributionRequest(
+  docId: string,
+  requestId: string,
+  accessToken?: string,
+  fetcher = fetch
+): Promise<void> {
+  if (env.USE_MOCKS !== 'false') {
+    const index = mockContributionRequests.findIndex((item) => item.id === requestId);
+    if (index >= 0) mockContributionRequests.splice(index, 1);
+    return;
+  }
+
+  await apiFetch(
+    `/api/documents/${docId}/contribution-requests/${requestId}/decline`,
+    { method: 'POST', accessToken },
     fetcher
   );
 }

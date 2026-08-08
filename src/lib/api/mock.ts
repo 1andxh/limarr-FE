@@ -1,5 +1,6 @@
 import type {
   Comment,
+  ContributionRequest,
   Contributor,
   DiffLine,
   Document,
@@ -277,6 +278,8 @@ export const contributors: Contributor[] = [
     joinedAt: daysAgo(6)
   }
 ];
+
+export const contributionRequests: ContributionRequest[] = [];
 
 export const versionDiff: VersionDiff = {
   title: 'v3 to v4',

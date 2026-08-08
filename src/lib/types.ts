@@ -110,6 +110,18 @@ export type Contributor = {
   joinedAt: string;
 };
 
+export type ContributionRequest = {
+  id: string;
+  documentId: string;
+  requesterId: string;
+  email: string;
+  name: string;
+  initials: string;
+  color: string;
+  message: string | null;
+  createdAt: string;
+};
+
 export type Toast = {
   id: string;
   message: string;

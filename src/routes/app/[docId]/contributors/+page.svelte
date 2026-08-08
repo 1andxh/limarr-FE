@@ -1,5 +1,6 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
+  import ContributionRequestRow from '$components/contributors/ContributionRequestRow.svelte';
   import ContributorRow from '$components/contributors/ContributorRow.svelte';
   import { toasts } from '$stores/toast';
 
@@ -8,6 +9,25 @@
 </script>
 
 <div class="panel">
+  {#if data.requests.length > 0}
+    <div class="panel-heading">
+      <h1>Pending requests</h1>
+    </div>
+    <div class="contrib-table" role="table">
+      <div class="ct-row head" role="row">
+        <div style="width: 32px" role="columnheader" aria-hidden="true"></div>
+        <div class="ct-name" role="columnheader">Name</div>
+        <div class="ct-email" role="columnheader">Email</div>
+        <div style="width: 200px; font-size: 10px" role="columnheader">Message</div>
+        <div style="width: 90px; font-size: 10px" role="columnheader">Requested</div>
+        <div style="width: 150px" role="columnheader" aria-hidden="true"></div>
+      </div>
+      {#each data.requests as request (request.id)}
+        <ContributionRequestRow {request} />
+      {/each}
+    </div>
+  {/if}
+
   <div class="panel-heading">
     <h1>Contributors</h1>
     <form
