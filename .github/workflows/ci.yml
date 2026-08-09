@@ -59,7 +59,7 @@ jobs:
       - run: npm run build
 
       - name: Copy build to server
-        uses: appleboy/scp-acion@v0.1.7
+        uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
