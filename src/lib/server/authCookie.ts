@@ -3,7 +3,7 @@ import type { Cookies } from '@sveltejs/kit';
 const BASE_OPTIONS = {
   httpOnly: true,
   secure: false,
-  sameSite: 'strict' as const,
+  sameSite: 'lax' as const,
   path: '/'
 };
 
