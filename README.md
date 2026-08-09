@@ -27,14 +27,14 @@ Every module under `src/lib/api/` branches on `USE_MOCKS`: with mocks off, calls
 
 ## Scripts
 
-| Command | Does |
-|---|---|
-| `npm run dev` | Start the dev server |
-| `npm run check` | Type-check (`svelte-check`) |
-| `npm run lint` / `npm run format` | Prettier + ESLint check / autofix |
+| Command                             | Does                                  |
+| ----------------------------------- | ------------------------------------- |
+| `npm run dev`                       | Start the dev server                  |
+| `npm run check`                     | Type-check (`svelte-check`)           |
+| `npm run lint` / `npm run format`   | Prettier + ESLint check / autofix     |
 | `npm run build` / `npm run preview` | Production build / preview it locally |
-| `npm run test:unit` | Vitest unit tests |
-| `npm run test:e2e` | Playwright end-to-end tests |
+| `npm run test:unit`                 | Vitest unit tests                     |
+| `npm run test:e2e`                  | Playwright end-to-end tests           |
 
 ## Project structure
 

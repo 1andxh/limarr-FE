@@ -37,7 +37,7 @@ test('versions and contributors surfaces render', async ({ page }) => {
   await page.getByLabel('Password').fill('password123');
   await page.getByRole('button', { name: 'Log in' }).click();
 
-  await page.getByRole('link', { name: 'Versions' }).click();
+  await page.getByRole('link', { name: 'Versions', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Versions' })).toBeVisible();
   await page.getByRole('button', { name: 'View diff' }).first().click();
   await page.getByRole('button', { name: 'Side by side' }).click();
