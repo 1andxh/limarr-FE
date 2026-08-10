@@ -26,12 +26,6 @@
     <div class="panel-card-body">
       <div class="version-entry">
         <div class="version-meta">
-          <div class="version-msg">Visibility</div>
-        </div>
-        <span class="visibility-pill {doc.visibility}">{doc.visibility}</span>
-      </div>
-      <div class="version-entry">
-        <div class="version-meta">
           <div class="version-msg">Updated</div>
           <div class="version-date">{relativeTime(doc.updatedAt)}</div>
         </div>
@@ -44,7 +38,7 @@
           type="submit"
           disabled={!doc.draftVersionId || doc.archived}
         >
-          Publish snapshot
+          Publish version
         </button>
       </form>
     </div>
