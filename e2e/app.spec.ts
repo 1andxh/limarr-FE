@@ -38,7 +38,7 @@ test('versions and contributors surfaces render', async ({ page }) => {
   await page.getByRole('button', { name: 'Log in' }).click();
 
   await page.getByRole('link', { name: 'Versions', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Versions' })).toBeVisible();
+  await expect(page).toHaveURL(/\/versions$/);
   await page.getByRole('button', { name: 'View diff' }).first().click();
   await page.getByRole('button', { name: 'Side by side' }).click();
   await expect(page.locator('.diff-pane.active .diff-split')).toBeVisible();

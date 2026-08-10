@@ -29,7 +29,6 @@
   {/if}
 
   <div class="panel-heading">
-    <h1>Contributors</h1>
     <form
       class="invite-form"
       method="POST"

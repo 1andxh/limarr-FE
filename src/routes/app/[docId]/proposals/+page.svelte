@@ -10,8 +10,9 @@
 
 <div class="panel">
   <div class="panel-heading">
-    <h1>Proposals</h1>
-    <span>{data.proposals.filter((proposal) => proposal.status === 'open').length} open</span>
+    <span style="margin-left: auto"
+      >{data.proposals.filter((proposal) => proposal.status === 'open').length} open</span
+    >
   </div>
   {#if currentUserId !== data.document.ownerId}
     <form
