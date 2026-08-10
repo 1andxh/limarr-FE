@@ -5,11 +5,15 @@
     open = $bindable(false),
     title,
     message = '',
+    body,
+    hideCancel = false,
     children
   } = $props<{
     open?: boolean;
     title: string;
     message?: string;
+    body?: Snippet;
+    hideCancel?: boolean;
     children: Snippet;
   }>();
 
@@ -60,9 +64,11 @@
       tabindex="-1"
     >
       <h2 class="modal-title" id="confirm-dialog-title">{title}</h2>
-      {#if message}<p class="modal-body">{message}</p>{/if}
+      {#if body}{@render body()}{:else if message}<p class="modal-body">{message}</p>{/if}
       <div class="modal-actions">
-        <button type="button" class="btn secondary" onclick={close}>Cancel</button>
+        {#if !hideCancel}
+          <button type="button" class="btn secondary" onclick={close}>Cancel</button>
+        {/if}
         {@render children()}
       </div>
     </div>

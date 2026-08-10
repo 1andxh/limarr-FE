@@ -7,17 +7,12 @@
   import Underline from '@tiptap/extension-underline';
   import { Markdown } from 'tiptap-markdown';
   import Icon from '$components/ui/Icon.svelte';
+  import ConfirmDialog from '$components/ui/ConfirmDialog.svelte';
   import DocumentActionsMenu from '$components/editor/DocumentActionsMenu.svelte';
   import { relativeTime } from '$lib/utils/time';
   import type { Document } from '$lib/types';
 
   let { document: doc } = $props<{ document: Document }>();
-
-  function visibilityPill(visibility: Document['visibility']): string {
-    if (visibility === 'public') return 'pill-published';
-    if (visibility === 'shared') return 'pill-draft';
-    return 'pill-private';
-  }
 
   let element: HTMLDivElement;
   let editor: Editor | null = null;
@@ -26,6 +21,16 @@
   let focusMode = $state(false);
   let wordCount = $state(0);
   let activeMarks = $state<Record<string, boolean>>({});
+  let tipsOpen = $state(false);
+  let saveModalOpen = $state(false);
+  let addingMessage = $state(false);
+  let saveMessage = $state('');
+  let formEl: HTMLFormElement;
+  let saveMessageInputEl = $state<HTMLInputElement | null>(null);
+
+  $effect(() => {
+    if (addingMessage) saveMessageInputEl?.focus();
+  });
 
   const isDirty = $derived(title !== doc.title || markdown !== doc.content);
   const isEditable = $derived(!doc.locked && !doc.archived);
@@ -101,20 +106,30 @@
   <button class="btn-sm btn-sm-ghost" type="button" onclick={toggleFocus}>Exit Focus</button>
 </div>
 
-<form class:focus-mode={focusMode} class="editor-form editor-wrap" method="POST" action="?/save">
+<form
+  bind:this={formEl}
+  class:focus-mode={focusMode}
+  class="editor-form editor-wrap"
+  method="POST"
+  action="?/save"
+>
   <h1 class="sr-only">Editing: {title || 'Untitled document'}</h1>
   <div class="doc-header">
     <div class="doc-header-row">
       <input class="doc-title" name="title" bind:value={title} aria-label="Document title" />
       <div class="doc-header-actions">
-        <button class="btn secondary btn-quiet" type="submit" disabled={!isDirty || !isEditable}>
+        <button
+          class="btn secondary btn-quiet"
+          type="button"
+          disabled={!isDirty || !isEditable}
+          onclick={() => (saveModalOpen = true)}
+        >
           Save draft
         </button>
         <DocumentActionsMenu document={doc} />
       </div>
     </div>
     <div class="doc-meta-row">
-      <span class={`pill ${visibilityPill(doc.visibility)}`}>{doc.visibility}</span>
       {#if doc.locked}<span class="pill pill-locked">Locked</span>{/if}
       {#if doc.archived}<span class="pill pill-archived">Archived</span>{/if}
       <div class="doc-stats">
@@ -125,6 +140,7 @@
   </div>
 
   <input type="hidden" name="content" value={markdown} />
+  <input type="hidden" name="message" value={saveMessage} />
   <div class="editor-area">
     <div class="editor-toolbar">
       <button
@@ -190,6 +206,13 @@
         aria-label="Insert em dash"
         onclick={() => editor?.chain().focus().insertContent('—').run()}>—</button
       >
+      <div class="toolbar-sep"></div>
+      <button
+        class="toolbar-btn"
+        type="button"
+        aria-label="Editor tips"
+        onclick={() => (tipsOpen = true)}>Tips</button
+      >
       <div style="flex: 1"></div>
       <button
         class="icon-btn icon-btn-quiet"
@@ -211,3 +234,46 @@
     </div>
   </div>
 </form>
+
+<ConfirmDialog bind:open={tipsOpen} title="Editor tips" hideCancel>
+  {#snippet body()}
+    <ul class="editor-tips-list">
+      <li><strong>Enter</strong> starts a new paragraph.</li>
+      <li><strong>Shift+Enter</strong> adds a line break within the same paragraph.</li>
+      <li>
+        Formatting like headings applies to the whole paragraph you're in, not just your selection.
+      </li>
+      <li><strong>Ctrl/Cmd+Shift+F</strong> toggles focus mode.</li>
+    </ul>
+  {/snippet}
+  <button type="button" class="btn primary" onclick={() => (tipsOpen = false)}>Got it</button>
+</ConfirmDialog>
+
+<ConfirmDialog bind:open={saveModalOpen} title="Save this draft?">
+  {#snippet body()}
+    {#if addingMessage}
+      <label class="save-message-label" for="save-message-input">Message (optional)</label>
+      <input
+        id="save-message-input"
+        class="save-message-input"
+        bind:this={saveMessageInputEl}
+        bind:value={saveMessage}
+      />
+    {/if}
+  {/snippet}
+  {#if !addingMessage}
+    <button type="button" class="btn secondary" onclick={() => (addingMessage = true)}
+      >Add message</button
+    >
+  {/if}
+  <button
+    type="button"
+    class="btn primary"
+    onclick={() => {
+      saveModalOpen = false;
+      formEl.requestSubmit();
+    }}
+  >
+    {addingMessage ? 'Save with message' : 'Just save'}
+  </button>
+</ConfirmDialog>

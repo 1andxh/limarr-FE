@@ -48,11 +48,12 @@ export const actions = {
     const data = await request.formData();
     const title = String(data.get('title') ?? '').trim();
     const content = String(data.get('content') ?? '');
+    const message = String(data.get('message') ?? '').trim();
     if (!title || !content) return fail(400, { error: 'Title and content are required.' });
 
     await Promise.all([
       renameDocument(params.docId, title, locals.accessToken, fetch),
-      createVersion(params.docId, content, undefined, locals.accessToken, fetch)
+      createVersion(params.docId, content, message || undefined, locals.accessToken, fetch)
     ]);
     return { saved: true };
   },
