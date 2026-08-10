@@ -6,8 +6,3 @@ export const load = async ({ params, locals, fetch }) => {
     versions: await listVersions(params.docId, locals.accessToken, fetch)
   };
 };
-
-export const actions = {
-  snapshot: async () => ({ snapshot: true }),
-  publish: async () => ({ published: true })
-};
