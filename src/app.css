@@ -3971,6 +3971,7 @@ html.dark .rd-nav {
   padding: 18px;
   border-right: 1px solid var(--line);
   background: var(--paper);
+  overflow: hidden;
 }
 
 .sidebar-section {
@@ -4016,6 +4017,11 @@ html.dark .rd-nav {
   align-items: baseline;
   padding: 9px 2px;
   border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.sidebar-doc-info {
+  min-width: 0;
 }
 
 .sidebar-doc-num {

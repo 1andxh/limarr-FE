@@ -27,7 +27,7 @@
   {#each list as doc, i (doc.id)}
     <a class:active={doc.id === activeDocId} class="sidebar-doc shell-link" href={`/app/${doc.id}`}>
       <span class="sidebar-doc-num">{ordinal(startIndex + i + 1)}</span>
-      <span>
+      <span class="sidebar-doc-info">
         <span class="sidebar-doc-title">{doc.title}</span>
         <small class="sidebar-doc-meta">{doc.wordCount.toLocaleString()} words</small>
       </span>
