@@ -1,11 +1,6 @@
 <script lang="ts">
-  import ThemeToggle from '$components/ui/ThemeToggle.svelte';
+  import { page } from '$app/stores';
+  import PaperNav from '$components/home/PaperNav.svelte';
 </script>
 
-<nav class="rd-nav">
-  <a class="rd-brand shell-link" href="/">Limarr</a>
-  <div class="rd-nav-links">
-    <a class="shell-link" href="/app">Workspace</a>
-    <ThemeToggle />
-  </div>
-</nav>
+<PaperNav signedIn={!!$page.data.user} />

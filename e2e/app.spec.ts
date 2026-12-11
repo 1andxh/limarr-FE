@@ -2,9 +2,11 @@ import { expect, test } from '@playwright/test';
 
 test('landing, reader, and article render', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Limarr', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Invite edits. Approve every one.' })
+  ).toBeVisible();
 
-  await page.getByRole('link', { name: 'Browse published work' }).click();
+  await page.getByRole('link', { name: 'Read published work' }).click();
   await expect(page).toHaveURL('/read');
   await expect(page.getByRole('heading', { name: 'The architecture of dreams' })).toBeVisible();
 

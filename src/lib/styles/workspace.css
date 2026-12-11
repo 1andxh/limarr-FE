@@ -1,0 +1,723 @@
+/* The workspace in the paper look: the reader's cream and ink, Schibsted
+   Grotesk for the interface, Source Serif for the writing itself.
+   The old workspace rules in app.css read shared variables (--bg, --ink,
+   --border, --accent...), and .app-layout there forces a fixed dark palette.
+   Redeclaring the variables here, on .pp.app-layout (one class more specific),
+   gives the workspace the site's own light and dark palettes; the rules below
+   rebuild the pieces that need a new shape. */
+
+.pp.app-layout {
+  --bg: #f5f2ea;
+  --bg-elevated: #ede8dc;
+  --surface: #fffdf8;
+  --surface-elevated: #fffef9;
+  --ink: #141414;
+  --ink-muted: #4a453c;
+  --ink-faint: #7d7566;
+  --ink-ghost: #c4beb0;
+  --border: #ddd6c5;
+  --border-subtle: #ebe6d8;
+  --accent: #e0245e;
+  --accent-light: #fbdce6;
+  --accent-dark: #ad1c49;
+  --accent-glow: rgba(224, 36, 94, 0.08);
+  --success: #2a7a4a;
+  --danger: #b03325;
+  --danger-light: #f8e4e1;
+  --diff-add-bg: #fbdce6;
+  --line: var(--border);
+  --parchment: var(--bg);
+  --paper: var(--surface);
+  --paper-alt: var(--bg-elevated);
+
+  --shadow-sm: 0 1px 2px rgba(20, 18, 14, 0.05);
+  --shadow-soft: var(--shadow-sm);
+  --shadow-md: 0 1px 2px rgba(20, 18, 14, 0.04), 0 8px 24px -12px rgba(20, 18, 14, 0.18);
+  --shadow-lg: 0 1px 2px rgba(20, 18, 14, 0.04), 0 16px 40px -16px rgba(20, 18, 14, 0.24);
+  --shadow-xl: 0 2px 4px rgba(20, 18, 14, 0.04), 0 28px 64px -20px rgba(20, 18, 14, 0.32);
+
+  --font-sans: var(--pp-sans);
+  --font-display: var(--pp-sans);
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --header-h: 56px;
+
+  height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+}
+html.dark .pp.app-layout {
+  --bg: #141414;
+  --bg-elevated: #1f1f1f;
+  --surface: #1a1a1a;
+  --surface-elevated: #212121;
+  --ink: #f5f2ea;
+  --ink-muted: #a8a196;
+  --ink-faint: #7a756b;
+  --ink-ghost: #454138;
+  --border: #2c2c2c;
+  --border-subtle: #232323;
+  --accent: #ff4778;
+  --accent-light: #3a1420;
+  --accent-dark: #ff7099;
+  --accent-glow: rgba(255, 71, 120, 0.1);
+  --success: #4ade80;
+  --danger: #f87171;
+  --danger-light: #351816;
+  --diff-add-bg: #3a1420;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.7);
+  --shadow-xl: 0 2px 4px rgba(0, 0, 0, 0.3), 0 28px 64px -20px rgba(0, 0, 0, 0.8);
+}
+
+/* The old workspace set most labels in uppercase mono. */
+.pp.app-layout
+  :is(
+    .app-header-actions > a,
+    .sidebar-label,
+    .app-tab,
+    .btn,
+    .btn-sm,
+    .panel-card-head,
+    .editor-status-bar,
+    .pill,
+    .field label,
+    .modal-title,
+    .vt-row.head,
+    .ct-row.head,
+    .vt-diff-btn,
+    .btn-proposal,
+    .proposal-status-text,
+    .diff-tab,
+    .account-dropdown-item,
+    .doc-actions-dropdown-item
+  ) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--pp-sans);
+}
+
+/* Header */
+.pp.app-layout .app-header {
+  height: 56px;
+  padding: 0 20px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.2) blur(12px);
+  -webkit-backdrop-filter: saturate(1.2) blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+}
+.pp.app-layout .app-brand {
+  font-family: var(--pp-sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--ink);
+}
+.pp.app-layout .app-header-actions {
+  gap: 8px;
+}
+.pp.app-layout .app-header-actions > a {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ink-muted);
+  transition: color 150ms ease;
+}
+.pp.app-layout .app-header-actions > a:hover {
+  color: var(--ink);
+  background: none;
+}
+.pp.app-layout .avatar:hover {
+  transform: none;
+}
+.pp.app-layout .account-dropdown,
+.pp.app-layout .doc-actions-dropdown {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 4px;
+}
+.pp.app-layout .account-dropdown-item,
+.pp.app-layout .doc-actions-dropdown-item {
+  font-size: 14px;
+  border-radius: 8px;
+}
+.pp.app-layout .account-dropdown-item:hover,
+.pp.app-layout .doc-actions-dropdown-item:hover {
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+.pp.app-layout .doc-actions-dropdown-item-danger,
+.pp.app-layout .doc-actions-dropdown-item-danger:hover {
+  color: var(--danger);
+}
+
+/* Documents sidebar */
+.pp.app-layout .app-sidebar {
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  overflow-y: auto;
+}
+.pp.app-layout .sidebar-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding: 0 8px;
+}
+.pp.app-layout .sidebar-label-row {
+  margin-bottom: 6px;
+}
+.pp.app-layout .sidebar-add-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+.pp.app-layout .sidebar-add-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+.pp.app-layout .sidebar-section {
+  gap: 2px;
+}
+.pp.app-layout .sidebar-doc {
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  border-radius: 10px;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pp.app-layout .sidebar-doc:not(.active):hover {
+    background: var(--bg-elevated);
+  }
+}
+.pp.app-layout .sidebar-doc.active {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.pp.app-layout .sidebar-doc.active::before {
+  display: none;
+}
+.pp.app-layout .sidebar-doc-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.pp.app-layout .sidebar-doc-title {
+  font-family: var(--pp-sans);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink);
+}
+.pp.app-layout .sidebar-doc-meta {
+  color: var(--ink-muted);
+}
+
+/* Tabs: an underline under the current one */
+.pp.app-layout .app-tabs {
+  gap: 4px;
+  padding: 0 20px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+}
+.pp.app-layout .app-tab {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 10px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink-muted);
+  background: none;
+  transition: color 150ms ease;
+}
+.pp.app-layout .app-tab:hover {
+  color: var(--ink);
+  background: none;
+}
+.pp.app-layout .app-tab.active {
+  color: var(--ink);
+  background: none;
+  border: 0;
+}
+.pp.app-layout .app-tab::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.pp.app-layout .app-tab.active::after {
+  display: block;
+  transform: scaleX(1);
+}
+.pp.app-layout .tab-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+}
+
+/* Buttons */
+.pp.app-layout .btn,
+.pp.app-layout .btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+.pp.app-layout .btn {
+  min-height: 36px;
+  padding: 0 14px;
+}
+.pp.app-layout .btn-sm {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+.pp.app-layout .btn.primary,
+.pp.app-layout .btn-proposal-accept {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.pp.app-layout .btn-accent {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.pp.app-layout .btn-sm-ghost {
+  background: transparent;
+  box-shadow: none;
+}
+.pp.app-layout .btn-danger,
+.pp.app-layout .btn-sm-danger {
+  color: var(--danger);
+  background: var(--surface);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pp.app-layout .btn:not(:disabled):hover,
+  .pp.app-layout .btn-sm:not(:disabled):hover {
+    border-color: var(--ink-faint);
+    background: var(--surface);
+    color: var(--ink);
+    transform: none;
+  }
+  .pp.app-layout .btn.primary:not(:disabled):hover,
+  .pp.app-layout .btn-proposal-accept:not(:disabled):hover {
+    background: var(--ink-muted);
+    border-color: var(--ink-muted);
+    color: var(--bg);
+  }
+  .pp.app-layout .btn-accent:not(:disabled):hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    color: #fff;
+  }
+  html.dark .pp.app-layout .btn-accent:not(:disabled):hover {
+    background: #e0245e;
+    border-color: #e0245e;
+  }
+  .pp.app-layout .btn-danger:not(:disabled):hover,
+  .pp.app-layout .btn-sm-danger:not(:disabled):hover {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+}
+.pp.app-layout .btn:not(:disabled):active,
+.pp.app-layout .btn-sm:not(:disabled):active {
+  transform: scale(0.97);
+}
+.pp.app-layout .btn:disabled,
+.pp.app-layout .btn-sm:disabled {
+  opacity: 0.45;
+}
+.pp.app-layout .icon-btn {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-muted);
+}
+.pp.app-layout .icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-faint);
+  background: var(--surface);
+}
+.pp.app-layout .icon-btn-quiet {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Side panels */
+.pp.app-layout .panel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.pp.app-layout .panel-card-head {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.pp.app-layout .version-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.pp.app-layout .version-num.published {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.pp.app-layout .version-msg {
+  font-family: var(--pp-sans);
+  font-weight: 500;
+}
+
+/* Editor: the writing stays in Source Serif */
+.pp.app-layout .doc-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.pp.app-layout .editor-area {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.pp.app-layout .editor-toolbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.pp.app-layout .toolbar-btn {
+  font-family: var(--pp-sans);
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--ink-muted);
+}
+.pp.app-layout .toolbar-btn:hover:not(:disabled) {
+  background: var(--bg-elevated);
+  border-color: transparent;
+  color: var(--ink);
+}
+.pp.app-layout .toolbar-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.pp.app-layout .toolbar-sep {
+  background: var(--border);
+}
+.pp.app-layout .editor-status-bar {
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface);
+}
+.pp.app-layout .pill {
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.pp.app-layout .pill-published {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.pp.app-layout .editor-body {
+  color: var(--ink);
+  font-family: var(--font-serif);
+}
+.pp.app-layout .editor-body s {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+}
+.pp.app-layout .editor-body s::after {
+  display: none;
+}
+.pp.app-layout .editor-body h1,
+.pp.app-layout .editor-body h2 {
+  font-family: var(--font-serif);
+}
+
+/* Fields and modals */
+.pp.app-layout .field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.pp.app-layout input:not([type='hidden']):not(.doc-title),
+.pp.app-layout select,
+.pp.app-layout textarea {
+  font-family: var(--pp-sans);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.pp.app-layout input:not(.doc-title):focus-visible,
+.pp.app-layout select:focus-visible,
+.pp.app-layout textarea:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+.pp.app-layout .modal-backdrop {
+  background: rgba(20, 18, 14, 0.32);
+  backdrop-filter: blur(2px);
+}
+.pp.app-layout .modal-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-xl);
+}
+.pp.app-layout .modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.pp.app-layout .form-error {
+  padding: 10px 12px;
+  border: 1px solid var(--accent);
+  border-left-width: 3px;
+  border-radius: 8px;
+  background: var(--accent-light);
+  color: var(--ink);
+}
+
+/* Lists and tables */
+.pp.app-layout .proposal-card,
+.pp.app-layout .version-table,
+.pp.app-layout .contrib-table,
+.pp.app-layout .contrib-permissions,
+.pp.app-layout .diff-viewer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.pp.app-layout .vt-row.head,
+.pp.app-layout .ct-row.head {
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.pp.app-layout .vt-row.head > *,
+.pp.app-layout .ct-row.head > * {
+  color: inherit;
+}
+.pp.app-layout .vt-row:not(.head):hover {
+  background: var(--bg);
+}
+.pp.app-layout .vt-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.pp.app-layout .vt-tag.current-draft {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.pp.app-layout .vt-diff-btn {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.pp.app-layout .vt-diff-btn:hover {
+  border-color: var(--ink-faint);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.pp.app-layout .proposals-list {
+  gap: 12px;
+}
+.pp.app-layout .proposal-title {
+  font-family: var(--pp-sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pp.app-layout .proposal-icon {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink-muted);
+}
+.pp.app-layout .proposal-icon.open {
+  background: var(--accent-light);
+  border-color: transparent;
+  color: var(--accent-dark);
+}
+.pp.app-layout .btn-proposal {
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.pp.app-layout .btn-proposal-reject:hover:not(:disabled) {
+  border-color: var(--ink-faint);
+  background: var(--surface);
+  color: var(--ink);
+}
+.pp.app-layout .proposal-status-text {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink);
+}
+.pp.app-layout .proposal-status-text.merged {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.pp.app-layout .proposal-status-text.rejected {
+  border-style: dashed;
+  color: var(--ink-muted);
+}
+
+/* Diffs: additions underlined on a wash, deletions struck; never colour alone */
+.pp.app-layout .diff-add,
+.pp.app-layout .diff-stat-add {
+  color: var(--success);
+}
+.pp.app-layout .diff-del,
+.pp.app-layout .diff-stat-del {
+  color: var(--danger);
+}
+.pp.app-layout .diff-line-add {
+  color: var(--ink);
+}
+.pp.app-layout .diff-line-del {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+}
+.pp.app-layout .diff-line-ctx {
+  color: var(--ink-muted);
+}
+.pp.app-layout .diff-line-num {
+  color: var(--ink-faint);
+}
+.pp.app-layout .diff-tab {
+  border-radius: 6px;
+}
+.pp.app-layout .diff-tab.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.pp.app-layout .comment-send {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 8px;
+}
+.pp.app-layout .diff-line.add {
+  background: var(--accent-light);
+}
+.pp.app-layout .diff-line.add code {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.pp.app-layout .diff-line.del {
+  background: var(--danger-light);
+}
+.pp.app-layout .diff-line.del code {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+}
+.pp.app-layout .diff-line.add code::before {
+  content: '+ ';
+  color: var(--accent-dark);
+}
+.pp.app-layout .diff-line.del code::before {
+  content: '− ';
+  color: var(--accent-dark);
+  display: inline-block;
+  text-decoration: none;
+}
+.pp.app-layout .btn-proposal-accept {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pp.app-layout .btn-proposal-accept:hover:not(:disabled) {
+    background: var(--ink-muted);
+    border-color: var(--ink-muted);
+  }
+}
+.pp.app-layout .toolbar-btn {
+  box-shadow: none;
+}
