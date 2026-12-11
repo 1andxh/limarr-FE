@@ -21,3 +21,8 @@ playwright-report
 LIVE.md
 THINKING.md
 mocks.md
+
+# impeccable working files; keep only the surface briefs and the design sidecar
+.impeccable/*
+!.impeccable/surfaces/
+!.impeccable/design.json
