@@ -108,9 +108,10 @@ New workspace or reader rules belong in those files, not in `app.css`.
 
 - Content rises into place once on load (`.pp-rise`, 600ms, staggered
   70ms).
-- The homepage headline cycles once through four lines (blur and fade,
-  3.2s each) and rests on the first. The lines share one grid cell so
-  nothing below moves.
+- The homepage headline keeps cycling through four lines (blur and fade,
+  3.2s each). It holds while the pointer is over it or the tab is hidden,
+  and a quiet Pause headline button stops it. The lines share one grid
+  cell so nothing below moves.
 - Buttons press to `scale(0.97)`; reader cards lift 2px on hover; the
   workspace tab underline grows in. Hover effects sit behind
   `(hover: hover) and (pointer: fine)`.

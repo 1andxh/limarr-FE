@@ -5,8 +5,9 @@
 
   let { data } = $props();
 
-  // The headline cycles through these once, then rests on the first.
-  // It stops by itself, so nothing keeps moving while someone reads.
+  // The headline keeps cycling through these. It holds still while the pointer
+  // is over it, while the tab is hidden, or once the visitor presses Pause
+  // (anything moving for more than five seconds needs a way to stop it).
   const titles = [
     'Invite edits. Approve every one.',
     'Others suggest. You decide.',
@@ -14,14 +15,16 @@
     'Write with others. Stay the author.'
   ];
   let shown = $state(0);
+  let hovering = $state(false);
+  let paused = $state(false);
+  let reduced = $state(false);
 
   onMount(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let step = 0;
+    reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
     const timer = setInterval(() => {
-      step += 1;
-      shown = step % titles.length;
-      if (step === titles.length) clearInterval(timer);
+      if (hovering || paused || document.hidden) return;
+      shown = (shown + 1) % titles.length;
     }, 3200);
     return () => clearInterval(timer);
   });
@@ -58,7 +61,12 @@
 
   <main>
     <section class="pp-wrap hero" aria-labelledby="home-title">
-      <h1 id="home-title" class="pp-rise">
+      <h1
+        id="home-title"
+        class="pp-rise"
+        onpointerenter={() => (hovering = true)}
+        onpointerleave={() => (hovering = false)}
+      >
         <span class="sr">{titles[0]}</span>
         <span class="titles" aria-hidden="true">
           {#each titles as t, i (t)}
@@ -74,6 +82,24 @@
         <a class="pp-btn is-dark" href={start}>{startLabel}</a>
         <a class="pp-btn" href="/read">Read published work</a>
       </div>
+      {#if !reduced}
+        <button
+          type="button"
+          class="cycle pp-rise"
+          style="--i: 3"
+          aria-pressed={paused}
+          onclick={() => (paused = !paused)}
+        >
+          {#if paused}
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" /></svg>
+            Play headline
+          {:else}
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5h2v9H5zM9 3.5h2v9H9z" /></svg
+            >
+            Pause headline
+          {/if}
+        </button>
+      {/if}
 
       <figure class="pr pp-rise" style="--i: 4">
         <div class="pr-head">
@@ -181,6 +207,28 @@
     line-height: 1.55;
     color: var(--ink-muted);
     text-wrap: pretty;
+  }
+  .cycle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    padding: 6px 10px;
+    font: 500 13px/1 var(--pp-sans);
+    color: var(--ink-muted);
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
+  .cycle:hover {
+    color: var(--ink);
+  }
+  .cycle svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
   }
   .actions {
     display: flex;
