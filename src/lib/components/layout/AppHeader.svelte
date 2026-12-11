@@ -3,6 +3,7 @@
   import type { UserSummary } from '$lib/types';
   import Avatar from '$components/ui/Avatar.svelte';
   import Icon from '$components/ui/Icon.svelte';
+  import ThemeToggle from '$components/ui/ThemeToggle.svelte';
 
   let { user } = $props<{ user: UserSummary }>();
 
@@ -30,14 +31,10 @@
 </script>
 
 <header class="app-header">
-  <a class="app-brand shell-link" href="/app">
-    <svg class="logo-wing" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
-      <path d="M 16,82 C 30,45 60,15 86,22 C 68,55 35,68 16,82 Z" />
-    </svg>
-    Limarr
-  </a>
+  <a class="app-brand shell-link" href="/app">Limarr</a>
   <div class="app-header-actions">
-    <a class="shell-link" href="/read">Reader</a>
+    <a class="shell-link" href="/read">Read</a>
+    <ThemeToggle />
     <div class="account-menu" bind:this={menuEl}>
       <button
         class="account-trigger"
